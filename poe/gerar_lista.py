@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
+from armaduras import ESPACOS, identificar_conjuntos
 from catalogo import cosmeticos
 from fashion import fashion
 from legado import nomes_historicos
@@ -22,7 +23,7 @@ GRUPOS = {
 }
 CAMPOS = {
     "nome_pt": "Nome em português", "nome_en": "Nome em inglês", "categoria": "Categoria no PoE 2",
-    "variante": "Variante", "lista": "Lista", "historico": "Histórico", "tema": "Tema", "origem": "Obtenção ou evento",
+    "conjunto": "Conjunto de armadura", "variante": "Variante", "lista": "Lista", "historico": "Histórico", "tema": "Tema", "origem": "Obtenção ou evento",
     "observacao": "Observação", "url_poe1": "Ficha PoE 1", "url_poe2": "Ficha PoE 2",
     "fonte_historica": "Fonte histórica",
 }
@@ -197,30 +198,66 @@ def texto_md(valor):
     return valor.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
 
 
+def tabela_armaduras(conjuntos):
+    tabela = ["## Conjuntos de armadura", "",
+              "Cada linha reúne os visuais do mesmo conjunto. Um travessão indica que o catálogo "
+              "não registra uma peça para aquele espaço. Clique no nome da peça para abrir a ficha no PoE 2.", "",
+              "| Conjunto | Elmo | Peitoral | Luvas | Botas |", "| --- | --- | --- | --- | --- |"]
+    for familia, pecas in sorted(conjuntos.items(), key=lambda par: par[0].casefold()):
+        links = defaultdict(list)
+        for item in pecas:
+            pt = texto_md(item["nome_pt"] or item["nome_en"])
+            en = item["nome_en"].replace('"', '&quot;')
+            links[item["categoria"]].append(f'[{pt}]({item["url_poe2"]} "{en}")')
+        celulas = ["<br>".join(links[categoria]) or "—" for categoria in ESPACOS]
+        tabela.append("| **" + texto_md(familia) + "** | " + " | ".join(celulas) + " |")
+    return tabela
+
+
 def escrever(pasta, linhas, hoje):
     pasta.mkdir(parents=True, exist_ok=True)
+    identificar_conjuntos(linhas)
+    # O CSV conserva as fichas e a procedência de cada peça, em linhas contíguas por conjunto.
+    ordem_espacos = {categoria: i for i, categoria in enumerate(ESPACOS)}
+    linhas_csv = sorted(linhas, key=lambda i: (not i["conjunto"], i["conjunto"].casefold(),
+                        ordem_espacos[i["categoria"]] if i["conjunto"] else 0))
     with (pasta / "cosmeticos.csv").open("w", encoding="utf-8-sig", newline="") as arquivo:
         csvout = csv.writer(arquivo)
         csvout.writerow(CAMPOS.values())
-        csvout.writerows([item.get(k, "") for k in CAMPOS] for item in linhas)
+        csvout.writerows([item.get(k, "") for k in CAMPOS] for item in linhas_csv)
     indice = ["# Cosméticos de Path of Exile 1 utilizáveis em Path of Exile 2", "",
               f"Consulta de {hoje:%d/%m/%Y}. **{len(linhas):,} registros** com nomes em português e inglês."
               .replace(",", "."),
               "", "[Abrir a lista inteira em CSV](cosmeticos.csv) · [Fontes e critérios](../README.md)", "",
-              "| Lista | Registros |", "| --- | ---: |"]
+              "| Lista | Registros | Conjuntos de armadura |", "| --- | ---: | ---: |"]
     for grupo, titulo in GRUPOS.items():
         categorias = defaultdict(list)
-        for item in linhas:
-            if item["grupo"] == grupo:
+        conjuntos = defaultdict(list)
+        itens_grupo = [item for item in linhas if item["grupo"] == grupo]
+        for item in itens_grupo:
+            if item["conjunto"]:
+                conjuntos[item["conjunto"]].append(item)
+            else:
                 categorias[item["categoria"]].append(item)
-        total = sum(map(len, categorias.values()))
-        indice.append(f"| [{titulo}]({grupo}.md) | {total} |")
+        total = len(itens_grupo)
+        # Mantém os destinos dos links antigos mesmo quando uma categoria inteira
+        # passa a fazer parte da tabela de conjuntos.
+        categorias_originais = dict.fromkeys(item["categoria"] for item in itens_grupo)
+        ancoras = {cat: f"categoria-{n}" for n, cat in enumerate(categorias_originais, 1)}
+        link_conjuntos = f"[{len(conjuntos)}]({grupo}.md#conjuntos-de-armadura)" if conjuntos else "0"
+        indice.append(f"| [{titulo}]({grupo}.md) | {total} | {link_conjuntos} |")
         pagina = [f"# {titulo}", "", f"[Voltar ao índice](README.md) · {total} registros em {hoje:%d/%m/%Y}.", "",
                   "| Categoria | Registros |", "| --- | ---: |"]
-        for k, (categoria, itens) in enumerate(categorias.items(), 1):
-            pagina.append(f"| [{categoria}](#categoria-{k}) | {len(itens)} |")
-        for k, (categoria, itens) in enumerate(categorias.items(), 1):
-            pagina += ["", f'<a id="categoria-{k}"></a>', "", f"## {categoria}", "",
+        if conjuntos:
+            pagina.append(f"| [Conjuntos de armadura ({len(conjuntos)})](#conjuntos-de-armadura) "
+                          f"| {sum(map(len, conjuntos.values()))} peças |")
+        for categoria, itens in categorias.items():
+            pagina.append(f"| [{categoria}](#{ancoras[categoria]}) | {len(itens)} |")
+        if conjuntos:
+            pagina += [""] + [f'<a id="{ancoras[c]}"></a>' for c in categorias_originais if c not in categorias]
+            pagina += ["", *tabela_armaduras(conjuntos)]
+        for categoria, itens in categorias.items():
+            pagina += ["", f'<a id="{ancoras[categoria]}"></a>', "", f"## {categoria}", "",
                        "| Nome em português | Nome em inglês | Detalhes |", "| --- | --- | --- |"]
             for item in itens:
                 detalhes = [item.get(c, "") for c in ("variante", "origem", "observacao")]

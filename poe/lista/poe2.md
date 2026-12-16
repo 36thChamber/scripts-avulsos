@@ -4,14 +4,13 @@
 
 | Categoria | Registros |
 | --- | ---: |
+| [Conjuntos de armadura (33)](#conjuntos-de-armadura) | 138 peças |
 | [Acessórios de cintura](#categoria-1) | 1 |
 | [Acessórios de elmo](#categoria-2) | 4 |
 | [Aparências de personagem](#categoria-3) | 4 |
-| [Armaduras de torso](#categoria-4) | 36 |
 | [Armas, aljavas e escudos](#categoria-5) | 35 |
 | [Asas e adornos dorsais](#categoria-6) | 38 |
 | [Bases de refúgio](#categoria-7) | 15 |
-| [Botas](#categoria-8) | 33 |
 | [Decorações de refúgio](#categoria-9) | 36 |
 | [Dispositivos de mapas](#categoria-10) | 14 |
 | [Efeitos ao subir de nível](#categoria-11) | 11 |
@@ -21,14 +20,57 @@
 | [Efeitos de finalização](#categoria-15) | 24 |
 | [Efeitos de habilidades](#categoria-16) | 2 |
 | [Efeitos de personagem](#categoria-17) | 9 |
-| [Elmos](#categoria-18) | 39 |
+| [Elmos](#categoria-18) | 3 |
 | [Formas de serpe](#categoria-19) | 1 |
 | [Frascos e talismãs](#categoria-20) | 1 |
-| [Luvas](#categoria-21) | 33 |
 | [Mascotes](#categoria-22) | 42 |
 | [Molduras de retrato](#categoria-23) | 28 |
 | [Pegadas](#categoria-24) | 1 |
 | [Portais](#categoria-25) | 28 |
+
+<a id="categoria-4"></a>
+<a id="categoria-8"></a>
+<a id="categoria-21"></a>
+
+## Conjuntos de armadura
+
+Cada linha reúne os visuais do mesmo conjunto. Um travessão indica que o catálogo não registra uma peça para aquele espaço. Clique no nome da peça para abrir a ficha no PoE 2.
+
+| Conjunto | Elmo | Peitoral | Luvas | Botas |
+| --- | --- | --- | --- | --- |
+| **Apostle of Justice** | [Elmo "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Helmet "Apostle of Justice Helmet") | [Peitoral "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Body_Armour "Apostle of Justice Body Armour") | [Luvas "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Gloves "Apostle of Justice Gloves") | [Botas "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Boots "Apostle of Justice Boots") |
+| **Archon of Ash** | [Elmo do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Helmet "Archon of Ash Helmet") | [Peitoral do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Body_Armour "Archon of Ash Body Armour") | [Luvas do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Gloves "Archon of Ash Gloves") | [Botas do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Boots "Archon of Ash Boots") |
+| **Archon of Corruption** | [Elmo do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Helmet "Archon of Corruption Helmet") | [Peitoral do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Body_Armour "Archon of Corruption Body Armour") | [Luvas do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Gloves "Archon of Corruption Gloves") | [Botas do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Boots "Archon of Corruption Boots") |
+| **Archon of Destruction** | [Elmo do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Helmet "Archon of Destruction Helmet") | [Peitoral do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Body_Armour "Archon of Destruction Body Armour") | [Luvas do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Gloves "Archon of Destruction Gloves") | [Botas do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Boots "Archon of Destruction Boots") |
+| **Archon of Divinity** | [Elmo do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Helmet "Archon of Divinity Helmet") | [Peitoral do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Body_Armour "Archon of Divinity Body Armour") | [Luvas do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Gloves "Archon of Divinity Gloves") | [Botas do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Boots "Archon of Divinity Boots") |
+| **Archon of Rebirth** | [Elmo do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Helmet "Archon of Rebirth Helmet") | [Peitoral do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Body_Armour "Archon of Rebirth Body Armour") | [Luvas do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Gloves "Archon of Rebirth Gloves") | [Botas do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Boots "Archon of Rebirth Boots") |
+| **Awakened Precursor** | [Elmo Precursor Desperto](https://poe2db.tw/pt/Awakened_Precursor_Helmet "Awakened Precursor Helmet") | [Peitoral Precursor Desperto](https://poe2db.tw/pt/Awakened_Precursor_Body_Armour "Awakened Precursor Body Armour") | [Luvas Precursoras Despertas](https://poe2db.tw/pt/Awakened_Precursor_Gloves "Awakened Precursor Gloves") | [Botas Precursoras Despertas](https://poe2db.tw/pt/Awakened_Precursor_Boots "Awakened Precursor Boots") |
+| **Breachlord's Crusader** | [Elmo de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Helmet "Breachlord's Crusader Helmet") | [Peitoral de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Body_Armour "Breachlord's Crusader Body Armour") | [Luvas de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Gloves "Breachlord's Crusader Gloves") | [Botas de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Boots "Breachlord's Crusader Boots") |
+| **Breachlord's Knight** | [Elmo de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Helmet "Breachlord's Knight Helmet") | [Peitoral de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Body_Armour "Breachlord's Knight Body Armour") | [Luvas de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Gloves "Breachlord's Knight Gloves") | [Botas de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Boots "Breachlord's Knight Boots") |
+| **Corrupted Wendigo** | [Elmo do Wendigo Corrompido](https://poe2db.tw/pt/Corrupted_Wendigo_Helmet "Corrupted Wendigo Helmet") | [Peitoral do Wendigo Corrompido](https://poe2db.tw/pt/Corrupted_Wendigo_Body_Armour "Corrupted Wendigo Body Armour") | [Luvas do Wendigo Corrompidas](https://poe2db.tw/pt/Corrupted_Wendigo_Gloves "Corrupted Wendigo Gloves") | [Botas do Wendigo Corrompidas](https://poe2db.tw/pt/Corrupted_Wendigo_Boots "Corrupted Wendigo Boots") |
+| **Crocolisk** | [Elmo Crocolisco](https://poe2db.tw/pt/Crocolisk_Helmet "Crocolisk Helmet") | [Peitoral Crocolisco](https://poe2db.tw/pt/Crocolisk_Body_Armour "Crocolisk Body Armour") | [Luvas Crocoliscas](https://poe2db.tw/pt/Crocolisk_Gloves "Crocolisk Gloves") | [Botas Crocoliscas](https://poe2db.tw/pt/Crocolisk_Boots "Crocolisk Boots") |
+| **Cruel Trarthan Executioner** | [Elmo "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Helmet "Cruel Trarthan Executioner Helmet") | [Botas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Body_Armour "Cruel Trarthan Executioner Body Armour") | [Luvas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Gloves "Cruel Trarthan Executioner Gloves") | [Botas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Boots "Cruel Trarthan Executioner Boots") |
+| **Eldritch-touched Assassin** | [Elmo do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Helmet "Eldritch-touched Assassin Helmet") | [Peitoral do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Body_Armour "Eldritch-touched Assassin Body Armour") | [Luvas do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Gloves "Eldritch-touched Assassin Gloves") | [Botas do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Boots "Eldritch-touched Assassin Boots") |
+| **Eldritch-touched Emperor** | [Elmo do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Helmet "Eldritch-touched Emperor Helmet") | [Peitoral do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Body_Armour "Eldritch-touched Emperor Body Armour") | [Luvas do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Gloves "Eldritch-touched Emperor Gloves") | [Botas do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Boots "Eldritch-touched Emperor Boots") |
+| **Elite Bloodreaver** | [Elmo do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Helmet "Elite Bloodreaver Helmet") | [Peitoral do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Body_Armour "Elite Bloodreaver Body Armour") | [Luvas do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Gloves "Elite Bloodreaver Gloves") | [Botas do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Boots "Elite Bloodreaver Boots") |
+| **Feathered Wendigo** | [Elmo do Wendigo Emplumado](https://poe2db.tw/pt/Feathered_Wendigo_Helmet "Feathered Wendigo Helmet") | [Peitoral do Wendigo Emplumado](https://poe2db.tw/pt/Feathered_Wendigo_Body_Armour "Feathered Wendigo Body Armour") | [Luvas do Wendigo Emplumadas](https://poe2db.tw/pt/Feathered_Wendigo_Gloves "Feathered Wendigo Gloves") | [Botas do Wendigo Emplumadas](https://poe2db.tw/pt/Feathered_Wendigo_Boots "Feathered Wendigo Boots") |
+| **Fleshveil Marionette** | [Elmo da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Helmet "Fleshveil Marionette Helmet") | [Peitoral da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Body_Armour "Fleshveil Marionette Body Armour") | [Luvas da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Gloves "Fleshveil Marionette Gloves") | [Botas da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Boots "Fleshveil Marionette Boots") |
+| **Fractured Dreamer** | [Elmo Alternativo do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Alternate_Helmet "Fractured Dreamer Alternate Helmet")<br>[Elmo do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Helmet "Fractured Dreamer Helmet") | [Peitoral do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Body_Armour "Fractured Dreamer Body Armour") | [Luvas do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Gloves "Fractured Dreamer Gloves") | [Botas do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Boots "Fractured Dreamer Boots") |
+| **Fractured Nightmare** | [Elmo Alternativo do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Alternate_Helmet "Fractured Nightmare Alternate Helmet")<br>[Elmo do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Helmet "Fractured Nightmare Helmet") | [Peitoral do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Body_Armour "Fractured Nightmare Body Armour") | [Luvas do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Gloves "Fractured Nightmare Gloves") | [Botas do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Boots "Fractured Nightmare Boots") |
+| **Ghoulhunter** | [Elmo do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Helmet "Ghoulhunter Helmet") | [Peitoral do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Body_Armour "Ghoulhunter Body Armour") | [Luvas do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Gloves "Ghoulhunter Gloves") | [Botas do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Boots "Ghoulhunter Boots") |
+| **Goblin Shaman** | [Elmo do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Helmet "Goblin Shaman Helmet") | [Peitoral do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Body_Armour "Goblin Shaman Body Armour") | [Luvas do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Gloves "Goblin Shaman Gloves") | [Botas do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Boots "Goblin Shaman Boots") |
+| **Goblin Witchdoctor** | [Elmo do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Helmet "Goblin Witchdoctor Helmet") | [Peitoral do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Body_Armour "Goblin Witchdoctor Body Armour") | [Luvas do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Gloves "Goblin Witchdoctor Gloves") | [Botas do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Boots "Goblin Witchdoctor Boots") |
+| **Kalguuran Seafarer** | [Elmo do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Helmet "Kalguuran Seafarer Helmet") | [Peitoral do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Body_Armour "Kalguuran Seafarer Body Armour") | [Luvas do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Gloves "Kalguuran Seafarer Gloves") | [Botas do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Boots "Kalguuran Seafarer Boots") |
+| **King of the Faridun** | [Elmo do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Helmet "King of the Faridun Helmet") | [Peitoral do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Body_Armour "King of the Faridun Body Armour") | [Luvas do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Gloves "King of the Faridun Gloves") | [Botas do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Boots "King of the Faridun Boots") |
+| **Knight of Aldur** | [Elmo do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Helmet "Knight of Aldur Helmet") | [Peitoral do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Body_Armour "Knight of Aldur Body Armour") | [Luvas do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Gloves "Knight of Aldur Gloves") | [Botas do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Boots "Knight of Aldur Boots") |
+| **Knight of Divinity** | [Elmo do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Helmet "Knight of Divinity Helmet") | [Peitoral do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Body_Armour "Knight of Divinity Body Armour") | [Luvas do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Gloves "Knight of Divinity Gloves") | [Botas do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Boots "Knight of Divinity Boots") |
+| **Liberator of Wraeclast** | [Elmo do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Helmet "Liberator of Wraeclast Helmet") | [Peitoral do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Body_Armour "Liberator of Wraeclast Body Armour") | [Luvas do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Gloves "Liberator of Wraeclast Gloves") | [Botas do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Boots "Liberator of Wraeclast Boots") |
+| **Lord of Ogham** | [Elmo do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Helmet "Lord of Ogham Helmet") | [Peitoral do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Body_Armour "Lord of Ogham Body Armour") | [Luvas do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Gloves "Lord of Ogham Gloves") | [Botas do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Boots "Lord of Ogham Boots") |
+| **Porcelain Marionette** | [Elmo da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Helmet "Porcelain Marionette Helmet") | [Peitoral da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Body_Armour "Porcelain Marionette Body Armour") | [Luvas da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Gloves "Porcelain Marionette Gloves") | [Botas da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Boots "Porcelain Marionette Boots") |
+| **Stormborne** | [Elmo Fisgatormenta](https://poe2db.tw/pt/Stormborne_Helmet "Stormborne Helmet") | [Peitoral Fisgatormenta Caótico](https://poe2db.tw/pt/Chaotic_Stormborne_Body_Armour "Chaotic Stormborne Body Armour")<br>[Peitoral Fisgatormenta Frígido](https://poe2db.tw/pt/Frigid_Stormborne_Body_Armour "Frigid Stormborne Body Armour")<br>[Peitoral Fisgatormenta Infernal](https://poe2db.tw/pt/Infernal_Stormborne_Body_Armour "Infernal Stormborne Body Armour")<br>[Peitoral Fisgatormenta Trovejante](https://poe2db.tw/pt/Thunderous_Stormborne_Body_Armour "Thunderous Stormborne Body Armour") | [Luvas Fisgatormenta](https://poe2db.tw/pt/Stormborne_Gloves "Stormborne Gloves") | [Botas Fisgatormenta](https://poe2db.tw/pt/Stormborne_Boots "Stormborne Boots") |
+| **Thaumaturge of the Vaal** | [Elmo do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Helmet "Thaumaturge of the Vaal Helmet") | [Peitoral do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Body_Armour "Thaumaturge of the Vaal Body Armour") | [Luvas do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Gloves "Thaumaturge of the Vaal Gloves") | [Botas do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Boots "Thaumaturge of the Vaal Boots") |
+| **Warlord of the Karui** | [Elmo do Senhor da Guerra Karui Alternativo](https://poe2db.tw/pt/Warlord_of_the_Karui_Alternate_Helmet "Warlord of the Karui Alternate Helmet")<br>[Elmo do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Helmet "Warlord of the Karui Helmet") | [Peitoral do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Body_Armour "Warlord of the Karui Body Armour") | [Luvas do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Gloves "Warlord of the Karui Gloves") | [Botas do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Boots "Warlord of the Karui Boots") |
+| **Witchhunter** | [Elmo do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Helmet "Witchhunter Helmet") | [Peitoral do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Body_Armour "Witchhunter Body Armour") | [Luvas do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Gloves "Witchhunter Gloves") | [Botas do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Boots "Witchhunter Boots") |
 
 <a id="categoria-1"></a>
 
@@ -59,49 +101,6 @@
 | [Visual de Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Skin) | [Goblin Shaman Skin](https://poedb.tw/pt/Goblin_Shaman_Skin) |  |
 | [Visual de Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Skin) | [Goblin Witchdoctor Skin](https://poedb.tw/pt/Goblin_Witchdoctor_Skin) |  |
 | [Visual de Personagem Marionete de Prata](https://poe2db.tw/pt/Silver_Marionette_Character_Skin) | [Silver Marionette Character Skin](https://poedb.tw/pt/Silver_Marionette_Character_Skin) |  |
-
-<a id="categoria-4"></a>
-
-## Armaduras de torso
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Peitoral "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Body_Armour) | [Apostle of Justice Body Armour](https://poedb.tw/pt/Apostle_of_Justice_Body_Armour) | Rise of the Abyssal supporter pack: Apostle of Justice |
-| [Peitoral do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Body_Armour) | [Archon of Ash Body Armour](https://poedb.tw/pt/Archon_of_Ash_Body_Armour) |  |
-| [Peitoral do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Body_Armour) | [Archon of Corruption Body Armour](https://poedb.tw/pt/Archon_of_Corruption_Body_Armour) |  |
-| [Peitoral do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Body_Armour) | [Archon of Destruction Body Armour](https://poedb.tw/pt/Archon_of_Destruction_Body_Armour) |  |
-| [Peitoral do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Body_Armour) | [Archon of Divinity Body Armour](https://poedb.tw/pt/Archon_of_Divinity_Body_Armour) |  |
-| [Peitoral do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Body_Armour) | [Archon of Rebirth Body Armour](https://poedb.tw/pt/Archon_of_Rebirth_Body_Armour) |  |
-| [Peitoral Precursor Desperto](https://poe2db.tw/pt/Awakened_Precursor_Body_Armour) | [Awakened Precursor Body Armour](https://poedb.tw/pt/Awakened_Precursor_Body_Armour) | Last of the Druids supporter pack: Awakened Precursor |
-| [Peitoral de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Body_Armour) | [Breachlord's Crusader Body Armour](https://poedb.tw/pt/Breachlords_Crusader_Body_Armour) |  |
-| [Peitoral de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Body_Armour) | [Breachlord's Knight Body Armour](https://poedb.tw/pt/Breachlords_Knight_Body_Armour) |  |
-| [Peitoral Fisgatormenta Caótico](https://poe2db.tw/pt/Chaotic_Stormborne_Body_Armour) | [Chaotic Stormborne Body Armour](https://poedb.tw/pt/Chaotic_Stormborne_Body_Armour) |  |
-| [Peitoral do Wendigo Corrompido](https://poe2db.tw/pt/Corrupted_Wendigo_Body_Armour) | [Corrupted Wendigo Body Armour](https://poedb.tw/pt/Corrupted_Wendigo_Body_Armour) |  |
-| [Peitoral Crocolisco](https://poe2db.tw/pt/Crocolisk_Body_Armour) | [Crocolisk Body Armour](https://poedb.tw/pt/Crocolisk_Body_Armour) |  |
-| [Botas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Body_Armour) | [Cruel Trarthan Executioner Body Armour](https://poedb.tw/pt/Cruel_Trarthan_Executioner_Body_Armour) | Rise of the Abyssal supporter pack: Cruel Trarthan Executioner |
-| [Peitoral do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Body_Armour) | [Eldritch-touched Assassin Body Armour](https://poedb.tw/pt/Eldritch-touched_Assassin_Body_Armour) |  |
-| [Peitoral do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Body_Armour) | [Eldritch-touched Emperor Body Armour](https://poedb.tw/pt/Eldritch-touched_Emperor_Body_Armour) |  |
-| [Peitoral do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Body_Armour) | [Elite Bloodreaver Body Armour](https://poedb.tw/pt/Elite_Bloodreaver_Body_Armour) | Return of the Ancients supporter pack: Elite Bloodreaver |
-| [Peitoral do Wendigo Emplumado](https://poe2db.tw/pt/Feathered_Wendigo_Body_Armour) | [Feathered Wendigo Body Armour](https://poedb.tw/pt/Feathered_Wendigo_Body_Armour) |  |
-| [Peitoral da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Body_Armour) | [Fleshveil Marionette Body Armour](https://poedb.tw/pt/Fleshveil_Marionette_Body_Armour) |  |
-| [Peitoral do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Body_Armour) | [Fractured Dreamer Body Armour](https://poedb.tw/pt/Fractured_Dreamer_Body_Armour) |  |
-| [Peitoral do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Body_Armour) | [Fractured Nightmare Body Armour](https://poedb.tw/pt/Fractured_Nightmare_Body_Armour) |  |
-| [Peitoral Fisgatormenta Frígido](https://poe2db.tw/pt/Frigid_Stormborne_Body_Armour) | [Frigid Stormborne Body Armour](https://poedb.tw/pt/Frigid_Stormborne_Body_Armour) |  |
-| [Peitoral do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Body_Armour) | [Ghoulhunter Body Armour](https://poedb.tw/pt/Ghoulhunter_Body_Armour) |  |
-| [Peitoral do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Body_Armour) | [Goblin Shaman Body Armour](https://poedb.tw/pt/Goblin_Shaman_Body_Armour) |  |
-| [Peitoral do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Body_Armour) | [Goblin Witchdoctor Body Armour](https://poedb.tw/pt/Goblin_Witchdoctor_Body_Armour) |  |
-| [Peitoral Fisgatormenta Infernal](https://poe2db.tw/pt/Infernal_Stormborne_Body_Armour) | [Infernal Stormborne Body Armour](https://poedb.tw/pt/Infernal_Stormborne_Body_Armour) |  |
-| [Peitoral do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Body_Armour) | [Kalguuran Seafarer Body Armour](https://poedb.tw/pt/Kalguuran_Seafarer_Body_Armour) | Last of the Druids supporter pack: Kalguuran Seafarer |
-| [Peitoral do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Body_Armour) | [King of the Faridun Body Armour](https://poedb.tw/pt/King_of_the_Faridun_Body_Armour) | Path of Exile 2 Early Access supporter pack: King of the Faridun |
-| [Peitoral do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Body_Armour) | [Knight of Aldur Body Armour](https://poedb.tw/pt/Knight_of_Aldur_Body_Armour) |  |
-| [Peitoral do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Body_Armour) | [Knight of Divinity Body Armour](https://poedb.tw/pt/Knight_of_Divinity_Body_Armour) | Return of the Ancients supporter pack: Knight of Divinity |
-| [Peitoral do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Body_Armour) | [Liberator of Wraeclast Body Armour](https://poedb.tw/pt/Liberator_of_Wraeclast_Body_Armour) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
-| [Peitoral do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Body_Armour) | [Lord of Ogham Body Armour](https://poedb.tw/pt/Lord_of_Ogham_Body_Armour) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
-| [Peitoral da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Body_Armour) | [Porcelain Marionette Body Armour](https://poedb.tw/pt/Porcelain_Marionette_Body_Armour) |  |
-| [Peitoral do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Body_Armour) | [Thaumaturge of the Vaal Body Armour](https://poedb.tw/pt/Thaumaturge_of_the_Vaal_Body_Armour) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
-| [Peitoral Fisgatormenta Trovejante](https://poe2db.tw/pt/Thunderous_Stormborne_Body_Armour) | [Thunderous Stormborne Body Armour](https://poedb.tw/pt/Thunderous_Stormborne_Body_Armour) |  |
-| [Peitoral do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Body_Armour) | [Warlord of the Karui Body Armour](https://poedb.tw/pt/Warlord_of_the_Karui_Body_Armour) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
-| [Peitoral do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Body_Armour) | [Witchhunter Body Armour](https://poedb.tw/pt/Witchhunter_Body_Armour) |  |
 
 <a id="categoria-5"></a>
 
@@ -211,46 +210,6 @@
 | [Refúgio: O Encouraçado](https://poe2db.tw/pt/The_Dreadnought_Hideout) | [The Dreadnought Hideout](https://poedb.tw/pt/The_Dreadnought_Hideout) | Pacote de apoiador — King of the Faridun |
 | [Refúgio Planícies do Vastiri](https://poe2db.tw/pt/Vastiri_Plains_Hideout) | [Vastiri Plains Hideout](https://poedb.tw/pt/Vastiri_Plains_Hideout) | Caixa misteriosa — The Last of the Druids |
 | [Refúgio Caverna Vulcânica](https://poe2db.tw/pt/Volcanic_Cave_Hideout) | [Volcanic Cave Hideout](https://poedb.tw/pt/Volcanic_Cave_Hideout) | Caixa misteriosa — Return of the Ancients |
-
-<a id="categoria-8"></a>
-
-## Botas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Botas "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Boots) | [Apostle of Justice Boots](https://poedb.tw/pt/Apostle_of_Justice_Boots) | Rise of the Abyssal supporter pack: Apostle of Justice |
-| [Botas do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Boots) | [Archon of Ash Boots](https://poedb.tw/pt/Archon_of_Ash_Boots) |  |
-| [Botas do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Boots) | [Archon of Corruption Boots](https://poedb.tw/pt/Archon_of_Corruption_Boots) |  |
-| [Botas do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Boots) | [Archon of Destruction Boots](https://poedb.tw/pt/Archon_of_Destruction_Boots) |  |
-| [Botas do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Boots) | [Archon of Divinity Boots](https://poedb.tw/pt/Archon_of_Divinity_Boots) |  |
-| [Botas do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Boots) | [Archon of Rebirth Boots](https://poedb.tw/pt/Archon_of_Rebirth_Boots) |  |
-| [Botas Precursoras Despertas](https://poe2db.tw/pt/Awakened_Precursor_Boots) | [Awakened Precursor Boots](https://poedb.tw/pt/Awakened_Precursor_Boots) | Last of the Druids supporter pack: Awakened Precursor |
-| [Botas de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Boots) | [Breachlord's Crusader Boots](https://poedb.tw/pt/Breachlords_Crusader_Boots) |  |
-| [Botas de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Boots) | [Breachlord's Knight Boots](https://poedb.tw/pt/Breachlords_Knight_Boots) |  |
-| [Botas do Wendigo Corrompidas](https://poe2db.tw/pt/Corrupted_Wendigo_Boots) | [Corrupted Wendigo Boots](https://poedb.tw/pt/Corrupted_Wendigo_Boots) |  |
-| [Botas Crocoliscas](https://poe2db.tw/pt/Crocolisk_Boots) | [Crocolisk Boots](https://poedb.tw/pt/Crocolisk_Boots) |  |
-| [Botas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Boots) | [Cruel Trarthan Executioner Boots](https://poedb.tw/pt/Cruel_Trarthan_Executioner_Boots) | Rise of the Abyssal supporter pack: Cruel Trarthan Executioner |
-| [Botas do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Boots) | [Eldritch-touched Assassin Boots](https://poedb.tw/pt/Eldritch-touched_Assassin_Boots) |  |
-| [Botas do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Boots) | [Eldritch-touched Emperor Boots](https://poedb.tw/pt/Eldritch-touched_Emperor_Boots) |  |
-| [Botas do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Boots) | [Elite Bloodreaver Boots](https://poedb.tw/pt/Elite_Bloodreaver_Boots) | Return of the Ancients supporter pack: Elite Bloodreaver |
-| [Botas do Wendigo Emplumadas](https://poe2db.tw/pt/Feathered_Wendigo_Boots) | [Feathered Wendigo Boots](https://poedb.tw/pt/Feathered_Wendigo_Boots) |  |
-| [Botas da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Boots) | [Fleshveil Marionette Boots](https://poedb.tw/pt/Fleshveil_Marionette_Boots) |  |
-| [Botas do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Boots) | [Fractured Dreamer Boots](https://poedb.tw/pt/Fractured_Dreamer_Boots) |  |
-| [Botas do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Boots) | [Fractured Nightmare Boots](https://poedb.tw/pt/Fractured_Nightmare_Boots) |  |
-| [Botas do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Boots) | [Ghoulhunter Boots](https://poedb.tw/pt/Ghoulhunter_Boots) |  |
-| [Botas do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Boots) | [Goblin Shaman Boots](https://poedb.tw/pt/Goblin_Shaman_Boots) |  |
-| [Botas do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Boots) | [Goblin Witchdoctor Boots](https://poedb.tw/pt/Goblin_Witchdoctor_Boots) |  |
-| [Botas do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Boots) | [Kalguuran Seafarer Boots](https://poedb.tw/pt/Kalguuran_Seafarer_Boots) | Last of the Druids supporter pack: Kalguuran Seafarer |
-| [Botas do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Boots) | [King of the Faridun Boots](https://poedb.tw/pt/King_of_the_Faridun_Boots) | Path of Exile 2 Early Access supporter pack: King of the Faridun |
-| [Botas do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Boots) | [Knight of Aldur Boots](https://poedb.tw/pt/Knight_of_Aldur_Boots) |  |
-| [Botas do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Boots) | [Knight of Divinity Boots](https://poedb.tw/pt/Knight_of_Divinity_Boots) | Return of the Ancients supporter pack: Knight of Divinity |
-| [Botas do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Boots) | [Liberator of Wraeclast Boots](https://poedb.tw/pt/Liberator_of_Wraeclast_Boots) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
-| [Botas do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Boots) | [Lord of Ogham Boots](https://poedb.tw/pt/Lord_of_Ogham_Boots) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
-| [Botas da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Boots) | [Porcelain Marionette Boots](https://poedb.tw/pt/Porcelain_Marionette_Boots) |  |
-| [Botas Fisgatormenta](https://poe2db.tw/pt/Stormborne_Boots) | [Stormborne Boots](https://poedb.tw/pt/Stormborne_Boots) |  |
-| [Botas do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Boots) | [Thaumaturge of the Vaal Boots](https://poedb.tw/pt/Thaumaturge_of_the_Vaal_Boots) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
-| [Botas do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Boots) | [Warlord of the Karui Boots](https://poedb.tw/pt/Warlord_of_the_Karui_Boots) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
-| [Botas do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Boots) | [Witchhunter Boots](https://poedb.tw/pt/Witchhunter_Boots) |  |
 
 <a id="categoria-9"></a>
 
@@ -448,45 +407,9 @@
 
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
-| [Elmo "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Helmet) | [Apostle of Justice Helmet](https://poedb.tw/pt/Apostle_of_Justice_Helmet) | Rise of the Abyssal supporter pack: Apostle of Justice |
-| [Elmo do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Helmet) | [Archon of Ash Helmet](https://poedb.tw/pt/Archon_of_Ash_Helmet) |  |
-| [Elmo do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Helmet) | [Archon of Corruption Helmet](https://poedb.tw/pt/Archon_of_Corruption_Helmet) |  |
-| [Elmo do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Helmet) | [Archon of Destruction Helmet](https://poedb.tw/pt/Archon_of_Destruction_Helmet) |  |
-| [Elmo do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Helmet) | [Archon of Divinity Helmet](https://poedb.tw/pt/Archon_of_Divinity_Helmet) |  |
-| [Elmo do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Helmet) | [Archon of Rebirth Helmet](https://poedb.tw/pt/Archon_of_Rebirth_Helmet) |  |
-| [Elmo Precursor Desperto](https://poe2db.tw/pt/Awakened_Precursor_Helmet) | [Awakened Precursor Helmet](https://poedb.tw/pt/Awakened_Precursor_Helmet) | Last of the Druids supporter pack: Awakened Precursor |
-| [Elmo de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Helmet) | [Breachlord's Crusader Helmet](https://poedb.tw/pt/Breachlords_Crusader_Helmet) |  |
-| [Elmo de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Helmet) | [Breachlord's Knight Helmet](https://poedb.tw/pt/Breachlords_Knight_Helmet) |  |
-| [Elmo do Wendigo Corrompido](https://poe2db.tw/pt/Corrupted_Wendigo_Helmet) | [Corrupted Wendigo Helmet](https://poedb.tw/pt/Corrupted_Wendigo_Helmet) |  |
-| [Elmo Crocolisco](https://poe2db.tw/pt/Crocolisk_Helmet) | [Crocolisk Helmet](https://poedb.tw/pt/Crocolisk_Helmet) |  |
-| [Elmo "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Helmet) | [Cruel Trarthan Executioner Helmet](https://poedb.tw/pt/Cruel_Trarthan_Executioner_Helmet) | Rise of the Abyssal supporter pack: Cruel Trarthan Executioner |
-| [Elmo do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Helmet) | [Eldritch-touched Assassin Helmet](https://poedb.tw/pt/Eldritch-touched_Assassin_Helmet) |  |
-| [Elmo do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Helmet) | [Eldritch-touched Emperor Helmet](https://poedb.tw/pt/Eldritch-touched_Emperor_Helmet) |  |
-| [Elmo do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Helmet) | [Elite Bloodreaver Helmet](https://poedb.tw/pt/Elite_Bloodreaver_Helmet) | Return of the Ancients supporter pack: Elite Bloodreaver |
 | [Capuz do Exilado](https://poe2db.tw/pt/Exiles_Hood) | [Exile's Hood](https://poedb.tw/pt/Exiles_Hood) |  |
-| [Elmo do Wendigo Emplumado](https://poe2db.tw/pt/Feathered_Wendigo_Helmet) | [Feathered Wendigo Helmet](https://poedb.tw/pt/Feathered_Wendigo_Helmet) |  |
-| [Elmo da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Helmet) | [Fleshveil Marionette Helmet](https://poedb.tw/pt/Fleshveil_Marionette_Helmet) |  |
-| [Elmo Alternativo do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Alternate_Helmet) | [Fractured Dreamer Alternate Helmet](https://poedb.tw/pt/Fractured_Dreamer_Alternate_Helmet) |  |
-| [Elmo do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Helmet) | [Fractured Dreamer Helmet](https://poedb.tw/pt/Fractured_Dreamer_Helmet) |  |
-| [Elmo Alternativo do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Alternate_Helmet) | [Fractured Nightmare Alternate Helmet](https://poedb.tw/pt/Fractured_Nightmare_Alternate_Helmet) |  |
-| [Elmo do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Helmet) | [Fractured Nightmare Helmet](https://poedb.tw/pt/Fractured_Nightmare_Helmet) |  |
-| [Elmo do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Helmet) | [Ghoulhunter Helmet](https://poedb.tw/pt/Ghoulhunter_Helmet) |  |
-| [Elmo do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Helmet) | [Goblin Shaman Helmet](https://poedb.tw/pt/Goblin_Shaman_Helmet) |  |
-| [Elmo do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Helmet) | [Goblin Witchdoctor Helmet](https://poedb.tw/pt/Goblin_Witchdoctor_Helmet) |  |
 | [Elmo do Abissal](https://poe2db.tw/pt/Helmet_of_the_Abyssal) | [Helmet of the Abyssal](https://poedb.tw/pt/Helmet_of_the_Abyssal) | Twitch Drops: The Third Edict Launch |
-| [Elmo do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Helmet) | [Kalguuran Seafarer Helmet](https://poedb.tw/pt/Kalguuran_Seafarer_Helmet) | Last of the Druids supporter pack: Kalguuran Seafarer |
-| [Elmo do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Helmet) | [King of the Faridun Helmet](https://poedb.tw/pt/King_of_the_Faridun_Helmet) | Path of Exile 2 Early Access supporter pack: King of the Faridun |
-| [Elmo do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Helmet) | [Knight of Aldur Helmet](https://poedb.tw/pt/Knight_of_Aldur_Helmet) |  |
-| [Elmo do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Helmet) | [Knight of Divinity Helmet](https://poedb.tw/pt/Knight_of_Divinity_Helmet) | Return of the Ancients supporter pack: Knight of Divinity |
-| [Elmo do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Helmet) | [Liberator of Wraeclast Helmet](https://poedb.tw/pt/Liberator_of_Wraeclast_Helmet) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
-| [Elmo do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Helmet) | [Lord of Ogham Helmet](https://poedb.tw/pt/Lord_of_Ogham_Helmet) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
 | [Máscara dos Vaal](https://poe2db.tw/pt/Mask_of_the_Vaal) | [Mask of the Vaal](https://poedb.tw/pt/Mask_of_the_Vaal) | Twitch Drops: The Last of the Druids Launch |
-| [Elmo da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Helmet) | [Porcelain Marionette Helmet](https://poedb.tw/pt/Porcelain_Marionette_Helmet) |  |
-| [Elmo Fisgatormenta](https://poe2db.tw/pt/Stormborne_Helmet) | [Stormborne Helmet](https://poedb.tw/pt/Stormborne_Helmet) |  |
-| [Elmo do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Helmet) | [Thaumaturge of the Vaal Helmet](https://poedb.tw/pt/Thaumaturge_of_the_Vaal_Helmet) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
-| [Elmo do Senhor da Guerra Karui Alternativo](https://poe2db.tw/pt/Warlord_of_the_Karui_Alternate_Helmet) | [Warlord of the Karui Alternate Helmet](https://poedb.tw/pt/Warlord_of_the_Karui_Alternate_Helmet) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
-| [Elmo do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Helmet) | [Warlord of the Karui Helmet](https://poedb.tw/pt/Warlord_of_the_Karui_Helmet) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
-| [Elmo do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Helmet) | [Witchhunter Helmet](https://poedb.tw/pt/Witchhunter_Helmet) |  |
 
 <a id="categoria-19"></a>
 
@@ -503,46 +426,6 @@
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
 | [Efeito: Frasco de Raio Energizante](https://poe2db.tw/pt/Energising_Bolt_Flask_Effect) | [Energising Bolt Flask Effect](https://poedb.tw/pt/Energising_Bolt_Flask_Effect) | Twitch Drops: Path of Exile 2 in Early Access Launch |
-
-<a id="categoria-21"></a>
-
-## Luvas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Luvas "Apóstolo da Justiça"](https://poe2db.tw/pt/Apostle_of_Justice_Gloves) | [Apostle of Justice Gloves](https://poedb.tw/pt/Apostle_of_Justice_Gloves) | Rise of the Abyssal supporter pack: Apostle of Justice |
-| [Luvas do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Gloves) | [Archon of Ash Gloves](https://poedb.tw/pt/Archon_of_Ash_Gloves) |  |
-| [Luvas do Arconte da Corrupção](https://poe2db.tw/pt/Archon_of_Corruption_Gloves) | [Archon of Corruption Gloves](https://poedb.tw/pt/Archon_of_Corruption_Gloves) |  |
-| [Luvas do Arconte da Destruição](https://poe2db.tw/pt/Archon_of_Destruction_Gloves) | [Archon of Destruction Gloves](https://poedb.tw/pt/Archon_of_Destruction_Gloves) |  |
-| [Luvas do Arconte da Divindade](https://poe2db.tw/pt/Archon_of_Divinity_Gloves) | [Archon of Divinity Gloves](https://poedb.tw/pt/Archon_of_Divinity_Gloves) |  |
-| [Luvas do Arconte do Renascimento](https://poe2db.tw/pt/Archon_of_Rebirth_Gloves) | [Archon of Rebirth Gloves](https://poedb.tw/pt/Archon_of_Rebirth_Gloves) |  |
-| [Luvas Precursoras Despertas](https://poe2db.tw/pt/Awakened_Precursor_Gloves) | [Awakened Precursor Gloves](https://poedb.tw/pt/Awakened_Precursor_Gloves) | Last of the Druids supporter pack: Awakened Precursor |
-| [Luvas de Cruzado do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Crusader_Gloves) | [Breachlord's Crusader Gloves](https://poedb.tw/pt/Breachlords_Crusader_Gloves) |  |
-| [Luvas de Cavaleiro do Lorde da Fenda](https://poe2db.tw/pt/Breachlords_Knight_Gloves) | [Breachlord's Knight Gloves](https://poedb.tw/pt/Breachlords_Knight_Gloves) |  |
-| [Luvas do Wendigo Corrompidas](https://poe2db.tw/pt/Corrupted_Wendigo_Gloves) | [Corrupted Wendigo Gloves](https://poedb.tw/pt/Corrupted_Wendigo_Gloves) |  |
-| [Luvas Crocoliscas](https://poe2db.tw/pt/Crocolisk_Gloves) | [Crocolisk Gloves](https://poedb.tw/pt/Crocolisk_Gloves) |  |
-| [Luvas "Algoz Trarthano Cruel"](https://poe2db.tw/pt/Cruel_Trarthan_Executioner_Gloves) | [Cruel Trarthan Executioner Gloves](https://poedb.tw/pt/Cruel_Trarthan_Executioner_Gloves) | Rise of the Abyssal supporter pack: Cruel Trarthan Executioner |
-| [Luvas do Assassino Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Assassin_Gloves) | [Eldritch-touched Assassin Gloves](https://poedb.tw/pt/Eldritch-touched_Assassin_Gloves) |  |
-| [Luvas do Imperador Tocado pelo Sobrenatural](https://poe2db.tw/pt/Eldritch-touched_Emperor_Gloves) | [Eldritch-touched Emperor Gloves](https://poedb.tw/pt/Eldritch-touched_Emperor_Gloves) |  |
-| [Luvas do Saqueador de Sangue de Elite](https://poe2db.tw/pt/Elite_Bloodreaver_Gloves) | [Elite Bloodreaver Gloves](https://poedb.tw/pt/Elite_Bloodreaver_Gloves) | Return of the Ancients supporter pack: Elite Bloodreaver |
-| [Luvas do Wendigo Emplumadas](https://poe2db.tw/pt/Feathered_Wendigo_Gloves) | [Feathered Wendigo Gloves](https://poedb.tw/pt/Feathered_Wendigo_Gloves) |  |
-| [Luvas da Marionete do Véu de Carne](https://poe2db.tw/pt/Fleshveil_Marionette_Gloves) | [Fleshveil Marionette Gloves](https://poedb.tw/pt/Fleshveil_Marionette_Gloves) |  |
-| [Luvas do Sonhador Rompido](https://poe2db.tw/pt/Fractured_Dreamer_Gloves) | [Fractured Dreamer Gloves](https://poedb.tw/pt/Fractured_Dreamer_Gloves) |  |
-| [Luvas do Pesadelo Rompido](https://poe2db.tw/pt/Fractured_Nightmare_Gloves) | [Fractured Nightmare Gloves](https://poedb.tw/pt/Fractured_Nightmare_Gloves) |  |
-| [Luvas do Caçador de Carniçais](https://poe2db.tw/pt/Ghoulhunter_Gloves) | [Ghoulhunter Gloves](https://poedb.tw/pt/Ghoulhunter_Gloves) |  |
-| [Luvas do Xamã Goblin](https://poe2db.tw/pt/Goblin_Shaman_Gloves) | [Goblin Shaman Gloves](https://poedb.tw/pt/Goblin_Shaman_Gloves) |  |
-| [Luvas do Curandeiro Goblin](https://poe2db.tw/pt/Goblin_Witchdoctor_Gloves) | [Goblin Witchdoctor Gloves](https://poedb.tw/pt/Goblin_Witchdoctor_Gloves) |  |
-| [Luvas do Navegante Kalguurano](https://poe2db.tw/pt/Kalguuran_Seafarer_Gloves) | [Kalguuran Seafarer Gloves](https://poedb.tw/pt/Kalguuran_Seafarer_Gloves) | Last of the Druids supporter pack: Kalguuran Seafarer |
-| [Luvas do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Gloves) | [King of the Faridun Gloves](https://poedb.tw/pt/King_of_the_Faridun_Gloves) | Path of Exile 2 Early Access supporter pack: King of the Faridun |
-| [Luvas do Cavaleiro de Aldur](https://poe2db.tw/pt/Knight_of_Aldur_Gloves) | [Knight of Aldur Gloves](https://poedb.tw/pt/Knight_of_Aldur_Gloves) |  |
-| [Luvas do Cavaleiro da Divindade](https://poe2db.tw/pt/Knight_of_Divinity_Gloves) | [Knight of Divinity Gloves](https://poedb.tw/pt/Knight_of_Divinity_Gloves) | Return of the Ancients supporter pack: Knight of Divinity |
-| [Luvas do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Gloves) | [Liberator of Wraeclast Gloves](https://poedb.tw/pt/Liberator_of_Wraeclast_Gloves) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
-| [Luvas do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Gloves) | [Lord of Ogham Gloves](https://poedb.tw/pt/Lord_of_Ogham_Gloves) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
-| [Luvas da Marionete de Porcelana](https://poe2db.tw/pt/Porcelain_Marionette_Gloves) | [Porcelain Marionette Gloves](https://poedb.tw/pt/Porcelain_Marionette_Gloves) |  |
-| [Luvas Fisgatormenta](https://poe2db.tw/pt/Stormborne_Gloves) | [Stormborne Gloves](https://poedb.tw/pt/Stormborne_Gloves) |  |
-| [Luvas do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Gloves) | [Thaumaturge of the Vaal Gloves](https://poedb.tw/pt/Thaumaturge_of_the_Vaal_Gloves) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
-| [Luvas do Senhor da Guerra Karui](https://poe2db.tw/pt/Warlord_of_the_Karui_Gloves) | [Warlord of the Karui Gloves](https://poedb.tw/pt/Warlord_of_the_Karui_Gloves) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
-| [Luvas do Caçador de Bruxas](https://poe2db.tw/pt/Witchhunter_Gloves) | [Witchhunter Gloves](https://poedb.tw/pt/Witchhunter_Gloves) |  |
 
 <a id="categoria-22"></a>
 

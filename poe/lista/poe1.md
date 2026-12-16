@@ -4,17 +4,16 @@
 
 | Categoria | Registros |
 | --- | ---: |
+| [Conjuntos de armadura (102)](#conjuntos-de-armadura) | 429 peças |
 | [Acessórios de cintura](#categoria-1) | 1 |
 | [Acessórios de elmo](#categoria-2) | 16 |
 | [Amuletos](#categoria-3) | 27 |
 | [Anéis](#categoria-4) | 39 |
 | [Aparições](#categoria-5) | 2 |
 | [Aparências de personagem](#categoria-6) | 1 |
-| [Armaduras de torso](#categoria-7) | 101 |
 | [Armas, aljavas e escudos](#categoria-8) | 53 |
 | [Asas e adornos dorsais](#categoria-9) | 152 |
 | [Bases de refúgio](#categoria-10) | 8 |
-| [Botas](#categoria-11) | 100 |
 | [Cintos](#categoria-12) | 12 |
 | [Cursores](#categoria-13) | 5 |
 | [Decorações de refúgio](#categoria-14) | 40 |
@@ -27,15 +26,127 @@
 | [Efeitos de finalização](#categoria-21) | 31 |
 | [Efeitos de habilidades](#categoria-22) | 1 |
 | [Efeitos de personagem](#categoria-23) | 30 |
-| [Elmos](#categoria-24) | 131 |
+| [Elmos](#categoria-24) | 3 |
 | [Frascos e talismãs](#categoria-25) | 5 |
 | [Joias](#categoria-26) | 1 |
-| [Luvas](#categoria-27) | 102 |
+| [Luvas](#categoria-27) | 2 |
 | [Mascotes](#categoria-28) | 141 |
 | [Molduras de retrato](#categoria-29) | 176 |
 | [Música do refúgio](#categoria-30) | 1 |
 | [Pegadas](#categoria-31) | 102 |
 | [Portais](#categoria-32) | 59 |
+
+<a id="categoria-7"></a>
+<a id="categoria-11"></a>
+
+## Conjuntos de armadura
+
+Cada linha reúne os visuais do mesmo conjunto. Um travessão indica que o catálogo não registra uma peça para aquele espaço. Clique no nome da peça para abrir a ficha no PoE 2.
+
+| Conjunto | Elmo | Peitoral | Luvas | Botas |
+| --- | --- | --- | --- | --- |
+| **Abyss Core** | [Coroa do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Crown "Abyss Core Crown")<br>[Elmo do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Helmet "Abyss Core Helmet") | [Peitoral do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Body_Armour "Abyss Core Body Armour") | [Luvas do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Gloves "Abyss Core Gloves") | [Botas do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Boots "Abyss Core Boots") |
+| **Acolyte's Penance** | [Elmo da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Helmet "Acolyte's Penance Helmet") | [Peitoral da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Body_Armour "Acolyte's Penance Body Armour") | [Luvas da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Gloves "Acolyte's Penance Gloves") | [Botas da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Boots "Acolyte's Penance Boots") |
+| **Ancient Dread** | [Elmo do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Helmet "Ancient Dread Helmet") | [Peitoral do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Body_Armour "Ancient Dread Body Armour") | [Luvas do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Gloves "Ancient Dread Gloves") | [Botas do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Boots "Ancient Dread Boots") |
+| **Angelic** | [Elmo Angelical](https://poe2db.tw/pt/Angelic_Helmet "Angelic Helmet")<br>[Capuz Angelical](https://poe2db.tw/pt/Angelic_Hood "Angelic Hood") | [Peitoral Angelical](https://poe2db.tw/pt/Angelic_Body_Armour "Angelic Body Armour") | [Luvas Angelicais](https://poe2db.tw/pt/Angelic_Gloves "Angelic Gloves") | [Botas Angelicais](https://poe2db.tw/pt/Angelic_Boots "Angelic Boots") |
+| **Arachnamagus** | [Elmo do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Helmet "Arachnamagus Helmet") | [Peitoral do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Body_Armour "Arachnamagus Body Armour") | [Luvas do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Gloves "Arachnamagus Gloves") | [Botas do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Boots "Arachnamagus Boots") |
+| **Arcane** | [Elmo Arcano](https://poe2db.tw/pt/Arcane_Helmet "Arcane Helmet") | [Peitoral Arcano](https://poe2db.tw/pt/Arcane_Body_Armour "Arcane Body Armour") | [Luvas Arcanas](https://poe2db.tw/pt/Arcane_Gloves "Arcane Gloves") | [Botas Arcanas](https://poe2db.tw/pt/Arcane_Boots "Arcane Boots") |
+| **Archon of the Atlas** | [Elmo do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Helmet "Archon of the Atlas Helmet") | [Peitoral do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Body_Armour "Archon of the Atlas Body Armour") | [Luvas do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Gloves "Archon of the Atlas Gloves") | [Botas do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Boots "Archon of the Atlas Boots") |
+| **Arctic** | [Elmo Ártico](https://poe2db.tw/pt/Arctic_Helmet "Arctic Helmet") | [Peitoral Ártico](https://poe2db.tw/pt/Arctic_Body_Armour "Arctic Body Armour") | [Luvas Árticas](https://poe2db.tw/pt/Arctic_Gloves "Arctic Gloves") | [Botas Árticas](https://poe2db.tw/pt/Arctic_Boots "Arctic Boots") |
+| **Arctic Crystal** | [Elmo de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Helmet "Arctic Crystal Helmet") | [Peitoral de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Body_Armour "Arctic Crystal Body Armour") | [Luvas de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Gloves "Arctic Crystal Gloves") | [Botas de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Boots "Arctic Crystal Boots") |
+| **Ashcaller** | [Elmo do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Helmet "Ashcaller Helmet") | [Peitoral do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Body_Armour "Ashcaller Body Armour") | [Luvas do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Gloves "Ashcaller Gloves") | [Botas do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Boots "Ashcaller Boots") |
+| **Assassin** | [Elmo do Assassino](https://poe2db.tw/pt/Assassin_Helmet "Assassin Helmet")<br>[Capuz do Assassino](https://poe2db.tw/pt/Assassin_Hood "Assassin Hood") | [Peitoral do Assassino](https://poe2db.tw/pt/Assassin_Body_Armour "Assassin Body Armour") | [Luvas do Assassino](https://poe2db.tw/pt/Assassin_Gloves "Assassin Gloves") | [Botas do Assassino](https://poe2db.tw/pt/Assassin_Boots "Assassin Boots") |
+| **Atlantis** | [Elmo de Atlantis](https://poe2db.tw/pt/Atlantis_Helmet "Atlantis Helmet")<br>[Capuz de Atlantis](https://poe2db.tw/pt/Atlantis_Hood "Atlantis Hood") | [Peitoral de Atlantis](https://poe2db.tw/pt/Atlantis_Body_Armour "Atlantis Body Armour") | [Luvas de Atlantis](https://poe2db.tw/pt/Atlantis_Gloves "Atlantis Gloves") | [Botas de Atlantis](https://poe2db.tw/pt/Atlantis_Boots "Atlantis Boots") |
+| **Autumn Knight** | [Elmo do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Helmet "Autumn Knight Helmet") | [Peitoral do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Body_Armour "Autumn Knight Body Armour") | [Luvas do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Gloves "Autumn Knight Gloves") | [Botas do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Boots "Autumn Knight Boots") |
+| **Basilisk** | [Elmo do Basilisco](https://poe2db.tw/pt/Basilisk_Helmet "Basilisk Helmet")<br>[Capuz do Basilisco](https://poe2db.tw/pt/Basilisk_Hood "Basilisk Hood") | [Peitoral do Basilisco](https://poe2db.tw/pt/Basilisk_Body_Armour "Basilisk Body Armour") | [Luvas do Basilisco](https://poe2db.tw/pt/Basilisk_Gloves "Basilisk Gloves") | [Botas do Basilisco](https://poe2db.tw/pt/Basilisk_Boots "Basilisk Boots") |
+| **Black and White** | [Elmo Preto e Branco](https://poe2db.tw/pt/Black_and_White_Helmet "Black and White Helmet")<br>[Capuz Preto e Branco](https://poe2db.tw/pt/Black_and_White_Hood "Black and White Hood") | [Peitoral Preto e Branco](https://poe2db.tw/pt/Black_and_White_Body_Armour "Black and White Body Armour") | [Luvas Preto e Branco](https://poe2db.tw/pt/Black_and_White_Gloves "Black and White Gloves") | [Botas Preto e Branco](https://poe2db.tw/pt/Black_and_White_Boots "Black and White Boots") |
+| **Blackwater Regent** | [Elmo do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Helmet "Blackwater Regent Helmet") | [Peitoral do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Body_Armour "Blackwater Regent Body Armour") | [Luvas do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Gloves "Blackwater Regent Gloves") | [Botas do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Boots "Blackwater Regent Boots") |
+| **Blightborn** | [Elmo do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Helmet "Blightborn Helmet") | [Peitoral do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Body_Armour "Blightborn Body Armour") | [Luvas do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Gloves "Blightborn Gloves") | [Botas do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Boots "Blightborn Boots") |
+| **Cathedral** | [Elmo da Catedral](https://poe2db.tw/pt/Cathedral_Helmet "Cathedral Helmet") | [Peitoral da Catedral](https://poe2db.tw/pt/Cathedral_Body_Armour "Cathedral Body Armour") | [Luvas da Catedral](https://poe2db.tw/pt/Cathedral_Gloves "Cathedral Gloves") | [Botas da Catedral](https://poe2db.tw/pt/Cathedral_Boots "Cathedral Boots") |
+| **Celestial** | [Elmo Celestial](https://poe2db.tw/pt/Celestial_Helmet "Celestial Helmet") | [Peitoral Celestial](https://poe2db.tw/pt/Celestial_Body_Armour "Celestial Body Armour") | [Luvas Celestiais](https://poe2db.tw/pt/Celestial_Gloves "Celestial Gloves") | [Botas Celestiais](https://poe2db.tw/pt/Celestial_Boots "Celestial Boots") |
+| **Cerulean Crustacean** | [Elmo do Crustáceo Cerúleo Alternativo](https://poe2db.tw/pt/Cerulean_Crustacean_Alternate_Helmet "Cerulean Crustacean Alternate Helmet")<br>[Elmo do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Helmet "Cerulean Crustacean Helmet") | [Peitoral do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Body_Armour "Cerulean Crustacean Body Armour") | [Luvas do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Gloves "Cerulean Crustacean Gloves") | [Botas do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Boots "Cerulean Crustacean Boots") |
+| **Chimera** | [Elmo da Quimera](https://poe2db.tw/pt/Chimera_Helmet "Chimera Helmet") | [Peitoral da Quimera](https://poe2db.tw/pt/Chimera_Body_Armour "Chimera Body Armour") | [Luvas da Quimera](https://poe2db.tw/pt/Chimera_Gloves "Chimera Gloves") | [Botas da Quimera](https://poe2db.tw/pt/Chimera_Boots "Chimera Boots") |
+| **Coliseum** | [Elmo do Coliseu](https://poe2db.tw/pt/Coliseum_Helmet "Coliseum Helmet") | [Peitoral do Coliseu](https://poe2db.tw/pt/Coliseum_Body_Armour "Coliseum Body Armour") | [Luvas do Coliseu](https://poe2db.tw/pt/Coliseum_Gloves "Coliseum Gloves") | [Botas do Coliseu](https://poe2db.tw/pt/Coliseum_Boots "Coliseum Boots") |
+| **Coral Crustacean** | [Elmo do Crustáceo Coral Alternativo](https://poe2db.tw/pt/Alternate_Coral_Crustacean_Helmet "Alternate Coral Crustacean Helmet")<br>[Elmo do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Helmet "Coral Crustacean Helmet") | [Peitoral do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Body_Armour "Coral Crustacean Body Armour") | [Luvas do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Gloves "Coral Crustacean Gloves") | [Botas do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Boots "Coral Crustacean Boots") |
+| **Corsair** | [Chapéu do Corsário](https://poe2db.tw/pt/Corsair_Hat "Corsair Hat")<br>[Elmo do Corsário](https://poe2db.tw/pt/Corsair_Helmet "Corsair Helmet")<br>[Capuz do Corsário](https://poe2db.tw/pt/Corsair_Hood "Corsair Hood") | [Peitoral do Corsário](https://poe2db.tw/pt/Corsair_Body_Armour "Corsair Body Armour") | [Luvas do Corsário](https://poe2db.tw/pt/Corsair_Gloves "Corsair Gloves") | [Botas do Corsário](https://poe2db.tw/pt/Corsair_Boots "Corsair Boots") |
+| **Crucible** | [Capuz do Calvário](https://poe2db.tw/pt/Crucible_Hood "Crucible Hood") | [Peitoral do Calvário](https://poe2db.tw/pt/Crucible_Body_Armour "Crucible Body Armour") | [Luvas do Calvário](https://poe2db.tw/pt/Crucible_Gloves "Crucible Gloves") | [Botas do Calvário](https://poe2db.tw/pt/Crucible_Boots "Crucible Boots") |
+| **Cursed** | [Chapéu Amaldiçoado](https://poe2db.tw/pt/Cursed_Hat "Cursed Hat")<br>[Elmo Amaldiçoado](https://poe2db.tw/pt/Cursed_Helmet "Cursed Helmet") | [Peitoral Amaldiçoado](https://poe2db.tw/pt/Cursed_Body_Armour "Cursed Body Armour") | [Luvas Amaldiçoadas](https://poe2db.tw/pt/Cursed_Gloves "Cursed Gloves") | [Botas Amaldiçoadas](https://poe2db.tw/pt/Cursed_Boots "Cursed Boots") |
+| **Darkprism** | [Elmo Prismescuro](https://poe2db.tw/pt/Darkprism_Helmet "Darkprism Helmet") | [Peitoral Prismescuro](https://poe2db.tw/pt/Darkprism_Body_Armour "Darkprism Body Armour") | [Luvas Prismescuras](https://poe2db.tw/pt/Darkprism_Gloves "Darkprism Gloves") | [Botas Prismescuras](https://poe2db.tw/pt/Darkprism_Boots "Darkprism Boots") |
+| **Darkshard** | [Elmo do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Helmet "Darkshard Helmet")<br>[Capuz do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Hood "Darkshard Hood") | [Peitoral do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Body_Armour "Darkshard Body Armour") | [Luvas do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Gloves "Darkshard Gloves") | [Botas do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Boots "Darkshard Boots") |
+| **Darkwood** | [Elmo de Madeira Escura](https://poe2db.tw/pt/Darkwood_Helmet "Darkwood Helmet") | [Peitoral de Madeira Escura](https://poe2db.tw/pt/Darkwood_Body_Armour "Darkwood Body Armour") | [Luvas de Madeira Escura](https://poe2db.tw/pt/Darkwood_Gloves "Darkwood Gloves") | [Botas de Madeira Escura](https://poe2db.tw/pt/Darkwood_Boots "Darkwood Boots") |
+| **Deepwater** | [Elmo das Águas Profundas Alternativo](https://poe2db.tw/pt/Deepwater_Alternate_Helmet "Deepwater Alternate Helmet")<br>[Elmo das Águas Profundas](https://poe2db.tw/pt/Deepwater_Helmet "Deepwater Helmet") | [Peitoral das Águas Profundas](https://poe2db.tw/pt/Deepwater_Body_Armour "Deepwater Body Armour") | [Luvas das Águas Profundas](https://poe2db.tw/pt/Deepwater_Gloves "Deepwater Gloves") | [Botas das Águas Profundas](https://poe2db.tw/pt/Deepwater_Boots "Deepwater Boots") |
+| **Demonic** | [Elmo Demoníaco](https://poe2db.tw/pt/Demonic_Helmet "Demonic Helmet")<br>[Capuz Demoníaco](https://poe2db.tw/pt/Demonic_Hood "Demonic Hood") | [Peitoral Demoníaco](https://poe2db.tw/pt/Demonic_Body_Armour "Demonic Body Armour") | [Luvas Demoníacas](https://poe2db.tw/pt/Demonic_Gloves "Demonic Gloves") | [Botas Demoníacas](https://poe2db.tw/pt/Demonic_Boots "Demonic Boots") |
+| **Despair** | [Elmo do Desespero](https://poe2db.tw/pt/Despair_Helmet "Despair Helmet") | [Peitoral do Desespero](https://poe2db.tw/pt/Despair_Body_Armour "Despair Body Armour") | [Luvas do Desespero](https://poe2db.tw/pt/Despair_Gloves "Despair Gloves") | [Botas do Desespero](https://poe2db.tw/pt/Despair_Boots "Despair Boots") |
+| **Divine Paladin** | [Elmo do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Helmet "Divine Paladin Helmet") | [Peitoral do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Body_Armour "Divine Paladin Body Armour") | [Luvas do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Gloves "Divine Paladin Gloves") | [Botas do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Boots "Divine Paladin Boots") |
+| **Dragon Hunter** | [Elmo do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Helmet "Dragon Hunter Helmet") | [Peitoral do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Body_Armour "Dragon Hunter Body Armour") | [Luvas do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Gloves "Dragon Hunter Gloves") | [Botas do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Boots "Dragon Hunter Boots") |
+| **Dreadspire** | [Elmo da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Helmet "Dreadspire Helmet") | [Peitoral da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Body_Armour "Dreadspire Body Armour") | [Luvas da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Gloves "Dreadspire Gloves") | [Botas da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Boots "Dreadspire Boots") |
+| **Echoes of the Maven** | [Elmo Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Helmet "Echoes of the Maven Helmet") | [Peitoral Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Body_Armour "Echoes of the Maven Body Armour") | [Luvas Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Gloves "Echoes of the Maven Gloves") | [Botas Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Boots "Echoes of the Maven Boots") |
+| **Eclipse** | [Elmo do Eclipse](https://poe2db.tw/pt/Eclipse_Helmet "Eclipse Helmet") | [Peitoral do Eclipse](https://poe2db.tw/pt/Eclipse_Body_Armour "Eclipse Body Armour") | [Luvas do Eclipse](https://poe2db.tw/pt/Eclipse_Gloves "Eclipse Gloves") | [Botas do Eclipse](https://poe2db.tw/pt/Eclipse_Boots "Eclipse Boots") |
+| **Eldritch Monarch** | [Elmo do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Helmet "Eldritch Monarch Helmet") | [Peitoral do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Body_Armour "Eldritch Monarch Body Armour") | [Luvas do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Gloves "Eldritch Monarch Gloves") | [Botas do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Boots "Eldritch Monarch Boots") |
+| **Eldritch Royalty** | [Elmo da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Helmet "Eldritch Royalty Helmet") | [Peitoral da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Body_Armour "Eldritch Royalty Body Armour") | [Luvas da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Gloves "Eldritch Royalty Gloves") | [Botas da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Boots "Eldritch Royalty Boots") |
+| **Elite Iron Incarcerator** | [Elmo do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Helmet "Elite Iron Incarcerator Helmet") | [Peitoral do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Body_Armour "Elite Iron Incarcerator Body Armour") | [Luvas do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Gloves "Elite Iron Incarcerator Gloves") | [Botas do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Boots "Elite Iron Incarcerator Boots") |
+| **Elven Knight** | [Elmo do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Helmet "Elven Knight Helmet") | [Peitoral do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Body_Armour "Elven Knight Body Armour") | [Luvas do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Gloves "Elven Knight Gloves") | [Botas do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Boots "Elven Knight Boots") |
+| **Eradicator of Decay** | [Elmo do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Helmet "Eradicator of Decay Helmet") | [Peitoral do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Body_Armour "Eradicator of Decay Body Armour") | [Luvas do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Gloves "Eradicator of Decay Gloves") | [Botas do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Boots "Eradicator of Decay Boots") |
+| **Executioner** | [Capuz do Algoz](https://poe2db.tw/pt/Executioner_Hood "Executioner Hood") | [Peitoral do Algoz](https://poe2db.tw/pt/Executioner_Body "Executioner Body") | [Luvas do Algoz](https://poe2db.tw/pt/Executioner_Gloves "Executioner Gloves") | [Botas do Algoz](https://poe2db.tw/pt/Executioner_Boots "Executioner Boots") |
+| **Eyrie** | [Elmo Eyrie](https://poe2db.tw/pt/Eyrie_Helmet "Eyrie Helmet")<br>[Capuz Eyrie](https://poe2db.tw/pt/Eyrie_Hood "Eyrie Hood") | [Peitoral Eyrie](https://poe2db.tw/pt/Eyrie_Body_Armour "Eyrie Body Armour") | [Luvas Eyrie](https://poe2db.tw/pt/Eyrie_Gloves "Eyrie Gloves") | [Botas Eyrie](https://poe2db.tw/pt/Eyrie_Boots "Eyrie Boots") |
+| **Fire** | [Elmo de Fogo](https://poe2db.tw/pt/Fire_Helmet "Fire Helmet") | [Peitoral de Fogo](https://poe2db.tw/pt/Fire_Body_Armour "Fire Body Armour") | [Luvas de Fogo](https://poe2db.tw/pt/Fire_Gloves "Fire Gloves") | [Botas de Fogo](https://poe2db.tw/pt/Fire_Boots "Fire Boots") |
+| **Fire and Ice** | [Elmo de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Helmet "Fire and Ice Helmet") | [Peitoral de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Body_Armour "Fire and Ice Body Armour") | [Luvas de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Gloves "Fire and Ice Gloves") | [Botas de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Boots "Fire and Ice Boots") |
+| **Gargoyle** | [Elmo da Gárgula](https://poe2db.tw/pt/Gargoyle_Helmet "Gargoyle Helmet") | [Peitoral da Gárgula](https://poe2db.tw/pt/Gargoyle_Body_Armour "Gargoyle Body Armour") | [Luvas da Gárgula](https://poe2db.tw/pt/Gargoyle_Gloves "Gargoyle Gloves") | [Botas da Gárgula](https://poe2db.tw/pt/Gargoyle_Boots "Gargoyle Boots") |
+| **Glimmerwood** | [Chapéu da Madeira Cintilante](https://poe2db.tw/pt/Glimmerwood_Hat "Glimmerwood Hat") | — | — | — |
+| **Gold Avian Knight** | [Elmo do Cavaleiro Aviário Dourado](https://poe2db.tw/pt/Gold_Avian_Knight_Helmet "Gold Avian Knight Helmet") | [Peitoral do Cavaleiro Aviário Dourado](https://poe2db.tw/pt/Gold_Avian_Knight_Body_Armour "Gold Avian Knight Body Armour") | [Luvas do Cavaleiro Aviário Douradas](https://poe2db.tw/pt/Gold_Avian_Knight_Gloves "Gold Avian Knight Gloves") | [Botas do Cavaleiro Aviário Douradas](https://poe2db.tw/pt/Gold_Avian_Knight_Boots "Gold Avian Knight Boots") |
+| **Grand Champion of Theopolis** | [Elmo do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Helmet "Grand Champion of Theopolis Helmet") | [Peitoral do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Body_Armour "Grand Champion of Theopolis Body Armour") | [Luvas do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Gloves "Grand Champion of Theopolis Gloves") | [Botas do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Boots "Grand Champion of Theopolis Boots") |
+| **Grand Curator of Wisdom** | [Elmo do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Helmet "Grand Curator of Wisdom Helmet") | [Peitoral do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Body_Armour "Grand Curator of Wisdom Body Armour") | [Luvas do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Gloves "Grand Curator of Wisdom Gloves") | [Botas do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Boots "Grand Curator of Wisdom Boots") |
+| **Grand Verdant Magus** | [Elmo do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Helmet "Grand Verdant Magus Helmet") | [Peitoral do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Body_Armour "Grand Verdant Magus Body Armour") | [Luvas do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Gloves "Grand Verdant Magus Gloves") | [Botas do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Boots "Grand Verdant Magus Boots") |
+| **Hallowed Cryptkeeper** | [Elmo do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Helmet "Hallowed Cryptkeeper Helmet")<br>[Capuz do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Hood "Hallowed Cryptkeeper Hood") | [Peitoral do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Body_Armour "Hallowed Cryptkeeper Body Armour") | [Luvas do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Gloves "Hallowed Cryptkeeper Gloves") | [Botas do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Boots "Hallowed Cryptkeeper Boots") |
+| **Harmonious** | [Elmo Harmonioso](https://poe2db.tw/pt/Harmonious_Helmet "Harmonious Helmet") | [Peitoral Harmonioso](https://poe2db.tw/pt/Harmonious_Body_Armour "Harmonious Body Armour") | [Luvas Harmoniosas](https://poe2db.tw/pt/Harmonious_Gloves "Harmonious Gloves") | [Botas Harmoniosas](https://poe2db.tw/pt/Harmonious_Boots "Harmonious Boots") |
+| **Havenwood** | [Capuz do Dossel](https://poe2db.tw/pt/Havenwood_Hood "Havenwood Hood") | [Peitoral do Dossel](https://poe2db.tw/pt/Havenwood_Body_Armour "Havenwood Body Armour") | [Luvas do Dossel](https://poe2db.tw/pt/Havenwood_Gloves "Havenwood Gloves") | [Botas do Dossel](https://poe2db.tw/pt/Havenwood_Boots "Havenwood Boots") |
+| **High Templar's War Regalia** | [Elmo de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Helmet "High Templar's War Regalia Helmet") | [Peitoral de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Body_Armour "High Templar's War Regalia Body Armour") | [Luvas de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Gloves "High Templar's War Regalia Gloves") | [Botas de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Boots "High Templar's War Regalia Boots") |
+| **Immortal Body** | [Elmo do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Helmet "Immortal Body Helmet") | [Peitoral do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Body_Armour "Immortal Body Body Armour") | [Luvas do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Gloves "Immortal Body Gloves") | [Botas do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Boots "Immortal Body Boots") |
+| **Immortal Spirit** | [Elmo do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Helmet "Immortal Spirit Helmet") | [Peitoral do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Body_Armour "Immortal Spirit Body Armour") | [Luvas do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Gloves "Immortal Spirit Gloves") | [Botas do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Boots "Immortal Spirit Boots") |
+| **Imperator** | [Elmo do Imperador](https://poe2db.tw/pt/Imperator_Helmet "Imperator Helmet") | [Peitoral do Imperador](https://poe2db.tw/pt/Imperator_Body_Armour "Imperator Body Armour") | [Luvas do Imperador](https://poe2db.tw/pt/Imperator_Gloves "Imperator Gloves") | [Botas do Imperador](https://poe2db.tw/pt/Imperator_Boots "Imperator Boots") |
+| **Imperial Eagle** | [Elmo da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Helmet "Imperial Eagle Helmet") | [Peitoral da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Body_Armour "Imperial Eagle Body Armour") | [Luvas da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Gloves "Imperial Eagle Gloves") | [Botas da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Boots "Imperial Eagle Boots") |
+| **Imperial Sun** | [Elmo Solar Imperial](https://poe2db.tw/pt/Imperial_Sun_Helmet "Imperial Sun Helmet") | [Peitoral Solar Imperial](https://poe2db.tw/pt/Imperial_Sun_Body_Armour "Imperial Sun Body Armour") | [Luvas Solares Imperiais](https://poe2db.tw/pt/Imperial_Sun_Gloves "Imperial Sun Gloves") | [Botas Solares Imperiais](https://poe2db.tw/pt/Imperial_Sun_Boots "Imperial Sun Boots") |
+| **Keeper of the Flame** | [Elmo do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Helmet "Keeper of the Flame Helmet") | [Peitoral do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Body_Armour "Keeper of the Flame Body Armour") | [Luvas do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Gloves "Keeper of the Flame Gloves") | [Botas do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Boots "Keeper of the Flame Boots") |
+| **Legion Commander** | [Elmo do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Helmet "Legion Commander Helmet") | [Peitoral do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Body_Armour "Legion Commander Body Armour") | [Luvas do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Gloves "Legion Commander Gloves") | [Botas do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Boots "Legion Commander Boots") |
+| **Lightbringer** | [Elmo do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Helmet "Lightbringer Helmet")<br>[Capuz do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Hood "Lightbringer Hood") | [Peitoral do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Body_Armour "Lightbringer Body Armour") | [Luvas do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Gloves "Lightbringer Gloves") | [Botas do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Boots "Lightbringer Boots") |
+| **Lunar** | [Elmo Lunar](https://poe2db.tw/pt/Lunar_Helmet "Lunar Helmet") | [Peitoral Lunar](https://poe2db.tw/pt/Lunar_Body_Armour "Lunar Body Armour")<br>[Peitoral Lunar Atualizado](https://poe2db.tw/pt/Lunar_Body_Armour_Upgraded "Lunar Body Armour Upgraded") | [Luvas Lunares](https://poe2db.tw/pt/Lunar_Gloves "Lunar Gloves") | [Botas Lunares](https://poe2db.tw/pt/Lunar_Boots "Lunar Boots") |
+| **Mageguard** | [Elmo de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Helmet "Mageguard Helmet")<br>[Capuz de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Hood "Mageguard Hood") | [Peitoral de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Body_Armour "Mageguard Body Armour") | [Luvas de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Gloves "Mageguard Gloves") | [Botas de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Boots "Mageguard Boots") |
+| **Malachai** | [Elmo de Malachai](https://poe2db.tw/pt/Malachai_Helmet "Malachai Helmet") | [Peitoral de Malachai](https://poe2db.tw/pt/Malachai_Body_Armour "Malachai Body Armour") | [Luvas de Malachai](https://poe2db.tw/pt/Malachai_Gloves "Malachai Gloves") | [Botas de Malachai](https://poe2db.tw/pt/Malachai_Boots "Malachai Boots") |
+| **Midnight Pact** | [Capuz do Pacto da Meia-noite](https://poe2db.tw/pt/Midnight_Pact_Hood "Midnight Pact Hood") | — | — | — |
+| **Miracle** | [Elmo do Milagre](https://poe2db.tw/pt/Miracle_Helmet "Miracle Helmet") | [Peitoral do Milagre](https://poe2db.tw/pt/Miracle_Body_Armour "Miracle Body Armour") | [Luvas do Milagre](https://poe2db.tw/pt/Miracle_Gloves "Miracle Gloves") | [Botas do Milagre](https://poe2db.tw/pt/Miracle_Boots "Miracle Boots") |
+| **Misery** | [Elmo da Miséria](https://poe2db.tw/pt/Misery_Helmet "Misery Helmet") | [Peitoral da Miséria](https://poe2db.tw/pt/Misery_Body_Armour "Misery Body Armour") | [Luvas da Miséria](https://poe2db.tw/pt/Misery_Gloves "Misery Gloves") | [Botas da Miséria](https://poe2db.tw/pt/Misery_Boots "Misery Boots") |
+| **Myrmidon** | [Elmo do Mirmidão](https://poe2db.tw/pt/Myrmidon_Helmet "Myrmidon Helmet")<br>[Capuz do Mirmidão](https://poe2db.tw/pt/Myrmidon_Hood "Myrmidon Hood") | [Peitoral do Mirmidão](https://poe2db.tw/pt/Myrmidon_Body_Armour "Myrmidon Body Armour") | [Luvas do Mirmidão](https://poe2db.tw/pt/Myrmidon_Gloves "Myrmidon Gloves") | [Botas do Mirmidão](https://poe2db.tw/pt/Myrmidon_Boots "Myrmidon Boots") |
+| **Nethermancer** | [Elmo do Nethermante](https://poe2db.tw/pt/Nethermancer_Helmet "Nethermancer Helmet") | [Peitoral do Nethermante](https://poe2db.tw/pt/Nethermancer_Body_Armour "Nethermancer Body Armour") | [Luvas do Nethermante](https://poe2db.tw/pt/Nethermancer_Gloves "Nethermancer Gloves") | [Botas do Nethermante](https://poe2db.tw/pt/Nethermancer_Boots "Nethermancer Boots") |
+| **Nightfall** | [Elmo do Ocaso](https://poe2db.tw/pt/Nightfall_Helmet "Nightfall Helmet") | [Armadura do Ocaso](https://poe2db.tw/pt/Nightfall_Body_Armour "Nightfall Body Armour") | [Luvas do Ocaso](https://poe2db.tw/pt/Nightfall_Gloves "Nightfall Gloves") | [Botas do Ocaso](https://poe2db.tw/pt/Nightfall_Boots "Nightfall Boots") |
+| **Nocturne Watchmen** | [Elmo da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Helmet "Nocturne Watchmen Helmet") | [Peitoral da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Body_Armour "Nocturne Watchmen Body Armour") | [Luvas da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Gloves "Nocturne Watchmen Gloves") | [Botas da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Boots "Nocturne Watchmen Boots") |
+| **Orb Regalia** | [Elmo Condecorado do Orbe](https://poe2db.tw/pt/Orb_Regalia_Helmet "Orb Regalia Helmet") | [Peitoral Condecorado do Orbe](https://poe2db.tw/pt/Orb_Regalia_Body_Armour "Orb Regalia Body Armour") | [Luvas Condecoradas do Orbe](https://poe2db.tw/pt/Orb_Regalia_Gloves "Orb Regalia Gloves") | [Botas Condecoradas do Orbe](https://poe2db.tw/pt/Orb_Regalia_Boots "Orb Regalia Boots") |
+| **Overseer** | [Elmo do Capataz](https://poe2db.tw/pt/Overseer_Helmet "Overseer Helmet")<br>[Capuz do Capataz](https://poe2db.tw/pt/Overseer_Hood "Overseer Hood") | [Peitoral do Capataz](https://poe2db.tw/pt/Overseer_Body_Armour "Overseer Body Armour") | [Luvas do Capataz](https://poe2db.tw/pt/Overseer_Gloves "Overseer Gloves") | [Botas do Capataz](https://poe2db.tw/pt/Overseer_Boots "Overseer Boots") |
+| **Pandemonium** | [Elmo do Pandemônio](https://poe2db.tw/pt/Pandemonium_Helmet "Pandemonium Helmet")<br>[Capuz do Pandemônio](https://poe2db.tw/pt/Pandemonium_Hood "Pandemonium Hood") | [Peitoral do Pandemônio](https://poe2db.tw/pt/Pandemonium_Body_Armour "Pandemonium Body Armour") | [Luvas do Pandemônio](https://poe2db.tw/pt/Pandemonium_Gloves "Pandemonium Gloves") | [Botas do Pandemônio](https://poe2db.tw/pt/Pandemonium_Boots "Pandemonium Boots") |
+| **Phrecian Grand Magistrate** | [Elmo do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Helmet "Phrecian Grand Magistrate Helmet")<br>[Capuz do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Hood "Phrecian Grand Magistrate Hood") | [Peitoral do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Body_Armour "Phrecian Grand Magistrate Body Armour") | [Luvas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Gloves "Phrecian Grand Magistrate Gloves") | [Botas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Boots "Phrecian Grand Magistrate Boots") |
+| **Plaguebearer** | [Elmo do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Helmet "Plaguebearer Helmet") | [Peitoral do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Body_Armour "Plaguebearer Body Armour") | [Luvas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Gloves "Plaguebearer Gloves") | [Botas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Boots "Plaguebearer Boots") |
+| **Project** | [Elmo Projetado](https://poe2db.tw/pt/Project_Helmet "Project Helmet")<br>[Capuz Projetado](https://poe2db.tw/pt/Project_Hood "Project Hood") | [Peitoral Projetado](https://poe2db.tw/pt/Project_Body_Armour "Project Body Armour") | [Luvas Projetadas](https://poe2db.tw/pt/Project_Gloves "Project Gloves") | [Botas Projetadas](https://poe2db.tw/pt/Project_Boots "Project Boots") |
+| **Remidus Knight** | [Elmo do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Helmet "Remidus Knight Helmet") | [Peitoral do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Body_Armour "Remidus Knight Body Armour") | [Luvas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Gloves "Remidus Knight Gloves") | [Botas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Boots "Remidus Knight Boots") |
+| **Scarlet Clay Mage** | [Elmo do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Helmet "Scarlet Clay Mage Helmet") | [Peitoral do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Body_Armour "Scarlet Clay Mage Body Armour") | [Luvas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Gloves "Scarlet Clay Mage Gloves") | [Botas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Boots "Scarlet Clay Mage Boots") |
+| **Scarlet Watchmen** | [Elmo da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Helmet "Scarlet Watchmen Helmet") | [Peitoral da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Body_Armour "Scarlet Watchmen Body Armour") | [Luvas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Gloves "Scarlet Watchmen Gloves") | [Botas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Boots "Scarlet Watchmen Boots") |
+| **Scavenger** | [Elmo do Carniceiro](https://poe2db.tw/pt/Scavenger_Helmet "Scavenger Helmet")<br>[Capuz do Carniceiro](https://poe2db.tw/pt/Scavenger_Hood "Scavenger Hood") | [Peitoral do Carniceiro](https://poe2db.tw/pt/Scavenger_Body_Armour "Scavenger Body Armour") | [Luvas do Carniceiro](https://poe2db.tw/pt/Scavenger_Gloves "Scavenger Gloves") | [Botas do Carniceiro](https://poe2db.tw/pt/Scavenger_Boots "Scavenger Boots") |
+| **Scourge Commander** | [Elmo do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Helmet "Scourge Commander Helmet") | [Peitoral do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Body_Armour "Scourge Commander Body Armour") | [Luvas do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Gloves "Scourge Commander Gloves") | [Botas do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Boots "Scourge Commander Boots") |
+| **Seeker** | [Elmo do Buscador](https://poe2db.tw/pt/Seeker_Helmet "Seeker Helmet") | [Peitoral do Buscador](https://poe2db.tw/pt/Seeker_Body_Armour "Seeker Body Armour") | [Luvas do Buscador](https://poe2db.tw/pt/Seeker_Gloves "Seeker Gloves") | [Botas do Buscador](https://poe2db.tw/pt/Seeker_Boots "Seeker Boots") |
+| **Shackled Immortal** | [Elmo do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Helmet "Shackled Immortal Helmet") | [Peitoral do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Body_Armour "Shackled Immortal Body Armour") | [Luvas do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Gloves "Shackled Immortal Gloves") | [Botas do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Boots "Shackled Immortal Boots") |
+| **Silver Avian Knight** | [Elmo do Cavaleiro Aviário Prateado](https://poe2db.tw/pt/Silver_Avian_Knight_Helmet "Silver Avian Knight Helmet") | [Peitoral do Cavaleiro Aviário Prateado](https://poe2db.tw/pt/Silver_Avian_Knight_Body_Armour "Silver Avian Knight Body Armour") | [Luvas do Cavaleiro Aviário Prateadas](https://poe2db.tw/pt/Silver_Avian_Knight_Gloves "Silver Avian Knight Gloves") | [Botas do Cavaleiro Aviário Prateadas](https://poe2db.tw/pt/Silver_Avian_Knight_Boots "Silver Avian Knight Boots") |
+| **Sin** | [Elmo do Pecado](https://poe2db.tw/pt/Sin_Helmet "Sin Helmet") | [Peitoral do Pecado](https://poe2db.tw/pt/Sin_Body_Armour "Sin Body Armour") | [Luvas do Pecado](https://poe2db.tw/pt/Sin_Gloves "Sin Gloves") | [Botas do Pecado](https://poe2db.tw/pt/Sin_Boots "Sin Boots") |
+| **Sin and Innocence** | [Elmo de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Helmet "Sin and Innocence Helmet") | [Peitoral de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Body_Armour "Sin and Innocence Body Armour") | [Luvas de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Gloves "Sin and Innocence Gloves") | [Botas de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Boots "Sin and Innocence Boots") |
+| **Siren** | [Elmo da Sereia](https://poe2db.tw/pt/Siren_Helmet "Siren Helmet")<br>[Capuz da Sereia](https://poe2db.tw/pt/Siren_Hood "Siren Hood") | [Peitoral da Sereia](https://poe2db.tw/pt/Siren_Body_Armour "Siren Body Armour") | [Luvas da Sereia](https://poe2db.tw/pt/Siren_Gloves "Siren Gloves") | [Botas da Sereia](https://poe2db.tw/pt/Siren_Boots "Siren Boots") |
+| **Snowcaller** | [Elmo do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Helmet "Snowcaller Helmet") | [Peitoral do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Body_Armour "Snowcaller Body Armour") | [Luvas do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Gloves "Snowcaller Gloves") | [Botas do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Boots "Snowcaller Boots") |
+| **Solar Knight** | [Elmo do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Helmet "Solar Knight Helmet") | [Peitoral do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Body_Armour "Solar Knight Body Armour") | [Luvas do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Gloves "Solar Knight Gloves") | [Botas do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Boots "Solar Knight Boots") |
+| **Starfall** | [Elmo da Chuva Estelar](https://poe2db.tw/pt/Starfall_Helmet "Starfall Helmet") | [Peitoral da Chuva Estelar](https://poe2db.tw/pt/Starfall_Body_Armour "Starfall Body Armour") | [Luvas da Chuva Estelar](https://poe2db.tw/pt/Starfall_Gloves "Starfall Gloves") | [Botas da Chuva Estelar](https://poe2db.tw/pt/Starfall_Boots "Starfall Boots") |
+| **Suffering** | [Elmo do Sofrimento](https://poe2db.tw/pt/Suffering_Helmet "Suffering Helmet") | [Peitoral do Sofrimento](https://poe2db.tw/pt/Suffering_Body_Armour "Suffering Body Armour") | [Luvas do Sofrimento](https://poe2db.tw/pt/Suffering_Gloves "Suffering Gloves") | [Botas do Sofrimento](https://poe2db.tw/pt/Suffering_Boots "Suffering Boots") |
+| **Twilight** | [Elmo do Crepúsculo](https://poe2db.tw/pt/Twilight_Helmet "Twilight Helmet") | [Peitoral do Crepúsculo](https://poe2db.tw/pt/Twilight_Body_Armour "Twilight Body Armour") | [Luvas do Crepúsculo](https://poe2db.tw/pt/Twilight_Gloves "Twilight Gloves") | [Botas do Crepúsculo](https://poe2db.tw/pt/Twilight_Boots "Twilight Boots") |
+| **Violet Clay Mage** | [Elmo do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Helmet "Violet Clay Mage Helmet") | [Peitoral do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Body_Armour "Violet Clay Mage Body Armour") | [Luvas do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Gloves "Violet Clay Mage Gloves") | [Botas do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Boots "Violet Clay Mage Boots") |
+| **Void Emperor** | [Elmo do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Helmet "Void Emperor Helmet") | [Peitoral do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Body_Armour "Void Emperor Body Armour") | [Luvas do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Gloves "Void Emperor Gloves") | [Botas do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Boots "Void Emperor Boots") |
+| **Vulcan** | [Elmo Vulcânico](https://poe2db.tw/pt/Vulcan_Helmet "Vulcan Helmet") | [Peitoral Vulcânico](https://poe2db.tw/pt/Vulcan_Body_Armour "Vulcan Body Armour") | [Luvas Vulcânicas](https://poe2db.tw/pt/Vulcan_Gloves "Vulcan Gloves") | [Botas Vulcânicas](https://poe2db.tw/pt/Vulcan_Boots "Vulcan Boots") |
+| **Watcher's Wrath** | [Elmo da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Helmet "Watcher's Wrath Helmet") | [Peitoral da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Body_Armour "Watcher's Wrath Body Armour") | [Luvas da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Gloves "Watcher's Wrath Gloves") | [Botas da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Boots "Watcher's Wrath Boots") |
+| **Wild** | [Elmo de Puma Selvagem](https://poe2db.tw/pt/Wild_Cougar_Helmet "Wild Cougar Helmet")<br>[Elmo Selvagem](https://poe2db.tw/pt/Wild_Helmet "Wild Helmet") | [Peitoral Selvagem](https://poe2db.tw/pt/Wild_Body_Armour "Wild Body Armour") | [Luvas Selvagens](https://poe2db.tw/pt/Wild_Gloves "Wild Gloves") | [Botas Selvagens](https://poe2db.tw/pt/Wild_Boots "Wild Boots") |
+| **Winter Dragon** | [Elmo Dracônico Invernal](https://poe2db.tw/pt/Winter_Dragon_Helmet "Winter Dragon Helmet") | [Peitoral Dracônico Invernal](https://poe2db.tw/pt/Winter_Dragon_Body_Armour "Winter Dragon Body Armour") | [Luvas Dracônicas Invernais](https://poe2db.tw/pt/Winter_Dragon_Gloves "Winter Dragon Gloves") | [Botas Dracônicas Invernais](https://poe2db.tw/pt/Winter_Dragon_Boots "Winter Dragon Boots") |
 
 <a id="categoria-1"></a>
 
@@ -164,114 +275,6 @@
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
 | [Visual de Esqueleto](https://poe2db.tw/pt/Skeleton_Skin) | [Skeleton Skin](https://poedb.tw/pt/Skeleton_Skin) |  |
-
-<a id="categoria-7"></a>
-
-## Armaduras de torso
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Peitoral do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Body_Armour) | [Abyss Core Body Armour](https://poedb.tw/pt/Abyss_Core_Body_Armour) | 2021 Core supporter pack: Abyss Core |
-| [Peitoral da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Body_Armour) | [Acolyte's Penance Body Armour](https://poedb.tw/pt/Acolytes_Penance_Body_Armour) | Settlers of Kalguur supporter pack: Acolyte's Penance |
-| [Peitoral do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Body_Armour) | [Ancient Dread Body Armour](https://poedb.tw/pt/Ancient_Dread_Body_Armour) | Scourge supporter pack: Ancient Dread |
-| [Peitoral Angelical](https://poe2db.tw/pt/Angelic_Body_Armour) | [Angelic Body Armour](https://poedb.tw/pt/Angelic_Body_Armour) |  |
-| [Peitoral do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Body_Armour) | [Arachnamagus Body Armour](https://poedb.tw/pt/Arachnamagus_Body_Armour) |  |
-| [Peitoral Arcano](https://poe2db.tw/pt/Arcane_Body_Armour) | [Arcane Body Armour](https://poedb.tw/pt/Arcane_Body_Armour) |  |
-| [Peitoral do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Body_Armour) | [Archon of the Atlas Body Armour](https://poedb.tw/pt/Archon_of_the_Atlas_Body_Armour) |  |
-| [Peitoral Ártico](https://poe2db.tw/pt/Arctic_Body_Armour) | [Arctic Body Armour](https://poedb.tw/pt/Arctic_Body_Armour) |  |
-| [Peitoral de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Body_Armour) | [Arctic Crystal Body Armour](https://poedb.tw/pt/Arctic_Crystal_Body_Armour) |  |
-| [Peitoral do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Body_Armour) | [Ashcaller Body Armour](https://poedb.tw/pt/Ashcaller_Body_Armour) |  |
-| [Peitoral do Assassino](https://poe2db.tw/pt/Assassin_Body_Armour) | [Assassin Body Armour](https://poedb.tw/pt/Assassin_Body_Armour) | 2019 Core supporter pack: Assassin |
-| [Peitoral de Atlantis](https://poe2db.tw/pt/Atlantis_Body_Armour) | [Atlantis Body Armour](https://poedb.tw/pt/Atlantis_Body_Armour) |  |
-| [Peitoral do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Body_Armour) | [Autumn Knight Body Armour](https://poedb.tw/pt/Autumn_Knight_Body_Armour) | Challenge Rewards: Phrecia |
-| [Peitoral do Basilisco](https://poe2db.tw/pt/Basilisk_Body_Armour) | [Basilisk Body Armour](https://poedb.tw/pt/Basilisk_Body_Armour) | 2020 Core supporter pack: Basilisk |
-| [Peitoral Preto e Branco](https://poe2db.tw/pt/Black_and_White_Body_Armour) | [Black and White Body Armour](https://poedb.tw/pt/Black_and_White_Body_Armour) |  |
-| [Peitoral do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Body_Armour) | [Blackwater Regent Body Armour](https://poedb.tw/pt/Blackwater_Regent_Body_Armour) | Challenge Rewards: Covens |
-| [Peitoral do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Body_Armour) | [Blightborn Body Armour](https://poedb.tw/pt/Blightborn_Body_Armour) |  |
-| [Peitoral da Catedral](https://poe2db.tw/pt/Cathedral_Body_Armour) | [Cathedral Body Armour](https://poedb.tw/pt/Cathedral_Body_Armour) | Trial of the Ancestors supporter pack: Ardent Disciple |
-| [Peitoral Celestial](https://poe2db.tw/pt/Celestial_Body_Armour) | [Celestial Body Armour](https://poedb.tw/pt/Celestial_Body_Armour) |  |
-| [Peitoral do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Body_Armour) | [Cerulean Crustacean Body Armour](https://poedb.tw/pt/Cerulean_Crustacean_Body_Armour) |  |
-| [Peitoral da Quimera](https://poe2db.tw/pt/Chimera_Body_Armour) | [Chimera Body Armour](https://poedb.tw/pt/Chimera_Body_Armour) | Atlas of Worlds supporter pack: Chimera |
-| [Peitoral do Coliseu](https://poe2db.tw/pt/Coliseum_Body_Armour) | [Coliseum Body Armour](https://poedb.tw/pt/Coliseum_Body_Armour) |  |
-| [Peitoral do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Body_Armour) | [Coral Crustacean Body Armour](https://poedb.tw/pt/Coral_Crustacean_Body_Armour) |  |
-| [Peitoral do Corsário](https://poe2db.tw/pt/Corsair_Body_Armour) | [Corsair Body Armour](https://poedb.tw/pt/Corsair_Body_Armour) |  |
-| [Peitoral do Calvário](https://poe2db.tw/pt/Crucible_Body_Armour) | [Crucible Body Armour](https://poedb.tw/pt/Crucible_Body_Armour) | 2019 Core supporter pack: Crucible |
-| [Peitoral Amaldiçoado](https://poe2db.tw/pt/Cursed_Body_Armour) | [Cursed Body Armour](https://poedb.tw/pt/Cursed_Body_Armour) |  |
-| [Peitoral Prismescuro](https://poe2db.tw/pt/Darkprism_Body_Armour) | [Darkprism Body Armour](https://poedb.tw/pt/Darkprism_Body_Armour) |  |
-| [Peitoral do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Body_Armour) | [Darkshard Body Armour](https://poedb.tw/pt/Darkshard_Body_Armour) |  |
-| [Peitoral de Madeira Escura](https://poe2db.tw/pt/Darkwood_Body_Armour) | [Darkwood Body Armour](https://poedb.tw/pt/Darkwood_Body_Armour) |  |
-| [Peitoral das Águas Profundas](https://poe2db.tw/pt/Deepwater_Body_Armour) | [Deepwater Body Armour](https://poedb.tw/pt/Deepwater_Body_Armour) |  |
-| [Peitoral Demoníaco](https://poe2db.tw/pt/Demonic_Body_Armour) | [Demonic Body Armour](https://poedb.tw/pt/Demonic_Body_Armour) |  |
-| [Peitoral do Desespero](https://poe2db.tw/pt/Despair_Body_Armour) | [Despair Body Armour](https://poedb.tw/pt/Despair_Body_Armour) |  |
-| [Peitoral do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Body_Armour) | [Divine Paladin Body Armour](https://poedb.tw/pt/Divine_Paladin_Body_Armour) | Settlers of Kalguur supporter pack: Divine Paladin |
-| [Peitoral do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Body_Armour) | [Dragon Hunter Body Armour](https://poedb.tw/pt/Dragon_Hunter_Body_Armour) |  |
-| [Peitoral da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Body_Armour) | [Dreadspire Body Armour](https://poedb.tw/pt/Dreadspire_Body_Armour) |  |
-| [Peitoral Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Body_Armour) | [Echoes of the Maven Body Armour](https://poedb.tw/pt/Echoes_of_the_Maven_Body_Armour) |  |
-| [Peitoral do Eclipse](https://poe2db.tw/pt/Eclipse_Body_Armour) | [Eclipse Body Armour](https://poedb.tw/pt/Eclipse_Body_Armour) | The Fall of Oriath supporter pack: Eclipse |
-| [Peitoral do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Body_Armour) | [Eldritch Monarch Body Armour](https://poedb.tw/pt/Eldritch_Monarch_Body_Armour) |  |
-| [Peitoral da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Body_Armour) | [Eldritch Royalty Body Armour](https://poedb.tw/pt/Eldritch_Royalty_Body_Armour) |  |
-| [Peitoral do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Body_Armour) | [Elite Iron Incarcerator Body Armour](https://poedb.tw/pt/Elite_Iron_Incarcerator_Body_Armour) | Mirage supporter pack: Elite Iron Incarcerator |
-| [Peitoral do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Body_Armour) | [Elven Knight Body Armour](https://poedb.tw/pt/Elven_Knight_Body_Armour) |  |
-| [Peitoral do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Body_Armour) | [Eradicator of Decay Body Armour](https://poedb.tw/pt/Eradicator_of_Decay_Body_Armour) |  |
-| [Peitoral do Algoz](https://poe2db.tw/pt/Executioner_Body) | [Executioner Body](https://poedb.tw/pt/Executioner_Body) |  |
-| [Peitoral Eyrie](https://poe2db.tw/pt/Eyrie_Body_Armour) | [Eyrie Body Armour](https://poedb.tw/pt/Eyrie_Body_Armour) | 2020 Core supporter pack: Eyrie |
-| [Peitoral de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Body_Armour) | [Fire and Ice Body Armour](https://poedb.tw/pt/Fire_and_Ice_Body_Armour) |  |
-| [Peitoral de Fogo](https://poe2db.tw/pt/Fire_Body_Armour) | [Fire Body Armour](https://poedb.tw/pt/Fire_Body_Armour) |  |
-| [Peitoral da Gárgula](https://poe2db.tw/pt/Gargoyle_Body_Armour) | [Gargoyle Body Armour](https://poedb.tw/pt/Gargoyle_Body_Armour) |  |
-| [Peitoral do Cavaleiro Aviário Dourado](https://poe2db.tw/pt/Gold_Avian_Knight_Body_Armour) | [Gold Avian Knight Body Armour](https://poedb.tw/pt/Gold_Avian_Knight_Body_Armour) |  |
-| [Peitoral do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Body_Armour) | [Grand Champion of Theopolis Body Armour](https://poedb.tw/pt/Grand_Champion_of_Theopolis_Body_Armour) | Keepers of the Flame supporter pack: Grand Champion of Theopolis |
-| [Peitoral do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Body_Armour) | [Grand Curator of Wisdom Body Armour](https://poedb.tw/pt/Grand_Curator_of_Wisdom_Body_Armour) | Mirage supporter pack: Grand Curator of Wisdom |
-| [Peitoral do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Body_Armour) | [Grand Verdant Magus Body Armour](https://poedb.tw/pt/Grand_Verdant_Magus_Body_Armour) | Keepers of the Flame supporter pack: Grand Verdant Magus |
-| [Peitoral do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Body_Armour) | [Hallowed Cryptkeeper Body Armour](https://poedb.tw/pt/Hallowed_Cryptkeeper_Body_Armour) | Mercenaries of Trarthus supporter pack: Hallowed Cryptkeeper |
-| [Peitoral Harmonioso](https://poe2db.tw/pt/Harmonious_Body_Armour) | [Harmonious Body Armour](https://poedb.tw/pt/Harmonious_Body_Armour) |  |
-| [Peitoral do Dossel](https://poe2db.tw/pt/Havenwood_Body_Armour) | [Havenwood Body Armour](https://poedb.tw/pt/Havenwood_Body_Armour) |  |
-| [Peitoral de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Body_Armour) | [High Templar's War Regalia Body Armour](https://poedb.tw/pt/High_Templars_War_Regalia_Body_Armour) |  |
-| [Peitoral do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Body_Armour) | [Immortal Body Body Armour](https://poedb.tw/pt/Immortal_Body_Body_Armour) |  |
-| [Peitoral do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Body_Armour) | [Immortal Spirit Body Armour](https://poedb.tw/pt/Immortal_Spirit_Body_Armour) |  |
-| [Peitoral do Imperador](https://poe2db.tw/pt/Imperator_Body_Armour) | [Imperator Body Armour](https://poedb.tw/pt/Imperator_Body_Armour) | 2022 Core supporter pack: Imperator |
-| [Peitoral da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Body_Armour) | [Imperial Eagle Body Armour](https://poedb.tw/pt/Imperial_Eagle_Body_Armour) | Heist supporter pack: Imperial Eagle |
-| [Peitoral Solar Imperial](https://poe2db.tw/pt/Imperial_Sun_Body_Armour) | [Imperial Sun Body Armour](https://poedb.tw/pt/Imperial_Sun_Body_Armour) | Ultimatum supporter pack: Imperial Sun |
-| [Peitoral do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Body_Armour) | [Keeper of the Flame Body Armour](https://poedb.tw/pt/Keeper_of_the_Flame_Body_Armour) | Challenge Rewards: Keepers |
-| [Peitoral do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Body_Armour) | [Legion Commander Body Armour](https://poedb.tw/pt/Legion_Commander_Body_Armour) |  |
-| [Peitoral do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Body_Armour) | [Lightbringer Body Armour](https://poedb.tw/pt/Lightbringer_Body_Armour) |  |
-| [Peitoral Lunar](https://poe2db.tw/pt/Lunar_Body_Armour) | [Lunar Body Armour](https://poedb.tw/pt/Lunar_Body_Armour) |  |
-| [Peitoral Lunar Atualizado](https://poe2db.tw/pt/Lunar_Body_Armour_Upgraded) | [Lunar Body Armour Upgraded](https://poedb.tw/pt/Lunar_Body_Armour_Upgraded) |  |
-| [Peitoral de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Body_Armour) | [Mageguard Body Armour](https://poedb.tw/pt/Mageguard_Body_Armour) |  |
-| [Peitoral de Malachai](https://poe2db.tw/pt/Malachai_Body_Armour) | [Malachai Body Armour](https://poedb.tw/pt/Malachai_Body_Armour) |  |
-| [Peitoral do Milagre](https://poe2db.tw/pt/Miracle_Body_Armour) | [Miracle Body Armour](https://poedb.tw/pt/Miracle_Body_Armour) |  |
-| [Peitoral da Miséria](https://poe2db.tw/pt/Misery_Body_Armour) | [Misery Body Armour](https://poedb.tw/pt/Misery_Body_Armour) |  |
-| [Peitoral do Mirmidão](https://poe2db.tw/pt/Myrmidon_Body_Armour) | [Myrmidon Body Armour](https://poedb.tw/pt/Myrmidon_Body_Armour) |  |
-| [Peitoral do Nethermante](https://poe2db.tw/pt/Nethermancer_Body_Armour) | [Nethermancer Body Armour](https://poedb.tw/pt/Nethermancer_Body_Armour) |  |
-| [Armadura do Ocaso](https://poe2db.tw/pt/Nightfall_Body_Armour) | [Nightfall Body Armour](https://poedb.tw/pt/Nightfall_Body_Armour) |  |
-| [Peitoral da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Body_Armour) | [Nocturne Watchmen Body Armour](https://poedb.tw/pt/Nocturne_Watchmen_Body_Armour) |  |
-| [Peitoral Condecorado do Orbe](https://poe2db.tw/pt/Orb_Regalia_Body_Armour) | [Orb Regalia Body Armour](https://poedb.tw/pt/Orb_Regalia_Body_Armour) | Challenge Rewards: Mirage |
-| [Peitoral do Capataz](https://poe2db.tw/pt/Overseer_Body_Armour) | [Overseer Body Armour](https://poedb.tw/pt/Overseer_Body_Armour) |  |
-| [Peitoral do Pandemônio](https://poe2db.tw/pt/Pandemonium_Body_Armour) | [Pandemonium Body Armour](https://poedb.tw/pt/Pandemonium_Body_Armour) |  |
-| [Peitoral do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Body_Armour) | [Phrecian Grand Magistrate Body Armour](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Body_Armour) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
-| [Peitoral do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Body_Armour) | [Plaguebearer Body Armour](https://poedb.tw/pt/Plaguebearer_Body_Armour) | Curse of the Allflame supporter pack: Plaguebearer |
-| [Peitoral Projetado](https://poe2db.tw/pt/Project_Body_Armour) | [Project Body Armour](https://poedb.tw/pt/Project_Body_Armour) |  |
-| [Peitoral do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Body_Armour) | [Remidus Knight Body Armour](https://poedb.tw/pt/Remidus_Knight_Body_Armour) |  |
-| [Peitoral do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Body_Armour) | [Scarlet Clay Mage Body Armour](https://poedb.tw/pt/Scarlet_Clay_Mage_Body_Armour) |  |
-| [Peitoral da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Body_Armour) | [Scarlet Watchmen Body Armour](https://poedb.tw/pt/Scarlet_Watchmen_Body_Armour) |  |
-| [Peitoral do Carniceiro](https://poe2db.tw/pt/Scavenger_Body_Armour) | [Scavenger Body Armour](https://poedb.tw/pt/Scavenger_Body_Armour) |  |
-| [Peitoral do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Body_Armour) | [Scourge Commander Body Armour](https://poedb.tw/pt/Scourge_Commander_Body_Armour) |  |
-| [Peitoral do Buscador](https://poe2db.tw/pt/Seeker_Body_Armour) | [Seeker Body Armour](https://poedb.tw/pt/Seeker_Body_Armour) | War for the Atlas supporter pack: Seeker |
-| [Peitoral do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Body_Armour) | [Shackled Immortal Body Armour](https://poedb.tw/pt/Shackled_Immortal_Body_Armour) | 2024 Core supporter pack: Shackled Immortal |
-| [Peitoral do Cavaleiro Aviário Prateado](https://poe2db.tw/pt/Silver_Avian_Knight_Body_Armour) | [Silver Avian Knight Body Armour](https://poedb.tw/pt/Silver_Avian_Knight_Body_Armour) |  |
-| [Peitoral de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Body_Armour) | [Sin and Innocence Body Armour](https://poedb.tw/pt/Sin_and_Innocence_Body_Armour) |  |
-| [Peitoral do Pecado](https://poe2db.tw/pt/Sin_Body_Armour) | [Sin Body Armour](https://poedb.tw/pt/Sin_Body_Armour) |  |
-| [Peitoral da Sereia](https://poe2db.tw/pt/Siren_Body_Armour) | [Siren Body Armour](https://poedb.tw/pt/Siren_Body_Armour) |  |
-| [Peitoral do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Body_Armour) | [Snowcaller Body Armour](https://poedb.tw/pt/Snowcaller_Body_Armour) |  |
-| [Peitoral do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Body_Armour) | [Solar Knight Body Armour](https://poedb.tw/pt/Solar_Knight_Body_Armour) | Necropolis supporter pack: Solar Knight |
-| [Peitoral da Chuva Estelar](https://poe2db.tw/pt/Starfall_Body_Armour) | [Starfall Body Armour](https://poedb.tw/pt/Starfall_Body_Armour) |  |
-| [Peitoral do Sofrimento](https://poe2db.tw/pt/Suffering_Body_Armour) | [Suffering Body Armour](https://poedb.tw/pt/Suffering_Body_Armour) |  |
-| [Peitoral do Crepúsculo](https://poe2db.tw/pt/Twilight_Body_Armour) | [Twilight Body Armour](https://poedb.tw/pt/Twilight_Body_Armour) |  |
-| [Peitoral do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Body_Armour) | [Violet Clay Mage Body Armour](https://poedb.tw/pt/Violet_Clay_Mage_Body_Armour) |  |
-| [Peitoral do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Body_Armour) | [Void Emperor Body Armour](https://poedb.tw/pt/Void_Emperor_Body_Armour) |  |
-| [Peitoral Vulcânico](https://poe2db.tw/pt/Vulcan_Body_Armour) | [Vulcan Body Armour](https://poedb.tw/pt/Vulcan_Body_Armour) |  |
-| [Peitoral da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Body_Armour) | [Watcher's Wrath Body Armour](https://poedb.tw/pt/Watchers_Wrath_Body_Armour) | Challenge Rewards: Mercenaries |
-| [Peitoral Selvagem](https://poe2db.tw/pt/Wild_Body_Armour) | [Wild Body Armour](https://poedb.tw/pt/Wild_Body_Armour) |  |
-| [Peitoral Dracônico Invernal](https://poe2db.tw/pt/Winter_Dragon_Body_Armour) | [Winter Dragon Body Armour](https://poedb.tw/pt/Winter_Dragon_Body_Armour) |  |
 
 <a id="categoria-8"></a>
 
@@ -506,113 +509,6 @@
 | [Refúgio Ápice do Titã](https://poe2db.tw/pt/Titan_Apex_Hideout) | [Titan Apex Hideout](https://poedb.tw/pt/Titan_Apex_Hideout) | Pacote de apoiador — Supreme Curator of Wisdom |
 | [Refúgio: Hipódromo Vastiri](https://poe2db.tw/pt/Vastiri_Racecourse_Hideout) | [Vastiri Racecourse Hideout](https://poedb.tw/pt/Vastiri_Racecourse_Hideout) | Pacote de apoiador — Sacred Paladin |
 | [Refúgio Clareira do Incêndio](https://poe2db.tw/pt/Wildfire_Clearing_Hideout) | [Wildfire Clearing Hideout](https://poedb.tw/pt/Wildfire_Clearing_Hideout) | Caixa misteriosa — Curse of the Allflame |
-
-<a id="categoria-11"></a>
-
-## Botas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Botas do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Boots) | [Abyss Core Boots](https://poedb.tw/pt/Abyss_Core_Boots) | 2021 Core supporter pack: Abyss Core |
-| [Botas da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Boots) | [Acolyte's Penance Boots](https://poedb.tw/pt/Acolytes_Penance_Boots) | Settlers of Kalguur supporter pack: Acolyte's Penance |
-| [Botas do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Boots) | [Ancient Dread Boots](https://poedb.tw/pt/Ancient_Dread_Boots) | Scourge supporter pack: Ancient Dread |
-| [Botas Angelicais](https://poe2db.tw/pt/Angelic_Boots) | [Angelic Boots](https://poedb.tw/pt/Angelic_Boots) |  |
-| [Botas do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Boots) | [Arachnamagus Boots](https://poedb.tw/pt/Arachnamagus_Boots) |  |
-| [Botas Arcanas](https://poe2db.tw/pt/Arcane_Boots) | [Arcane Boots](https://poedb.tw/pt/Arcane_Boots) |  |
-| [Botas do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Boots) | [Archon of the Atlas Boots](https://poedb.tw/pt/Archon_of_the_Atlas_Boots) |  |
-| [Botas Árticas](https://poe2db.tw/pt/Arctic_Boots) | [Arctic Boots](https://poedb.tw/pt/Arctic_Boots) |  |
-| [Botas de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Boots) | [Arctic Crystal Boots](https://poedb.tw/pt/Arctic_Crystal_Boots) |  |
-| [Botas do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Boots) | [Ashcaller Boots](https://poedb.tw/pt/Ashcaller_Boots) |  |
-| [Botas do Assassino](https://poe2db.tw/pt/Assassin_Boots) | [Assassin Boots](https://poedb.tw/pt/Assassin_Boots) | 2019 Core supporter pack: Assassin |
-| [Botas de Atlantis](https://poe2db.tw/pt/Atlantis_Boots) | [Atlantis Boots](https://poedb.tw/pt/Atlantis_Boots) |  |
-| [Botas do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Boots) | [Autumn Knight Boots](https://poedb.tw/pt/Autumn_Knight_Boots) | Challenge Rewards: Phrecia |
-| [Botas do Basilisco](https://poe2db.tw/pt/Basilisk_Boots) | [Basilisk Boots](https://poedb.tw/pt/Basilisk_Boots) | 2020 Core supporter pack: Basilisk |
-| [Botas Preto e Branco](https://poe2db.tw/pt/Black_and_White_Boots) | [Black and White Boots](https://poedb.tw/pt/Black_and_White_Boots) |  |
-| [Botas do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Boots) | [Blackwater Regent Boots](https://poedb.tw/pt/Blackwater_Regent_Boots) | Challenge Rewards: Covens |
-| [Botas do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Boots) | [Blightborn Boots](https://poedb.tw/pt/Blightborn_Boots) |  |
-| [Botas da Catedral](https://poe2db.tw/pt/Cathedral_Boots) | [Cathedral Boots](https://poedb.tw/pt/Cathedral_Boots) | Trial of the Ancestors supporter pack: Ardent Disciple |
-| [Botas Celestiais](https://poe2db.tw/pt/Celestial_Boots) | [Celestial Boots](https://poedb.tw/pt/Celestial_Boots) |  |
-| [Botas do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Boots) | [Cerulean Crustacean Boots](https://poedb.tw/pt/Cerulean_Crustacean_Boots) |  |
-| [Botas da Quimera](https://poe2db.tw/pt/Chimera_Boots) | [Chimera Boots](https://poedb.tw/pt/Chimera_Boots) | Atlas of Worlds supporter pack: Chimera |
-| [Botas do Coliseu](https://poe2db.tw/pt/Coliseum_Boots) | [Coliseum Boots](https://poedb.tw/pt/Coliseum_Boots) |  |
-| [Botas do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Boots) | [Coral Crustacean Boots](https://poedb.tw/pt/Coral_Crustacean_Boots) |  |
-| [Botas do Corsário](https://poe2db.tw/pt/Corsair_Boots) | [Corsair Boots](https://poedb.tw/pt/Corsair_Boots) |  |
-| [Botas do Calvário](https://poe2db.tw/pt/Crucible_Boots) | [Crucible Boots](https://poedb.tw/pt/Crucible_Boots) | 2019 Core supporter pack: Crucible |
-| [Botas Amaldiçoadas](https://poe2db.tw/pt/Cursed_Boots) | [Cursed Boots](https://poedb.tw/pt/Cursed_Boots) |  |
-| [Botas Prismescuras](https://poe2db.tw/pt/Darkprism_Boots) | [Darkprism Boots](https://poedb.tw/pt/Darkprism_Boots) |  |
-| [Botas do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Boots) | [Darkshard Boots](https://poedb.tw/pt/Darkshard_Boots) |  |
-| [Botas de Madeira Escura](https://poe2db.tw/pt/Darkwood_Boots) | [Darkwood Boots](https://poedb.tw/pt/Darkwood_Boots) |  |
-| [Botas das Águas Profundas](https://poe2db.tw/pt/Deepwater_Boots) | [Deepwater Boots](https://poedb.tw/pt/Deepwater_Boots) |  |
-| [Botas Demoníacas](https://poe2db.tw/pt/Demonic_Boots) | [Demonic Boots](https://poedb.tw/pt/Demonic_Boots) |  |
-| [Botas do Desespero](https://poe2db.tw/pt/Despair_Boots) | [Despair Boots](https://poedb.tw/pt/Despair_Boots) |  |
-| [Botas do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Boots) | [Divine Paladin Boots](https://poedb.tw/pt/Divine_Paladin_Boots) | Settlers of Kalguur supporter pack: Divine Paladin |
-| [Botas do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Boots) | [Dragon Hunter Boots](https://poedb.tw/pt/Dragon_Hunter_Boots) |  |
-| [Botas da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Boots) | [Dreadspire Boots](https://poedb.tw/pt/Dreadspire_Boots) |  |
-| [Botas Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Boots) | [Echoes of the Maven Boots](https://poedb.tw/pt/Echoes_of_the_Maven_Boots) |  |
-| [Botas do Eclipse](https://poe2db.tw/pt/Eclipse_Boots) | [Eclipse Boots](https://poedb.tw/pt/Eclipse_Boots) | The Fall of Oriath supporter pack: Eclipse |
-| [Botas do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Boots) | [Eldritch Monarch Boots](https://poedb.tw/pt/Eldritch_Monarch_Boots) |  |
-| [Botas da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Boots) | [Eldritch Royalty Boots](https://poedb.tw/pt/Eldritch_Royalty_Boots) |  |
-| [Botas do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Boots) | [Elite Iron Incarcerator Boots](https://poedb.tw/pt/Elite_Iron_Incarcerator_Boots) | Mirage supporter pack: Elite Iron Incarcerator |
-| [Botas do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Boots) | [Elven Knight Boots](https://poedb.tw/pt/Elven_Knight_Boots) |  |
-| [Botas do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Boots) | [Eradicator of Decay Boots](https://poedb.tw/pt/Eradicator_of_Decay_Boots) |  |
-| [Botas do Algoz](https://poe2db.tw/pt/Executioner_Boots) | [Executioner Boots](https://poedb.tw/pt/Executioner_Boots) |  |
-| [Botas Eyrie](https://poe2db.tw/pt/Eyrie_Boots) | [Eyrie Boots](https://poedb.tw/pt/Eyrie_Boots) | 2020 Core supporter pack: Eyrie |
-| [Botas de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Boots) | [Fire and Ice Boots](https://poedb.tw/pt/Fire_and_Ice_Boots) |  |
-| [Botas de Fogo](https://poe2db.tw/pt/Fire_Boots) | [Fire Boots](https://poedb.tw/pt/Fire_Boots) |  |
-| [Botas da Gárgula](https://poe2db.tw/pt/Gargoyle_Boots) | [Gargoyle Boots](https://poedb.tw/pt/Gargoyle_Boots) |  |
-| [Botas do Cavaleiro Aviário Douradas](https://poe2db.tw/pt/Gold_Avian_Knight_Boots) | [Gold Avian Knight Boots](https://poedb.tw/pt/Gold_Avian_Knight_Boots) |  |
-| [Botas do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Boots) | [Grand Champion of Theopolis Boots](https://poedb.tw/pt/Grand_Champion_of_Theopolis_Boots) | Keepers of the Flame supporter pack: Grand Champion of Theopolis |
-| [Botas do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Boots) | [Grand Curator of Wisdom Boots](https://poedb.tw/pt/Grand_Curator_of_Wisdom_Boots) | Mirage supporter pack: Grand Curator of Wisdom |
-| [Botas do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Boots) | [Grand Verdant Magus Boots](https://poedb.tw/pt/Grand_Verdant_Magus_Boots) | Keepers of the Flame supporter pack: Grand Verdant Magus |
-| [Botas do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Boots) | [Hallowed Cryptkeeper Boots](https://poedb.tw/pt/Hallowed_Cryptkeeper_Boots) | Mercenaries of Trarthus supporter pack: Hallowed Cryptkeeper |
-| [Botas Harmoniosas](https://poe2db.tw/pt/Harmonious_Boots) | [Harmonious Boots](https://poedb.tw/pt/Harmonious_Boots) |  |
-| [Botas do Dossel](https://poe2db.tw/pt/Havenwood_Boots) | [Havenwood Boots](https://poedb.tw/pt/Havenwood_Boots) |  |
-| [Botas de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Boots) | [High Templar's War Regalia Boots](https://poedb.tw/pt/High_Templars_War_Regalia_Boots) |  |
-| [Botas do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Boots) | [Immortal Body Boots](https://poedb.tw/pt/Immortal_Body_Boots) |  |
-| [Botas do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Boots) | [Immortal Spirit Boots](https://poedb.tw/pt/Immortal_Spirit_Boots) |  |
-| [Botas do Imperador](https://poe2db.tw/pt/Imperator_Boots) | [Imperator Boots](https://poedb.tw/pt/Imperator_Boots) | 2022 Core supporter pack: Imperator |
-| [Botas da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Boots) | [Imperial Eagle Boots](https://poedb.tw/pt/Imperial_Eagle_Boots) | Heist supporter pack: Imperial Eagle |
-| [Botas Solares Imperiais](https://poe2db.tw/pt/Imperial_Sun_Boots) | [Imperial Sun Boots](https://poedb.tw/pt/Imperial_Sun_Boots) | Ultimatum supporter pack: Imperial Sun |
-| [Botas do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Boots) | [Keeper of the Flame Boots](https://poedb.tw/pt/Keeper_of_the_Flame_Boots) | Challenge Rewards: Keepers |
-| [Botas do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Boots) | [Legion Commander Boots](https://poedb.tw/pt/Legion_Commander_Boots) |  |
-| [Botas do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Boots) | [Lightbringer Boots](https://poedb.tw/pt/Lightbringer_Boots) |  |
-| [Botas Lunares](https://poe2db.tw/pt/Lunar_Boots) | [Lunar Boots](https://poedb.tw/pt/Lunar_Boots) |  |
-| [Botas de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Boots) | [Mageguard Boots](https://poedb.tw/pt/Mageguard_Boots) |  |
-| [Botas de Malachai](https://poe2db.tw/pt/Malachai_Boots) | [Malachai Boots](https://poedb.tw/pt/Malachai_Boots) |  |
-| [Botas do Milagre](https://poe2db.tw/pt/Miracle_Boots) | [Miracle Boots](https://poedb.tw/pt/Miracle_Boots) |  |
-| [Botas da Miséria](https://poe2db.tw/pt/Misery_Boots) | [Misery Boots](https://poedb.tw/pt/Misery_Boots) |  |
-| [Botas do Mirmidão](https://poe2db.tw/pt/Myrmidon_Boots) | [Myrmidon Boots](https://poedb.tw/pt/Myrmidon_Boots) |  |
-| [Botas do Nethermante](https://poe2db.tw/pt/Nethermancer_Boots) | [Nethermancer Boots](https://poedb.tw/pt/Nethermancer_Boots) |  |
-| [Botas do Ocaso](https://poe2db.tw/pt/Nightfall_Boots) | [Nightfall Boots](https://poedb.tw/pt/Nightfall_Boots) |  |
-| [Botas da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Boots) | [Nocturne Watchmen Boots](https://poedb.tw/pt/Nocturne_Watchmen_Boots) |  |
-| [Botas Condecoradas do Orbe](https://poe2db.tw/pt/Orb_Regalia_Boots) | [Orb Regalia Boots](https://poedb.tw/pt/Orb_Regalia_Boots) | Challenge Rewards: Mirage |
-| [Botas do Capataz](https://poe2db.tw/pt/Overseer_Boots) | [Overseer Boots](https://poedb.tw/pt/Overseer_Boots) |  |
-| [Botas do Pandemônio](https://poe2db.tw/pt/Pandemonium_Boots) | [Pandemonium Boots](https://poedb.tw/pt/Pandemonium_Boots) |  |
-| [Botas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Boots) | [Phrecian Grand Magistrate Boots](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Boots) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
-| [Botas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Boots) | [Plaguebearer Boots](https://poedb.tw/pt/Plaguebearer_Boots) | Curse of the Allflame supporter pack: Plaguebearer |
-| [Botas Projetadas](https://poe2db.tw/pt/Project_Boots) | [Project Boots](https://poedb.tw/pt/Project_Boots) |  |
-| [Botas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Boots) | [Remidus Knight Boots](https://poedb.tw/pt/Remidus_Knight_Boots) |  |
-| [Botas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Boots) | [Scarlet Clay Mage Boots](https://poedb.tw/pt/Scarlet_Clay_Mage_Boots) |  |
-| [Botas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Boots) | [Scarlet Watchmen Boots](https://poedb.tw/pt/Scarlet_Watchmen_Boots) |  |
-| [Botas do Carniceiro](https://poe2db.tw/pt/Scavenger_Boots) | [Scavenger Boots](https://poedb.tw/pt/Scavenger_Boots) |  |
-| [Botas do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Boots) | [Scourge Commander Boots](https://poedb.tw/pt/Scourge_Commander_Boots) |  |
-| [Botas do Buscador](https://poe2db.tw/pt/Seeker_Boots) | [Seeker Boots](https://poedb.tw/pt/Seeker_Boots) | War for the Atlas supporter pack: Seeker |
-| [Botas do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Boots) | [Shackled Immortal Boots](https://poedb.tw/pt/Shackled_Immortal_Boots) | 2024 Core supporter pack: Shackled Immortal |
-| [Botas do Cavaleiro Aviário Prateadas](https://poe2db.tw/pt/Silver_Avian_Knight_Boots) | [Silver Avian Knight Boots](https://poedb.tw/pt/Silver_Avian_Knight_Boots) |  |
-| [Botas de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Boots) | [Sin and Innocence Boots](https://poedb.tw/pt/Sin_and_Innocence_Boots) |  |
-| [Botas do Pecado](https://poe2db.tw/pt/Sin_Boots) | [Sin Boots](https://poedb.tw/pt/Sin_Boots) |  |
-| [Botas da Sereia](https://poe2db.tw/pt/Siren_Boots) | [Siren Boots](https://poedb.tw/pt/Siren_Boots) |  |
-| [Botas do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Boots) | [Snowcaller Boots](https://poedb.tw/pt/Snowcaller_Boots) |  |
-| [Botas do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Boots) | [Solar Knight Boots](https://poedb.tw/pt/Solar_Knight_Boots) | Necropolis supporter pack: Solar Knight |
-| [Botas da Chuva Estelar](https://poe2db.tw/pt/Starfall_Boots) | [Starfall Boots](https://poedb.tw/pt/Starfall_Boots) |  |
-| [Botas do Sofrimento](https://poe2db.tw/pt/Suffering_Boots) | [Suffering Boots](https://poedb.tw/pt/Suffering_Boots) |  |
-| [Botas do Crepúsculo](https://poe2db.tw/pt/Twilight_Boots) | [Twilight Boots](https://poedb.tw/pt/Twilight_Boots) |  |
-| [Botas do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Boots) | [Violet Clay Mage Boots](https://poedb.tw/pt/Violet_Clay_Mage_Boots) |  |
-| [Botas do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Boots) | [Void Emperor Boots](https://poedb.tw/pt/Void_Emperor_Boots) |  |
-| [Botas Vulcânicas](https://poe2db.tw/pt/Vulcan_Boots) | [Vulcan Boots](https://poedb.tw/pt/Vulcan_Boots) |  |
-| [Botas da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Boots) | [Watcher's Wrath Boots](https://poedb.tw/pt/Watchers_Wrath_Boots) | Challenge Rewards: Mercenaries |
-| [Botas Selvagens](https://poe2db.tw/pt/Wild_Boots) | [Wild Boots](https://poedb.tw/pt/Wild_Boots) |  |
-| [Botas Dracônicas Invernais](https://poe2db.tw/pt/Winter_Dragon_Boots) | [Winter Dragon Boots](https://poedb.tw/pt/Winter_Dragon_Boots) |  |
 
 <a id="categoria-12"></a>
 
@@ -876,137 +772,9 @@
 
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
-| [Coroa do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Crown) | [Abyss Core Crown](https://poedb.tw/pt/Abyss_Core_Crown) | 2021 Core supporter pack: Abyss Core |
-| [Elmo do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Helmet) | [Abyss Core Helmet](https://poedb.tw/pt/Abyss_Core_Helmet) | 2021 Core supporter pack: Abyss Core |
-| [Elmo da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Helmet) | [Acolyte's Penance Helmet](https://poedb.tw/pt/Acolytes_Penance_Helmet) | Settlers of Kalguur supporter pack: Acolyte's Penance |
-| [Elmo do Crustáceo Coral Alternativo](https://poe2db.tw/pt/Alternate_Coral_Crustacean_Helmet) | [Alternate Coral Crustacean Helmet](https://poedb.tw/pt/Alternate_Coral_Crustacean_Helmet) |  |
-| [Elmo do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Helmet) | [Ancient Dread Helmet](https://poedb.tw/pt/Ancient_Dread_Helmet) | Scourge supporter pack: Ancient Dread |
-| [Elmo Angelical](https://poe2db.tw/pt/Angelic_Helmet) | [Angelic Helmet](https://poedb.tw/pt/Angelic_Helmet) |  |
-| [Capuz Angelical](https://poe2db.tw/pt/Angelic_Hood) | [Angelic Hood](https://poedb.tw/pt/Angelic_Hood) |  |
-| [Elmo do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Helmet) | [Arachnamagus Helmet](https://poedb.tw/pt/Arachnamagus_Helmet) |  |
-| [Elmo Arcano](https://poe2db.tw/pt/Arcane_Helmet) | [Arcane Helmet](https://poedb.tw/pt/Arcane_Helmet) |  |
-| [Elmo do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Helmet) | [Archon of the Atlas Helmet](https://poedb.tw/pt/Archon_of_the_Atlas_Helmet) |  |
-| [Elmo de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Helmet) | [Arctic Crystal Helmet](https://poedb.tw/pt/Arctic_Crystal_Helmet) |  |
-| [Elmo Ártico](https://poe2db.tw/pt/Arctic_Helmet) | [Arctic Helmet](https://poedb.tw/pt/Arctic_Helmet) |  |
-| [Elmo do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Helmet) | [Ashcaller Helmet](https://poedb.tw/pt/Ashcaller_Helmet) |  |
-| [Elmo do Assassino](https://poe2db.tw/pt/Assassin_Helmet) | [Assassin Helmet](https://poedb.tw/pt/Assassin_Helmet) | 2019 Core supporter pack: Assassin |
-| [Capuz do Assassino](https://poe2db.tw/pt/Assassin_Hood) | [Assassin Hood](https://poedb.tw/pt/Assassin_Hood) | 2019 Core supporter pack: Assassin |
-| [Elmo de Atlantis](https://poe2db.tw/pt/Atlantis_Helmet) | [Atlantis Helmet](https://poedb.tw/pt/Atlantis_Helmet) |  |
-| [Capuz de Atlantis](https://poe2db.tw/pt/Atlantis_Hood) | [Atlantis Hood](https://poedb.tw/pt/Atlantis_Hood) |  |
-| [Elmo do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Helmet) | [Autumn Knight Helmet](https://poedb.tw/pt/Autumn_Knight_Helmet) | Challenge Rewards: Phrecia |
-| [Elmo do Basilisco](https://poe2db.tw/pt/Basilisk_Helmet) | [Basilisk Helmet](https://poedb.tw/pt/Basilisk_Helmet) | 2020 Core supporter pack: Basilisk |
-| [Capuz do Basilisco](https://poe2db.tw/pt/Basilisk_Hood) | [Basilisk Hood](https://poedb.tw/pt/Basilisk_Hood) | 2020 Core supporter pack: Basilisk |
-| [Elmo Preto e Branco](https://poe2db.tw/pt/Black_and_White_Helmet) | [Black and White Helmet](https://poedb.tw/pt/Black_and_White_Helmet) |  |
-| [Capuz Preto e Branco](https://poe2db.tw/pt/Black_and_White_Hood) | [Black and White Hood](https://poedb.tw/pt/Black_and_White_Hood) |  |
-| [Elmo do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Helmet) | [Blackwater Regent Helmet](https://poedb.tw/pt/Blackwater_Regent_Helmet) | Challenge Rewards: Covens |
-| [Elmo do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Helmet) | [Blightborn Helmet](https://poedb.tw/pt/Blightborn_Helmet) |  |
-| [Elmo da Catedral](https://poe2db.tw/pt/Cathedral_Helmet) | [Cathedral Helmet](https://poedb.tw/pt/Cathedral_Helmet) | Trial of the Ancestors supporter pack: Ardent Disciple |
-| [Elmo Celestial](https://poe2db.tw/pt/Celestial_Helmet) | [Celestial Helmet](https://poedb.tw/pt/Celestial_Helmet) |  |
-| [Elmo do Crustáceo Cerúleo Alternativo](https://poe2db.tw/pt/Cerulean_Crustacean_Alternate_Helmet) | [Cerulean Crustacean Alternate Helmet](https://poedb.tw/pt/Cerulean_Crustacean_Alternate_Helmet) |  |
-| [Elmo do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Helmet) | [Cerulean Crustacean Helmet](https://poedb.tw/pt/Cerulean_Crustacean_Helmet) |  |
-| [Elmo da Quimera](https://poe2db.tw/pt/Chimera_Helmet) | [Chimera Helmet](https://poedb.tw/pt/Chimera_Helmet) | Atlas of Worlds supporter pack: Chimera |
-| [Elmo do Coliseu](https://poe2db.tw/pt/Coliseum_Helmet) | [Coliseum Helmet](https://poedb.tw/pt/Coliseum_Helmet) |  |
-| [Elmo do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Helmet) | [Coral Crustacean Helmet](https://poedb.tw/pt/Coral_Crustacean_Helmet) |  |
-| [Chapéu do Corsário](https://poe2db.tw/pt/Corsair_Hat) | [Corsair Hat](https://poedb.tw/pt/Corsair_Hat) |  |
-| [Elmo do Corsário](https://poe2db.tw/pt/Corsair_Helmet) | [Corsair Helmet](https://poedb.tw/pt/Corsair_Helmet) |  |
-| [Capuz do Corsário](https://poe2db.tw/pt/Corsair_Hood) | [Corsair Hood](https://poedb.tw/pt/Corsair_Hood) |  |
-| [Capuz do Calvário](https://poe2db.tw/pt/Crucible_Hood) | [Crucible Hood](https://poedb.tw/pt/Crucible_Hood) | 2019 Core supporter pack: Crucible |
-| [Chapéu Amaldiçoado](https://poe2db.tw/pt/Cursed_Hat) | [Cursed Hat](https://poedb.tw/pt/Cursed_Hat) |  |
-| [Elmo Amaldiçoado](https://poe2db.tw/pt/Cursed_Helmet) | [Cursed Helmet](https://poedb.tw/pt/Cursed_Helmet) |  |
-| [Elmo Prismescuro](https://poe2db.tw/pt/Darkprism_Helmet) | [Darkprism Helmet](https://poedb.tw/pt/Darkprism_Helmet) |  |
-| [Elmo do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Helmet) | [Darkshard Helmet](https://poedb.tw/pt/Darkshard_Helmet) |  |
-| [Capuz do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Hood) | [Darkshard Hood](https://poedb.tw/pt/Darkshard_Hood) |  |
-| [Elmo de Madeira Escura](https://poe2db.tw/pt/Darkwood_Helmet) | [Darkwood Helmet](https://poedb.tw/pt/Darkwood_Helmet) |  |
-| [Elmo das Águas Profundas Alternativo](https://poe2db.tw/pt/Deepwater_Alternate_Helmet) | [Deepwater Alternate Helmet](https://poedb.tw/pt/Deepwater_Alternate_Helmet) |  |
-| [Elmo das Águas Profundas](https://poe2db.tw/pt/Deepwater_Helmet) | [Deepwater Helmet](https://poedb.tw/pt/Deepwater_Helmet) |  |
-| [Elmo Demoníaco](https://poe2db.tw/pt/Demonic_Helmet) | [Demonic Helmet](https://poedb.tw/pt/Demonic_Helmet) |  |
-| [Capuz Demoníaco](https://poe2db.tw/pt/Demonic_Hood) | [Demonic Hood](https://poedb.tw/pt/Demonic_Hood) |  |
-| [Elmo do Desespero](https://poe2db.tw/pt/Despair_Helmet) | [Despair Helmet](https://poedb.tw/pt/Despair_Helmet) |  |
-| [Elmo do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Helmet) | [Divine Paladin Helmet](https://poedb.tw/pt/Divine_Paladin_Helmet) | Settlers of Kalguur supporter pack: Divine Paladin |
-| [Elmo do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Helmet) | [Dragon Hunter Helmet](https://poedb.tw/pt/Dragon_Hunter_Helmet) |  |
-| [Elmo da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Helmet) | [Dreadspire Helmet](https://poedb.tw/pt/Dreadspire_Helmet) |  |
-| [Elmo Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Helmet) | [Echoes of the Maven Helmet](https://poedb.tw/pt/Echoes_of_the_Maven_Helmet) |  |
-| [Elmo do Eclipse](https://poe2db.tw/pt/Eclipse_Helmet) | [Eclipse Helmet](https://poedb.tw/pt/Eclipse_Helmet) | The Fall of Oriath supporter pack: Eclipse |
-| [Elmo do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Helmet) | [Eldritch Monarch Helmet](https://poedb.tw/pt/Eldritch_Monarch_Helmet) |  |
-| [Elmo da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Helmet) | [Eldritch Royalty Helmet](https://poedb.tw/pt/Eldritch_Royalty_Helmet) |  |
-| [Elmo do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Helmet) | [Elite Iron Incarcerator Helmet](https://poedb.tw/pt/Elite_Iron_Incarcerator_Helmet) | Mirage supporter pack: Elite Iron Incarcerator |
-| [Elmo do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Helmet) | [Elven Knight Helmet](https://poedb.tw/pt/Elven_Knight_Helmet) |  |
-| [Elmo do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Helmet) | [Eradicator of Decay Helmet](https://poedb.tw/pt/Eradicator_of_Decay_Helmet) |  |
-| [Capuz do Algoz](https://poe2db.tw/pt/Executioner_Hood) | [Executioner Hood](https://poedb.tw/pt/Executioner_Hood) |  |
-| [Elmo Eyrie](https://poe2db.tw/pt/Eyrie_Helmet) | [Eyrie Helmet](https://poedb.tw/pt/Eyrie_Helmet) | 2020 Core supporter pack: Eyrie |
-| [Capuz Eyrie](https://poe2db.tw/pt/Eyrie_Hood) | [Eyrie Hood](https://poedb.tw/pt/Eyrie_Hood) | 2020 Core supporter pack: Eyrie |
-| [Elmo de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Helmet) | [Fire and Ice Helmet](https://poedb.tw/pt/Fire_and_Ice_Helmet) |  |
-| [Elmo de Fogo](https://poe2db.tw/pt/Fire_Helmet) | [Fire Helmet](https://poedb.tw/pt/Fire_Helmet) |  |
-| [Elmo da Gárgula](https://poe2db.tw/pt/Gargoyle_Helmet) | [Gargoyle Helmet](https://poedb.tw/pt/Gargoyle_Helmet) |  |
-| [Chapéu da Madeira Cintilante](https://poe2db.tw/pt/Glimmerwood_Hat) | [Glimmerwood Hat](https://poedb.tw/pt/Glimmerwood_Hat) |  |
-| [Elmo do Cavaleiro Aviário Dourado](https://poe2db.tw/pt/Gold_Avian_Knight_Helmet) | [Gold Avian Knight Helmet](https://poedb.tw/pt/Gold_Avian_Knight_Helmet) |  |
-| [Elmo do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Helmet) | [Grand Champion of Theopolis Helmet](https://poedb.tw/pt/Grand_Champion_of_Theopolis_Helmet) | Keepers of the Flame supporter pack: Grand Champion of Theopolis |
-| [Elmo do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Helmet) | [Grand Curator of Wisdom Helmet](https://poedb.tw/pt/Grand_Curator_of_Wisdom_Helmet) | Mirage supporter pack: Grand Curator of Wisdom |
-| [Elmo do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Helmet) | [Grand Verdant Magus Helmet](https://poedb.tw/pt/Grand_Verdant_Magus_Helmet) | Keepers of the Flame supporter pack: Grand Verdant Magus |
-| [Elmo do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Helmet) | [Hallowed Cryptkeeper Helmet](https://poedb.tw/pt/Hallowed_Cryptkeeper_Helmet) | Mercenaries of Trarthus supporter pack: Hallowed Cryptkeeper |
-| [Capuz do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Hood) | [Hallowed Cryptkeeper Hood](https://poedb.tw/pt/Hallowed_Cryptkeeper_Hood) | Mercenaries of Trarthus supporter pack: Hallowed Cryptkeeper |
-| [Elmo Harmonioso](https://poe2db.tw/pt/Harmonious_Helmet) | [Harmonious Helmet](https://poedb.tw/pt/Harmonious_Helmet) |  |
-| [Capuz do Dossel](https://poe2db.tw/pt/Havenwood_Hood) | [Havenwood Hood](https://poedb.tw/pt/Havenwood_Hood) |  |
-| [Elmo de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Helmet) | [High Templar's War Regalia Helmet](https://poedb.tw/pt/High_Templars_War_Regalia_Helmet) |  |
-| [Elmo do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Helmet) | [Immortal Body Helmet](https://poedb.tw/pt/Immortal_Body_Helmet) |  |
-| [Elmo do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Helmet) | [Immortal Spirit Helmet](https://poedb.tw/pt/Immortal_Spirit_Helmet) |  |
-| [Elmo do Imperador](https://poe2db.tw/pt/Imperator_Helmet) | [Imperator Helmet](https://poedb.tw/pt/Imperator_Helmet) | 2022 Core supporter pack: Imperator |
-| [Elmo da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Helmet) | [Imperial Eagle Helmet](https://poedb.tw/pt/Imperial_Eagle_Helmet) | Heist supporter pack: Imperial Eagle |
-| [Elmo Solar Imperial](https://poe2db.tw/pt/Imperial_Sun_Helmet) | [Imperial Sun Helmet](https://poedb.tw/pt/Imperial_Sun_Helmet) | Ultimatum supporter pack: Imperial Sun |
-| [Elmo do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Helmet) | [Keeper of the Flame Helmet](https://poedb.tw/pt/Keeper_of_the_Flame_Helmet) | Challenge Rewards: Keepers |
-| [Elmo do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Helmet) | [Legion Commander Helmet](https://poedb.tw/pt/Legion_Commander_Helmet) |  |
-| [Elmo do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Helmet) | [Lightbringer Helmet](https://poedb.tw/pt/Lightbringer_Helmet) |  |
-| [Capuz do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Hood) | [Lightbringer Hood](https://poedb.tw/pt/Lightbringer_Hood) |  |
-| [Elmo Lunar](https://poe2db.tw/pt/Lunar_Helmet) | [Lunar Helmet](https://poedb.tw/pt/Lunar_Helmet) |  |
-| [Elmo de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Helmet) | [Mageguard Helmet](https://poedb.tw/pt/Mageguard_Helmet) |  |
-| [Capuz de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Hood) | [Mageguard Hood](https://poedb.tw/pt/Mageguard_Hood) |  |
-| [Elmo de Malachai](https://poe2db.tw/pt/Malachai_Helmet) | [Malachai Helmet](https://poedb.tw/pt/Malachai_Helmet) |  |
-| [Capuz do Pacto da Meia-noite](https://poe2db.tw/pt/Midnight_Pact_Hood) | [Midnight Pact Hood](https://poedb.tw/pt/Midnight_Pact_Hood) |  |
-| [Elmo do Milagre](https://poe2db.tw/pt/Miracle_Helmet) | [Miracle Helmet](https://poedb.tw/pt/Miracle_Helmet) |  |
-| [Elmo da Miséria](https://poe2db.tw/pt/Misery_Helmet) | [Misery Helmet](https://poedb.tw/pt/Misery_Helmet) |  |
-| [Elmo do Mirmidão](https://poe2db.tw/pt/Myrmidon_Helmet) | [Myrmidon Helmet](https://poedb.tw/pt/Myrmidon_Helmet) |  |
-| [Capuz do Mirmidão](https://poe2db.tw/pt/Myrmidon_Hood) | [Myrmidon Hood](https://poedb.tw/pt/Myrmidon_Hood) |  |
-| [Elmo do Nethermante](https://poe2db.tw/pt/Nethermancer_Helmet) | [Nethermancer Helmet](https://poedb.tw/pt/Nethermancer_Helmet) |  |
-| [Elmo do Ocaso](https://poe2db.tw/pt/Nightfall_Helmet) | [Nightfall Helmet](https://poedb.tw/pt/Nightfall_Helmet) |  |
-| [Elmo da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Helmet) | [Nocturne Watchmen Helmet](https://poedb.tw/pt/Nocturne_Watchmen_Helmet) |  |
-| [Elmo Condecorado do Orbe](https://poe2db.tw/pt/Orb_Regalia_Helmet) | [Orb Regalia Helmet](https://poedb.tw/pt/Orb_Regalia_Helmet) | Challenge Rewards: Mirage |
-| [Elmo do Capataz](https://poe2db.tw/pt/Overseer_Helmet) | [Overseer Helmet](https://poedb.tw/pt/Overseer_Helmet) |  |
-| [Capuz do Capataz](https://poe2db.tw/pt/Overseer_Hood) | [Overseer Hood](https://poedb.tw/pt/Overseer_Hood) |  |
-| [Elmo do Pandemônio](https://poe2db.tw/pt/Pandemonium_Helmet) | [Pandemonium Helmet](https://poedb.tw/pt/Pandemonium_Helmet) |  |
-| [Capuz do Pandemônio](https://poe2db.tw/pt/Pandemonium_Hood) | [Pandemonium Hood](https://poedb.tw/pt/Pandemonium_Hood) |  |
-| [Elmo do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Helmet) | [Phrecian Grand Magistrate Helmet](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Helmet) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
-| [Capuz do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Hood) | [Phrecian Grand Magistrate Hood](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Hood) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
-| [Elmo do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Helmet) | [Plaguebearer Helmet](https://poedb.tw/pt/Plaguebearer_Helmet) | Curse of the Allflame supporter pack: Plaguebearer |
-| [Elmo Projetado](https://poe2db.tw/pt/Project_Helmet) | [Project Helmet](https://poedb.tw/pt/Project_Helmet) |  |
-| [Capuz Projetado](https://poe2db.tw/pt/Project_Hood) | [Project Hood](https://poedb.tw/pt/Project_Hood) |  |
-| [Elmo do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Helmet) | [Remidus Knight Helmet](https://poedb.tw/pt/Remidus_Knight_Helmet) |  |
-| [Elmo do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Helmet) | [Scarlet Clay Mage Helmet](https://poedb.tw/pt/Scarlet_Clay_Mage_Helmet) |  |
-| [Elmo da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Helmet) | [Scarlet Watchmen Helmet](https://poedb.tw/pt/Scarlet_Watchmen_Helmet) |  |
-| [Elmo do Carniceiro](https://poe2db.tw/pt/Scavenger_Helmet) | [Scavenger Helmet](https://poedb.tw/pt/Scavenger_Helmet) |  |
-| [Capuz do Carniceiro](https://poe2db.tw/pt/Scavenger_Hood) | [Scavenger Hood](https://poedb.tw/pt/Scavenger_Hood) |  |
-| [Elmo do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Helmet) | [Scourge Commander Helmet](https://poedb.tw/pt/Scourge_Commander_Helmet) |  |
-| [Elmo do Buscador](https://poe2db.tw/pt/Seeker_Helmet) | [Seeker Helmet](https://poedb.tw/pt/Seeker_Helmet) | War for the Atlas supporter pack: Seeker |
-| [Elmo do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Helmet) | [Shackled Immortal Helmet](https://poedb.tw/pt/Shackled_Immortal_Helmet) | 2024 Core supporter pack: Shackled Immortal |
-| [Elmo do Cavaleiro Aviário Prateado](https://poe2db.tw/pt/Silver_Avian_Knight_Helmet) | [Silver Avian Knight Helmet](https://poedb.tw/pt/Silver_Avian_Knight_Helmet) |  |
-| [Elmo de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Helmet) | [Sin and Innocence Helmet](https://poedb.tw/pt/Sin_and_Innocence_Helmet) |  |
-| [Elmo do Pecado](https://poe2db.tw/pt/Sin_Helmet) | [Sin Helmet](https://poedb.tw/pt/Sin_Helmet) |  |
-| [Elmo da Sereia](https://poe2db.tw/pt/Siren_Helmet) | [Siren Helmet](https://poedb.tw/pt/Siren_Helmet) |  |
-| [Capuz da Sereia](https://poe2db.tw/pt/Siren_Hood) | [Siren Hood](https://poedb.tw/pt/Siren_Hood) |  |
 | [Elmo da Catarina](https://poe2db.tw/pt/Skull_of_Undeath) | [Skull of Undeath](https://poedb.tw/pt/Skull_of_Undeath) | Twitch Drops: Secrets of the Atlas Livestream |
-| [Elmo do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Helmet) | [Snowcaller Helmet](https://poedb.tw/pt/Snowcaller_Helmet) |  |
-| [Elmo do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Helmet) | [Solar Knight Helmet](https://poedb.tw/pt/Solar_Knight_Helmet) | Necropolis supporter pack: Solar Knight |
-| [Elmo da Chuva Estelar](https://poe2db.tw/pt/Starfall_Helmet) | [Starfall Helmet](https://poedb.tw/pt/Starfall_Helmet) |  |
-| [Elmo do Sofrimento](https://poe2db.tw/pt/Suffering_Helmet) | [Suffering Helmet](https://poedb.tw/pt/Suffering_Helmet) |  |
-| [Elmo do Crepúsculo](https://poe2db.tw/pt/Twilight_Helmet) | [Twilight Helmet](https://poedb.tw/pt/Twilight_Helmet) |  |
 | [Corante Invisível](https://poe2db.tw/pt/Vanishing_Dye) | [Vanishing Dye](https://poedb.tw/pt/Vanishing_Dye) |  |
-| [Elmo do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Helmet) | [Violet Clay Mage Helmet](https://poedb.tw/pt/Violet_Clay_Mage_Helmet) |  |
-| [Elmo do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Helmet) | [Void Emperor Helmet](https://poedb.tw/pt/Void_Emperor_Helmet) |  |
-| [Elmo Vulcânico](https://poe2db.tw/pt/Vulcan_Helmet) | [Vulcan Helmet](https://poedb.tw/pt/Vulcan_Helmet) |  |
-| [Elmo da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Helmet) | [Watcher's Wrath Helmet](https://poedb.tw/pt/Watchers_Wrath_Helmet) | Challenge Rewards: Mercenaries |
 | [Chapéu de Bruxa de Aba Larga](https://poe2db.tw/pt/Wide-brimmed_Witch_Hat) | [Wide-brimmed Witch Hat](https://poedb.tw/pt/Wide-brimmed_Witch_Hat) |  |
-| [Elmo de Puma Selvagem](https://poe2db.tw/pt/Wild_Cougar_Helmet) | [Wild Cougar Helmet](https://poedb.tw/pt/Wild_Cougar_Helmet) |  |
-| [Elmo Selvagem](https://poe2db.tw/pt/Wild_Helmet) | [Wild Helmet](https://poedb.tw/pt/Wild_Helmet) |  |
-| [Elmo Dracônico Invernal](https://poe2db.tw/pt/Winter_Dragon_Helmet) | [Winter Dragon Helmet](https://poedb.tw/pt/Winter_Dragon_Helmet) |  |
 
 <a id="categoria-25"></a>
 
@@ -1034,108 +802,8 @@
 
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
-| [Luvas do Núcleo do Abismo](https://poe2db.tw/pt/Abyss_Core_Gloves) | [Abyss Core Gloves](https://poedb.tw/pt/Abyss_Core_Gloves) | 2021 Core supporter pack: Abyss Core |
-| [Luvas da Penitência do Acólito](https://poe2db.tw/pt/Acolytes_Penance_Gloves) | [Acolyte's Penance Gloves](https://poedb.tw/pt/Acolytes_Penance_Gloves) | Settlers of Kalguur supporter pack: Acolyte's Penance |
-| [Luvas do Pavor Ancestral](https://poe2db.tw/pt/Ancient_Dread_Gloves) | [Ancient Dread Gloves](https://poedb.tw/pt/Ancient_Dread_Gloves) | Scourge supporter pack: Ancient Dread |
-| [Luvas Angelicais](https://poe2db.tw/pt/Angelic_Gloves) | [Angelic Gloves](https://poedb.tw/pt/Angelic_Gloves) |  |
-| [Luvas do Aracnomago](https://poe2db.tw/pt/Arachnamagus_Gloves) | [Arachnamagus Gloves](https://poedb.tw/pt/Arachnamagus_Gloves) |  |
-| [Luvas Arcanas](https://poe2db.tw/pt/Arcane_Gloves) | [Arcane Gloves](https://poedb.tw/pt/Arcane_Gloves) |  |
-| [Luvas do Arconte do Atlas](https://poe2db.tw/pt/Archon_of_the_Atlas_Gloves) | [Archon of the Atlas Gloves](https://poedb.tw/pt/Archon_of_the_Atlas_Gloves) |  |
-| [Luvas de Cristal Ártico](https://poe2db.tw/pt/Arctic_Crystal_Gloves) | [Arctic Crystal Gloves](https://poedb.tw/pt/Arctic_Crystal_Gloves) |  |
-| [Luvas Árticas](https://poe2db.tw/pt/Arctic_Gloves) | [Arctic Gloves](https://poedb.tw/pt/Arctic_Gloves) |  |
-| [Luvas do Invocador de Cinzas](https://poe2db.tw/pt/Ashcaller_Gloves) | [Ashcaller Gloves](https://poedb.tw/pt/Ashcaller_Gloves) |  |
-| [Luvas do Assassino](https://poe2db.tw/pt/Assassin_Gloves) | [Assassin Gloves](https://poedb.tw/pt/Assassin_Gloves) | 2019 Core supporter pack: Assassin |
-| [Luvas de Atlantis](https://poe2db.tw/pt/Atlantis_Gloves) | [Atlantis Gloves](https://poedb.tw/pt/Atlantis_Gloves) |  |
-| [Luvas do Cavaleiro Outonal](https://poe2db.tw/pt/Autumn_Knight_Gloves) | [Autumn Knight Gloves](https://poedb.tw/pt/Autumn_Knight_Gloves) | Challenge Rewards: Phrecia |
-| [Luvas do Basilisco](https://poe2db.tw/pt/Basilisk_Gloves) | [Basilisk Gloves](https://poedb.tw/pt/Basilisk_Gloves) | 2020 Core supporter pack: Basilisk |
-| [Luvas Preto e Branco](https://poe2db.tw/pt/Black_and_White_Gloves) | [Black and White Gloves](https://poedb.tw/pt/Black_and_White_Gloves) |  |
-| [Luvas do Regente das Águas Negras](https://poe2db.tw/pt/Blackwater_Regent_Gloves) | [Blackwater Regent Gloves](https://poedb.tw/pt/Blackwater_Regent_Gloves) | Challenge Rewards: Covens |
-| [Luvas do Nascido da Infestação](https://poe2db.tw/pt/Blightborn_Gloves) | [Blightborn Gloves](https://poedb.tw/pt/Blightborn_Gloves) |  |
-| [Luvas da Catedral](https://poe2db.tw/pt/Cathedral_Gloves) | [Cathedral Gloves](https://poedb.tw/pt/Cathedral_Gloves) | Trial of the Ancestors supporter pack: Ardent Disciple |
-| [Luvas Celestiais](https://poe2db.tw/pt/Celestial_Gloves) | [Celestial Gloves](https://poedb.tw/pt/Celestial_Gloves) |  |
-| [Luvas do Crustáceo Cerúleo](https://poe2db.tw/pt/Cerulean_Crustacean_Gloves) | [Cerulean Crustacean Gloves](https://poedb.tw/pt/Cerulean_Crustacean_Gloves) |  |
-| [Luvas da Quimera](https://poe2db.tw/pt/Chimera_Gloves) | [Chimera Gloves](https://poedb.tw/pt/Chimera_Gloves) | Atlas of Worlds supporter pack: Chimera |
-| [Luvas do Coliseu](https://poe2db.tw/pt/Coliseum_Gloves) | [Coliseum Gloves](https://poedb.tw/pt/Coliseum_Gloves) |  |
-| [Luvas do Crustáceo Coral](https://poe2db.tw/pt/Coral_Crustacean_Gloves) | [Coral Crustacean Gloves](https://poedb.tw/pt/Coral_Crustacean_Gloves) |  |
-| [Luvas do Corsário](https://poe2db.tw/pt/Corsair_Gloves) | [Corsair Gloves](https://poedb.tw/pt/Corsair_Gloves) |  |
-| [Luvas do Calvário](https://poe2db.tw/pt/Crucible_Gloves) | [Crucible Gloves](https://poedb.tw/pt/Crucible_Gloves) | 2019 Core supporter pack: Crucible |
-| [Luvas Amaldiçoadas](https://poe2db.tw/pt/Cursed_Gloves) | [Cursed Gloves](https://poedb.tw/pt/Cursed_Gloves) |  |
-| [Luvas Prismescuras](https://poe2db.tw/pt/Darkprism_Gloves) | [Darkprism Gloves](https://poedb.tw/pt/Darkprism_Gloves) |  |
-| [Luvas do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Gloves) | [Darkshard Gloves](https://poedb.tw/pt/Darkshard_Gloves) |  |
-| [Luvas de Madeira Escura](https://poe2db.tw/pt/Darkwood_Gloves) | [Darkwood Gloves](https://poedb.tw/pt/Darkwood_Gloves) |  |
-| [Luvas das Águas Profundas](https://poe2db.tw/pt/Deepwater_Gloves) | [Deepwater Gloves](https://poedb.tw/pt/Deepwater_Gloves) |  |
-| [Luvas Demoníacas](https://poe2db.tw/pt/Demonic_Gloves) | [Demonic Gloves](https://poedb.tw/pt/Demonic_Gloves) |  |
-| [Luvas do Desespero](https://poe2db.tw/pt/Despair_Gloves) | [Despair Gloves](https://poedb.tw/pt/Despair_Gloves) |  |
-| [Luvas do Paladino Divino](https://poe2db.tw/pt/Divine_Paladin_Gloves) | [Divine Paladin Gloves](https://poedb.tw/pt/Divine_Paladin_Gloves) | Settlers of Kalguur supporter pack: Divine Paladin |
-| [Luvas do Caçador de Dragões](https://poe2db.tw/pt/Dragon_Hunter_Gloves) | [Dragon Hunter Gloves](https://poedb.tw/pt/Dragon_Hunter_Gloves) |  |
-| [Luvas da Espiral Terrível](https://poe2db.tw/pt/Dreadspire_Gloves) | [Dreadspire Gloves](https://poedb.tw/pt/Dreadspire_Gloves) |  |
-| [Luvas Ecos da Conhecedora](https://poe2db.tw/pt/Echoes_of_the_Maven_Gloves) | [Echoes of the Maven Gloves](https://poedb.tw/pt/Echoes_of_the_Maven_Gloves) |  |
-| [Luvas do Eclipse](https://poe2db.tw/pt/Eclipse_Gloves) | [Eclipse Gloves](https://poedb.tw/pt/Eclipse_Gloves) | The Fall of Oriath supporter pack: Eclipse |
-| [Luvas do Monarca Sobrenatural](https://poe2db.tw/pt/Eldritch_Monarch_Gloves) | [Eldritch Monarch Gloves](https://poedb.tw/pt/Eldritch_Monarch_Gloves) |  |
-| [Luvas da Realeza Sobrenatural](https://poe2db.tw/pt/Eldritch_Royalty_Gloves) | [Eldritch Royalty Gloves](https://poedb.tw/pt/Eldritch_Royalty_Gloves) |  |
-| [Luvas do Encarcerador de Ferro de Elite](https://poe2db.tw/pt/Elite_Iron_Incarcerator_Gloves) | [Elite Iron Incarcerator Gloves](https://poedb.tw/pt/Elite_Iron_Incarcerator_Gloves) | Mirage supporter pack: Elite Iron Incarcerator |
-| [Luvas do Cavaleiro Élfico](https://poe2db.tw/pt/Elven_Knight_Gloves) | [Elven Knight Gloves](https://poedb.tw/pt/Elven_Knight_Gloves) |  |
-| [Luvas do Exterminador da Podridão](https://poe2db.tw/pt/Eradicator_of_Decay_Gloves) | [Eradicator of Decay Gloves](https://poedb.tw/pt/Eradicator_of_Decay_Gloves) |  |
-| [Luvas do Algoz](https://poe2db.tw/pt/Executioner_Gloves) | [Executioner Gloves](https://poedb.tw/pt/Executioner_Gloves) |  |
-| [Luvas Eyrie](https://poe2db.tw/pt/Eyrie_Gloves) | [Eyrie Gloves](https://poedb.tw/pt/Eyrie_Gloves) | 2020 Core supporter pack: Eyrie |
-| [Luvas de Fogo e Gelo](https://poe2db.tw/pt/Fire_and_Ice_Gloves) | [Fire and Ice Gloves](https://poedb.tw/pt/Fire_and_Ice_Gloves) |  |
-| [Luvas de Fogo](https://poe2db.tw/pt/Fire_Gloves) | [Fire Gloves](https://poedb.tw/pt/Fire_Gloves) |  |
-| [Luvas da Gárgula](https://poe2db.tw/pt/Gargoyle_Gloves) | [Gargoyle Gloves](https://poedb.tw/pt/Gargoyle_Gloves) |  |
-| [Luvas do Cavaleiro Aviário Douradas](https://poe2db.tw/pt/Gold_Avian_Knight_Gloves) | [Gold Avian Knight Gloves](https://poedb.tw/pt/Gold_Avian_Knight_Gloves) |  |
-| [Luvas do Campeão de Teópolis Imponente](https://poe2db.tw/pt/Grand_Champion_of_Theopolis_Gloves) | [Grand Champion of Theopolis Gloves](https://poedb.tw/pt/Grand_Champion_of_Theopolis_Gloves) | Keepers of the Flame supporter pack: Grand Champion of Theopolis |
-| [Luvas do Curador da Sabedoria Imponente](https://poe2db.tw/pt/Grand_Curator_of_Wisdom_Gloves) | [Grand Curator of Wisdom Gloves](https://poedb.tw/pt/Grand_Curator_of_Wisdom_Gloves) | Mirage supporter pack: Grand Curator of Wisdom |
-| [Luvas do Mago Verdejante Imponente](https://poe2db.tw/pt/Grand_Verdant_Magus_Gloves) | [Grand Verdant Magus Gloves](https://poedb.tw/pt/Grand_Verdant_Magus_Gloves) | Keepers of the Flame supporter pack: Grand Verdant Magus |
-| [Luvas do Guardião da Cripta Santificada](https://poe2db.tw/pt/Hallowed_Cryptkeeper_Gloves) | [Hallowed Cryptkeeper Gloves](https://poedb.tw/pt/Hallowed_Cryptkeeper_Gloves) | Mercenaries of Trarthus supporter pack: Hallowed Cryptkeeper |
-| [Luvas Harmoniosas](https://poe2db.tw/pt/Harmonious_Gloves) | [Harmonious Gloves](https://poedb.tw/pt/Harmonious_Gloves) |  |
-| [Luvas do Dossel](https://poe2db.tw/pt/Havenwood_Gloves) | [Havenwood Gloves](https://poedb.tw/pt/Havenwood_Gloves) |  |
-| [Luvas de Vestes de Guerra do Sumo Templário](https://poe2db.tw/pt/High_Templars_War_Regalia_Gloves) | [High Templar's War Regalia Gloves](https://poedb.tw/pt/High_Templars_War_Regalia_Gloves) |  |
-| [Luvas do Corpo Imortal](https://poe2db.tw/pt/Immortal_Body_Gloves) | [Immortal Body Gloves](https://poedb.tw/pt/Immortal_Body_Gloves) |  |
-| [Luvas do Espírito Imortal](https://poe2db.tw/pt/Immortal_Spirit_Gloves) | [Immortal Spirit Gloves](https://poedb.tw/pt/Immortal_Spirit_Gloves) |  |
-| [Luvas do Imperador](https://poe2db.tw/pt/Imperator_Gloves) | [Imperator Gloves](https://poedb.tw/pt/Imperator_Gloves) | 2022 Core supporter pack: Imperator |
-| [Luvas da Águia Imperial](https://poe2db.tw/pt/Imperial_Eagle_Gloves) | [Imperial Eagle Gloves](https://poedb.tw/pt/Imperial_Eagle_Gloves) | Heist supporter pack: Imperial Eagle |
-| [Luvas Solares Imperiais](https://poe2db.tw/pt/Imperial_Sun_Gloves) | [Imperial Sun Gloves](https://poedb.tw/pt/Imperial_Sun_Gloves) | Ultimatum supporter pack: Imperial Sun |
-| [Luvas do Protetor da Chama](https://poe2db.tw/pt/Keeper_of_the_Flame_Gloves) | [Keeper of the Flame Gloves](https://poedb.tw/pt/Keeper_of_the_Flame_Gloves) | Challenge Rewards: Keepers |
-| [Luvas do Comandante da Legião](https://poe2db.tw/pt/Legion_Commander_Gloves) | [Legion Commander Gloves](https://poedb.tw/pt/Legion_Commander_Gloves) |  |
-| [Luvas do Arauto da Luz](https://poe2db.tw/pt/Lightbringer_Gloves) | [Lightbringer Gloves](https://poedb.tw/pt/Lightbringer_Gloves) |  |
-| [Luvas Lunares](https://poe2db.tw/pt/Lunar_Gloves) | [Lunar Gloves](https://poedb.tw/pt/Lunar_Gloves) |  |
-| [Luvas de Guarda do Mago](https://poe2db.tw/pt/Mageguard_Gloves) | [Mageguard Gloves](https://poedb.tw/pt/Mageguard_Gloves) |  |
-| [Luvas de Malachai](https://poe2db.tw/pt/Malachai_Gloves) | [Malachai Gloves](https://poedb.tw/pt/Malachai_Gloves) |  |
 | [Manoplas do Mercenário](https://poe2db.tw/pt/Mercenaries_Gauntlet) | [Mercenaries Gauntlet](https://poedb.tw/pt/Mercenaries_Gauntlet) | Challenge Rewards: Aug2025Gauntlet |
-| [Luvas do Milagre](https://poe2db.tw/pt/Miracle_Gloves) | [Miracle Gloves](https://poedb.tw/pt/Miracle_Gloves) |  |
 | [Manoplas da Miragem](https://poe2db.tw/pt/Mirage_Gauntlet) | [Mirage Gauntlet](https://poedb.tw/pt/Mirage_Gauntlet) | Challenge Rewards: Apr2026Gauntlet |
-| [Luvas da Miséria](https://poe2db.tw/pt/Misery_Gloves) | [Misery Gloves](https://poedb.tw/pt/Misery_Gloves) |  |
-| [Luvas do Mirmidão](https://poe2db.tw/pt/Myrmidon_Gloves) | [Myrmidon Gloves](https://poedb.tw/pt/Myrmidon_Gloves) |  |
-| [Luvas do Nethermante](https://poe2db.tw/pt/Nethermancer_Gloves) | [Nethermancer Gloves](https://poedb.tw/pt/Nethermancer_Gloves) |  |
-| [Luvas do Ocaso](https://poe2db.tw/pt/Nightfall_Gloves) | [Nightfall Gloves](https://poedb.tw/pt/Nightfall_Gloves) |  |
-| [Luvas da Patrulha Noturna](https://poe2db.tw/pt/Nocturne_Watchmen_Gloves) | [Nocturne Watchmen Gloves](https://poedb.tw/pt/Nocturne_Watchmen_Gloves) |  |
-| [Luvas Condecoradas do Orbe](https://poe2db.tw/pt/Orb_Regalia_Gloves) | [Orb Regalia Gloves](https://poedb.tw/pt/Orb_Regalia_Gloves) | Challenge Rewards: Mirage |
-| [Luvas do Capataz](https://poe2db.tw/pt/Overseer_Gloves) | [Overseer Gloves](https://poedb.tw/pt/Overseer_Gloves) |  |
-| [Luvas do Pandemônio](https://poe2db.tw/pt/Pandemonium_Gloves) | [Pandemonium Gloves](https://poedb.tw/pt/Pandemonium_Gloves) |  |
-| [Luvas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Gloves) | [Phrecian Grand Magistrate Gloves](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Gloves) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
-| [Luvas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Gloves) | [Plaguebearer Gloves](https://poedb.tw/pt/Plaguebearer_Gloves) | Curse of the Allflame supporter pack: Plaguebearer |
-| [Luvas Projetadas](https://poe2db.tw/pt/Project_Gloves) | [Project Gloves](https://poedb.tw/pt/Project_Gloves) |  |
-| [Luvas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Gloves) | [Remidus Knight Gloves](https://poedb.tw/pt/Remidus_Knight_Gloves) |  |
-| [Luvas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Gloves) | [Scarlet Clay Mage Gloves](https://poedb.tw/pt/Scarlet_Clay_Mage_Gloves) |  |
-| [Luvas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Gloves) | [Scarlet Watchmen Gloves](https://poedb.tw/pt/Scarlet_Watchmen_Gloves) |  |
-| [Luvas do Carniceiro](https://poe2db.tw/pt/Scavenger_Gloves) | [Scavenger Gloves](https://poedb.tw/pt/Scavenger_Gloves) |  |
-| [Luvas do Comandante do Flagelo](https://poe2db.tw/pt/Scourge_Commander_Gloves) | [Scourge Commander Gloves](https://poedb.tw/pt/Scourge_Commander_Gloves) |  |
-| [Luvas do Buscador](https://poe2db.tw/pt/Seeker_Gloves) | [Seeker Gloves](https://poedb.tw/pt/Seeker_Gloves) | War for the Atlas supporter pack: Seeker |
-| [Luvas do Imortal Acorrentado](https://poe2db.tw/pt/Shackled_Immortal_Gloves) | [Shackled Immortal Gloves](https://poedb.tw/pt/Shackled_Immortal_Gloves) | 2024 Core supporter pack: Shackled Immortal |
-| [Luvas do Cavaleiro Aviário Prateadas](https://poe2db.tw/pt/Silver_Avian_Knight_Gloves) | [Silver Avian Knight Gloves](https://poedb.tw/pt/Silver_Avian_Knight_Gloves) |  |
-| [Luvas de Pecado e Inocência](https://poe2db.tw/pt/Sin_and_Innocence_Gloves) | [Sin and Innocence Gloves](https://poedb.tw/pt/Sin_and_Innocence_Gloves) |  |
-| [Luvas do Pecado](https://poe2db.tw/pt/Sin_Gloves) | [Sin Gloves](https://poedb.tw/pt/Sin_Gloves) |  |
-| [Luvas da Sereia](https://poe2db.tw/pt/Siren_Gloves) | [Siren Gloves](https://poedb.tw/pt/Siren_Gloves) |  |
-| [Luvas do Invocador de Neve](https://poe2db.tw/pt/Snowcaller_Gloves) | [Snowcaller Gloves](https://poedb.tw/pt/Snowcaller_Gloves) |  |
-| [Luvas do Cavaleiro Solar](https://poe2db.tw/pt/Solar_Knight_Gloves) | [Solar Knight Gloves](https://poedb.tw/pt/Solar_Knight_Gloves) | Necropolis supporter pack: Solar Knight |
-| [Luvas da Chuva Estelar](https://poe2db.tw/pt/Starfall_Gloves) | [Starfall Gloves](https://poedb.tw/pt/Starfall_Gloves) |  |
-| [Luvas do Sofrimento](https://poe2db.tw/pt/Suffering_Gloves) | [Suffering Gloves](https://poedb.tw/pt/Suffering_Gloves) |  |
-| [Luvas do Crepúsculo](https://poe2db.tw/pt/Twilight_Gloves) | [Twilight Gloves](https://poedb.tw/pt/Twilight_Gloves) |  |
-| [Luvas do Mago de Barro Violeta](https://poe2db.tw/pt/Violet_Clay_Mage_Gloves) | [Violet Clay Mage Gloves](https://poedb.tw/pt/Violet_Clay_Mage_Gloves) |  |
-| [Luvas do Imperador do Vazio](https://poe2db.tw/pt/Void_Emperor_Gloves) | [Void Emperor Gloves](https://poedb.tw/pt/Void_Emperor_Gloves) |  |
-| [Luvas Vulcânicas](https://poe2db.tw/pt/Vulcan_Gloves) | [Vulcan Gloves](https://poedb.tw/pt/Vulcan_Gloves) |  |
-| [Luvas da Fúria do Vigia](https://poe2db.tw/pt/Watchers_Wrath_Gloves) | [Watcher's Wrath Gloves](https://poedb.tw/pt/Watchers_Wrath_Gloves) | Challenge Rewards: Mercenaries |
-| [Luvas Selvagens](https://poe2db.tw/pt/Wild_Gloves) | [Wild Gloves](https://poedb.tw/pt/Wild_Gloves) |  |
-| [Luvas Dracônicas Invernais](https://poe2db.tw/pt/Winter_Dragon_Gloves) | [Winter Dragon Gloves](https://poedb.tw/pt/Winter_Dragon_Gloves) |  |
 
 <a id="categoria-28"></a>
 

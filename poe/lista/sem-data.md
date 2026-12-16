@@ -4,12 +4,11 @@
 
 | Categoria | Registros |
 | --- | ---: |
+| [Conjuntos de armadura (5)](#conjuntos-de-armadura) | 20 peças |
 | [Acessórios de elmo](#categoria-1) | 1 |
-| [Armaduras de torso](#categoria-2) | 5 |
 | [Armas, aljavas e escudos](#categoria-3) | 4 |
 | [Asas e adornos dorsais](#categoria-4) | 2 |
 | [Bases de refúgio](#categoria-5) | 2 |
-| [Botas](#categoria-6) | 5 |
 | [Decorações de refúgio](#categoria-7) | 37 |
 | [Dispositivos de mapas](#categoria-8) | 6 |
 | [Efeitos ao subir de nível](#categoria-9) | 1 |
@@ -18,11 +17,26 @@
 | [Efeitos de esquiva](#categoria-12) | 2 |
 | [Efeitos de finalização](#categoria-13) | 1 |
 | [Efeitos de personagem](#categoria-14) | 2 |
-| [Elmos](#categoria-15) | 5 |
-| [Luvas](#categoria-16) | 5 |
 | [Mascotes](#categoria-17) | 6 |
 | [Molduras de retrato](#categoria-18) | 4 |
 | [Portais](#categoria-19) | 5 |
+
+<a id="categoria-2"></a>
+<a id="categoria-6"></a>
+<a id="categoria-15"></a>
+<a id="categoria-16"></a>
+
+## Conjuntos de armadura
+
+Cada linha reúne os visuais do mesmo conjunto. Um travessão indica que o catálogo não registra uma peça para aquele espaço. Clique no nome da peça para abrir a ficha no PoE 2.
+
+| Conjunto | Elmo | Peitoral | Luvas | Botas |
+| --- | --- | --- | --- | --- |
+| **Abyssal Fleshwarden** | [Elmo do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Helmet "Abyssal Fleshwarden Helmet") | [Peitoral do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Body_Armour "Abyssal Fleshwarden Body Armour") | [Luvas do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Gloves "Abyssal Fleshwarden Gloves") | [Botas do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Boots "Abyssal Fleshwarden Boots") |
+| **Djinn** | [Elmo Djinn](https://poe2db.tw/pt/Djinn_Helmet "Djinn Helmet") | [Peitoral Djinn](https://poe2db.tw/pt/Djinn_Body_Armour "Djinn Body Armour") | [Luvas Djinn](https://poe2db.tw/pt/Djinn_Gloves "Djinn Gloves") | [Botas Djinn](https://poe2db.tw/pt/Djinn_Boots "Djinn Boots") |
+| **Flesh Warden** | [Elmo do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Helmet "Flesh Warden Helmet") | [Peitoral do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Body_Armour "Flesh Warden Body Armour") | [Luvas do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Gloves "Flesh Warden Gloves") | [Botas do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Boots "Flesh Warden Boots") |
+| **Hallowed Keeper** | [Elmo do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Helmet "Hallowed Keeper Helmet") | [Peitoral do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Body_Armour "Hallowed Keeper Body Armour") | [Luvas do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Gloves "Hallowed Keeper Gloves") | [Botas do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Boots "Hallowed Keeper Boots") |
+| **Molten Forgemaster** | [Elmo do Mestre da Forja Derretido](https://poe2db.tw/pt/Molten_Forgemaster_Helmet "Molten Forgemaster Helmet") | [Peitoral do Mestre da Forja Derretido](https://poe2db.tw/pt/Molten_Forgemaster_Body_Armour "Molten Forgemaster Body Armour") | [Luvas do Mestre da Forja Derretidas](https://poe2db.tw/pt/Molten_Forgemaster_Gloves "Molten Forgemaster Gloves") | [Botas do Mestre da Forja Derretidas](https://poe2db.tw/pt/Molten_Forgemaster_Boots "Molten Forgemaster Boots") |
 
 <a id="categoria-1"></a>
 
@@ -31,18 +45,6 @@
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
 | [Adorno de Elmo Djinn](https://poe2db.tw/pt/Djinn_Helmet_Attachment) | [Djinn Helmet Attachment](https://poedb.tw/pt/Djinn_Helmet_Attachment) |  |
-
-<a id="categoria-2"></a>
-
-## Armaduras de torso
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Peitoral do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Body_Armour) | [Abyssal Fleshwarden Body Armour](https://poedb.tw/pt/Abyssal_Fleshwarden_Body_Armour) |  |
-| [Peitoral Djinn](https://poe2db.tw/pt/Djinn_Body_Armour) | [Djinn Body Armour](https://poedb.tw/pt/Djinn_Body_Armour) |  |
-| [Peitoral do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Body_Armour) | [Flesh Warden Body Armour](https://poedb.tw/pt/Flesh_Warden_Body_Armour) |  |
-| [Peitoral do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Body_Armour) | [Hallowed Keeper Body Armour](https://poedb.tw/pt/Hallowed_Keeper_Body_Armour) |  |
-| [Peitoral do Mestre da Forja Derretido](https://poe2db.tw/pt/Molten_Forgemaster_Body_Armour) | [Molten Forgemaster Body Armour](https://poedb.tw/pt/Molten_Forgemaster_Body_Armour) |  |
 
 <a id="categoria-3"></a>
 
@@ -72,18 +74,6 @@
 | --- | --- | --- |
 | [Refúgio da ExileCon 2026](https://poe2db.tw/pt/Gardens_Hideout) | [Exilecon 2026 Hideout](https://poedb.tw/pt/Exilecon_2026_Hideout) | Recompensa de evento |
 | [Refúgio dos Aposentos da Rainha Vermelha](https://poe2db.tw/pt/Red_Queens_Chambers_Hideout) | [Red Queen's Chambers Hideout](https://poedb.tw/pt/Red_Queens_Chambers_Hideout) | Loja |
-
-<a id="categoria-6"></a>
-
-## Botas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Botas do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Boots) | [Abyssal Fleshwarden Boots](https://poedb.tw/pt/Abyssal_Fleshwarden_Boots) |  |
-| [Botas Djinn](https://poe2db.tw/pt/Djinn_Boots) | [Djinn Boots](https://poedb.tw/pt/Djinn_Boots) |  |
-| [Botas do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Boots) | [Flesh Warden Boots](https://poedb.tw/pt/Flesh_Warden_Boots) |  |
-| [Botas do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Boots) | [Hallowed Keeper Boots](https://poedb.tw/pt/Hallowed_Keeper_Boots) |  |
-| [Botas do Mestre da Forja Derretidas](https://poe2db.tw/pt/Molten_Forgemaster_Boots) | [Molten Forgemaster Boots](https://poedb.tw/pt/Molten_Forgemaster_Boots) |  |
 
 <a id="categoria-7"></a>
 
@@ -195,30 +185,6 @@
 | --- | --- | --- |
 | [Efeito de Personagem: Precursor](https://poe2db.tw/pt/Awakeners_Character_Effect) | [Awakener's Character Effect](https://poedb.tw/pt/Awakeners_Character_Effect) |  |
 | [Efeito de Personagem: Originadora](https://poe2db.tw/pt/Originators_Character_Effect) | [Originator's Character Effect](https://poedb.tw/pt/Originators_Character_Effect) |  |
-
-<a id="categoria-15"></a>
-
-## Elmos
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Elmo do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Helmet) | [Abyssal Fleshwarden Helmet](https://poedb.tw/pt/Abyssal_Fleshwarden_Helmet) |  |
-| [Elmo Djinn](https://poe2db.tw/pt/Djinn_Helmet) | [Djinn Helmet](https://poedb.tw/pt/Djinn_Helmet) |  |
-| [Elmo do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Helmet) | [Flesh Warden Helmet](https://poedb.tw/pt/Flesh_Warden_Helmet) |  |
-| [Elmo do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Helmet) | [Hallowed Keeper Helmet](https://poedb.tw/pt/Hallowed_Keeper_Helmet) |  |
-| [Elmo do Mestre da Forja Derretido](https://poe2db.tw/pt/Molten_Forgemaster_Helmet) | [Molten Forgemaster Helmet](https://poedb.tw/pt/Molten_Forgemaster_Helmet) |  |
-
-<a id="categoria-16"></a>
-
-## Luvas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Luvas do Vigia Carnoso Abissal](https://poe2db.tw/pt/Abyssal_Fleshwarden_Gloves) | [Abyssal Fleshwarden Gloves](https://poedb.tw/pt/Abyssal_Fleshwarden_Gloves) |  |
-| [Luvas Djinn](https://poe2db.tw/pt/Djinn_Gloves) | [Djinn Gloves](https://poedb.tw/pt/Djinn_Gloves) |  |
-| [Luvas do Guarda de Carne](https://poe2db.tw/pt/Flesh_Warden_Gloves) | [Flesh Warden Gloves](https://poedb.tw/pt/Flesh_Warden_Gloves) |  |
-| [Luvas do Protetor Santificado](https://poe2db.tw/pt/Hallowed_Keeper_Gloves) | [Hallowed Keeper Gloves](https://poedb.tw/pt/Hallowed_Keeper_Gloves) |  |
-| [Luvas do Mestre da Forja Derretidas](https://poe2db.tw/pt/Molten_Forgemaster_Gloves) | [Molten Forgemaster Gloves](https://poedb.tw/pt/Molten_Forgemaster_Gloves) |  |
 
 <a id="categoria-17"></a>
 

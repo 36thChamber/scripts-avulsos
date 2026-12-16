@@ -4,12 +4,12 @@ Consulta de 16/12/2026. **2.306 registros** com nomes em português e inglês.
 
 [Abrir a lista inteira em CSV](cosmeticos.csv) · [Fontes e critérios](../README.md)
 
-| Lista | Registros |
-| --- | ---: |
-| [Cosméticos com histórico documentado no PoE 1](poe1.md) | 1390 |
-| [Cosméticos compartilhados com estreia sem identificação](sem-data.md) | 99 |
-| [Cosméticos compartilhados vinculados a lançamentos do PoE 2](poe2.md) | 466 |
-| [Decoração padrão, perfil e registros com disponibilidade especial](complementos.md) | 351 |
+| Lista | Registros | Conjuntos de armadura |
+| --- | ---: | ---: |
+| [Cosméticos com histórico documentado no PoE 1](poe1.md) | 1390 | [102](poe1.md#conjuntos-de-armadura) |
+| [Cosméticos compartilhados com estreia sem identificação](sem-data.md) | 99 | [5](sem-data.md#conjuntos-de-armadura) |
+| [Cosméticos compartilhados vinculados a lançamentos do PoE 2](poe2.md) | 466 | [33](poe2.md#conjuntos-de-armadura) |
+| [Decoração padrão, perfil e registros com disponibilidade especial](complementos.md) | 351 | [7](complementos.md#conjuntos-de-armadura) |
 
 O CSV permite filtrar categoria, tema e histórico. As fichas indicam o jogo e a variante. O catálogo inclui aparências obtidas em pacotes, eventos, desafios e corridas. A disponibilidade para compra pode mudar.
 

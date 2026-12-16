@@ -4,24 +4,40 @@
 
 | Categoria | Registros |
 | --- | ---: |
+| [Conjuntos de armadura (7)](#conjuntos-de-armadura) | 28 peças |
 | [Aparições](#categoria-1) | 2 |
-| [Armaduras de torso](#categoria-2) | 7 |
 | [Armas, aljavas e escudos](#categoria-3) | 4 |
 | [Asas e adornos dorsais](#categoria-4) | 6 |
-| [Botas](#categoria-5) | 7 |
 | [Decorações de refúgio](#categoria-6) | 239 |
 | [Efeitos de arma](#categoria-7) | 2 |
 | [Efeitos de cargas](#categoria-8) | 1 |
 | [Efeitos de finalização](#categoria-9) | 1 |
 | [Efeitos de personagem](#categoria-10) | 2 |
-| [Elmos](#categoria-11) | 7 |
 | [Frascos e talismãs](#categoria-12) | 1 |
-| [Luvas](#categoria-13) | 7 |
 | [Mascotes](#categoria-14) | 36 |
 | [Molduras de retrato](#categoria-15) | 19 |
 | [Pegadas](#categoria-16) | 5 |
 | [Perfil e estatísticas](#categoria-17) | 3 |
 | [Portais](#categoria-18) | 2 |
+
+<a id="categoria-2"></a>
+<a id="categoria-5"></a>
+<a id="categoria-11"></a>
+<a id="categoria-13"></a>
+
+## Conjuntos de armadura
+
+Cada linha reúne os visuais do mesmo conjunto. Um travessão indica que o catálogo não registra uma peça para aquele espaço. Clique no nome da peça para abrir a ficha no PoE 2.
+
+| Conjunto | Elmo | Peitoral | Luvas | Botas |
+| --- | --- | --- | --- | --- |
+| **Jingwei** | [Elmo Jingwei](https://poe2db.tw/pt/Jingwei_Helmet "Jingwei Helmet") | [Peitoral Jingwei](https://poe2db.tw/pt/Jingwei_Body_Armour "Jingwei Body Armour") | [Luvas Jingwei](https://poe2db.tw/pt/Jingwei_Gloves "Jingwei Gloves") | [Botas Jingwei](https://poe2db.tw/pt/Jingwei_Boots "Jingwei Boots") |
+| **Wuzhiqi** | [Elmo Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Helmet "Wuzhiqi Helmet") | [Peitoral Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Body_Armour "Wuzhiqi Body Armour") | [Luvas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Gloves "Wuzhiqi Gloves") | [Botas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Boots "Wuzhiqi Boots") |
+| **Zodiac Dragon Marauder** | [Elmo do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Helmet "Zodiac Dragon Marauder Helmet") | [Peitoral do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Body_Armour "Zodiac Dragon Marauder Body Armour") | [Luvas do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Gloves "Zodiac Dragon Marauder Gloves") | [Botas do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Boots "Zodiac Dragon Marauder Boots") |
+| **Zodiac Dragon Ranger** | [Elmo da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Helmet "Zodiac Dragon Ranger Helmet") | [Peitoral da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Body_Armour "Zodiac Dragon Ranger Body Armour") | [Luvas da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Gloves "Zodiac Dragon Ranger Gloves") | [Botas da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Boots "Zodiac Dragon Ranger Boots") |
+| **Zodiac Dragon Shadow** | [Elmo do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Helmet "Zodiac Dragon Shadow Helmet") | [Peitoral do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Body_Armour "Zodiac Dragon Shadow Body Armour") | [Luvas do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Gloves "Zodiac Dragon Shadow Gloves") | [Botas do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Boots "Zodiac Dragon Shadow Boots") |
+| **Zodiac Dragon Templar** | [Elmo do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Helmet "Zodiac Dragon Templar Helmet") | [Peitoral do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Body_Armour "Zodiac Dragon Templar Body Armour") | [Luvas do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Gloves "Zodiac Dragon Templar Gloves") | [Botas do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Boots "Zodiac Dragon Templar Boots") |
+| **Zodiac Dragon Witch** | [Elmo da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Helmet "Zodiac Dragon Witch Helmet") | [Peitoral da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Body_Armour "Zodiac Dragon Witch Body Armour") | [Luvas da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Gloves "Zodiac Dragon Witch Gloves") | [Botas da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Boots "Zodiac Dragon Witch Boots") |
 
 <a id="categoria-1"></a>
 
@@ -31,20 +47,6 @@
 | --- | --- | --- |
 | [Efeito: Aparição Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Apparition_Effect) | [Wuzhiqi Apparition Effect](https://poedb.tw/pt/Wuzhiqi_Apparition_Effect) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Efeito: Aparição do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Apparition_Effect) | [Zodiac Dragon Apparition Effect](https://poedb.tw/pt/Zodiac_Dragon_Apparition_Effect) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-
-<a id="categoria-2"></a>
-
-## Armaduras de torso
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Peitoral Jingwei](https://poe2db.tw/pt/Jingwei_Body_Armour) | [Jingwei Body Armour](https://poedb.tw/pt/Jingwei_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Body_Armour) | [Wuzhiqi Body Armour](https://poedb.tw/pt/Wuzhiqi_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Body_Armour) | [Zodiac Dragon Marauder Body Armour](https://poedb.tw/pt/Zodiac_Dragon_Marauder_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Body_Armour) | [Zodiac Dragon Ranger Body Armour](https://poedb.tw/pt/Zodiac_Dragon_Ranger_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Body_Armour) | [Zodiac Dragon Shadow Body Armour](https://poedb.tw/pt/Zodiac_Dragon_Shadow_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Body_Armour) | [Zodiac Dragon Templar Body Armour](https://poedb.tw/pt/Zodiac_Dragon_Templar_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Peitoral da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Body_Armour) | [Zodiac Dragon Witch Body Armour](https://poedb.tw/pt/Zodiac_Dragon_Witch_Body_Armour) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 
 <a id="categoria-3"></a>
 
@@ -69,20 +71,6 @@
 | [Manto Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Cloak) | [Wuzhiqi Cloak](https://poedb.tw/pt/Wuzhiqi_Cloak) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Asas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Wings) | [Wuzhiqi Wings](https://poedb.tw/pt/Wuzhiqi_Wings) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Adorno Dorsal: Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Back_Attachment) | [Zodiac Dragon Back Attachment](https://poedb.tw/pt/Zodiac_Dragon_Back_Attachment) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-
-<a id="categoria-5"></a>
-
-## Botas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Botas Jingwei](https://poe2db.tw/pt/Jingwei_Boots) | [Jingwei Boots](https://poedb.tw/pt/Jingwei_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Boots) | [Wuzhiqi Boots](https://poedb.tw/pt/Wuzhiqi_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Boots) | [Zodiac Dragon Marauder Boots](https://poedb.tw/pt/Zodiac_Dragon_Marauder_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Boots) | [Zodiac Dragon Ranger Boots](https://poedb.tw/pt/Zodiac_Dragon_Ranger_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Boots) | [Zodiac Dragon Shadow Boots](https://poedb.tw/pt/Zodiac_Dragon_Shadow_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Boots) | [Zodiac Dragon Templar Boots](https://poedb.tw/pt/Zodiac_Dragon_Templar_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Botas da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Boots) | [Zodiac Dragon Witch Boots](https://poedb.tw/pt/Zodiac_Dragon_Witch_Boots) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 
 <a id="categoria-6"></a>
 
@@ -364,20 +352,6 @@
 | [Efeito de Personagem: Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Character_Effect) | [Wuzhiqi Character Effect](https://poedb.tw/pt/Wuzhiqi_Character_Effect) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Efeito de Personagem: Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Character_Effect) | [Zodiac Dragon Character Effect](https://poedb.tw/pt/Zodiac_Dragon_Character_Effect) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 
-<a id="categoria-11"></a>
-
-## Elmos
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Elmo Jingwei](https://poe2db.tw/pt/Jingwei_Helmet) | [Jingwei Helmet](https://poedb.tw/pt/Jingwei_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Helmet) | [Wuzhiqi Helmet](https://poedb.tw/pt/Wuzhiqi_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Helmet) | [Zodiac Dragon Marauder Helmet](https://poedb.tw/pt/Zodiac_Dragon_Marauder_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Helmet) | [Zodiac Dragon Ranger Helmet](https://poedb.tw/pt/Zodiac_Dragon_Ranger_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Helmet) | [Zodiac Dragon Shadow Helmet](https://poedb.tw/pt/Zodiac_Dragon_Shadow_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Helmet) | [Zodiac Dragon Templar Helmet](https://poedb.tw/pt/Zodiac_Dragon_Templar_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Elmo da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Helmet) | [Zodiac Dragon Witch Helmet](https://poedb.tw/pt/Zodiac_Dragon_Witch_Helmet) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-
 <a id="categoria-12"></a>
 
 ## Frascos e talismãs
@@ -385,20 +359,6 @@
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
 | [Efeito: Frasco do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Flask_Effect) | [Zodiac Dragon Flask Effect](https://poedb.tw/pt/Zodiac_Dragon_Flask_Effect) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-
-<a id="categoria-13"></a>
-
-## Luvas
-
-| Nome em português | Nome em inglês | Detalhes |
-| --- | --- | --- |
-| [Luvas Jingwei](https://poe2db.tw/pt/Jingwei_Gloves) | [Jingwei Gloves](https://poedb.tw/pt/Jingwei_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Gloves) | [Wuzhiqi Gloves](https://poedb.tw/pt/Wuzhiqi_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas do Espoliador do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Marauder_Gloves) | [Zodiac Dragon Marauder Gloves](https://poedb.tw/pt/Zodiac_Dragon_Marauder_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas da Caçadora do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Ranger_Gloves) | [Zodiac Dragon Ranger Gloves](https://poedb.tw/pt/Zodiac_Dragon_Ranger_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas do Sombra do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Shadow_Gloves) | [Zodiac Dragon Shadow Gloves](https://poedb.tw/pt/Zodiac_Dragon_Shadow_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas do Templário do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Templar_Gloves) | [Zodiac Dragon Templar Gloves](https://poedb.tw/pt/Zodiac_Dragon_Templar_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
-| [Luvas da Bruxa do Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Witch_Gloves) | [Zodiac Dragon Witch Gloves](https://poedb.tw/pt/Zodiac_Dragon_Witch_Gloves) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 
 <a id="categoria-14"></a>
 

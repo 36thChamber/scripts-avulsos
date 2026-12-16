@@ -2,7 +2,7 @@
 
 [Consultar o índice por origem e categoria](lista/README.md) · [Baixar a tabela completa em CSV](lista/cosmeticos.csv)
 
-Cada linha identifica uma aparência ou variante pesquisável pelo nome em português ou inglês. As listas incluem peças individuais de conjuntos, equipamentos, mascotes, portais, pegadas, recompensas de corrida e de liga, além de refúgios. A tabela informa os nomes que o PoE 2 usa. Em algumas compras, a mesma licença produz efeitos diferentes nos dois jogos. Cada linha tem links para consulta.
+Na [lista principal de conjuntos](lista/poe1.md#conjuntos-de-armadura), cada linha mostra o elmo, o peitoral, as luvas e as botas da mesma armadura. As alternativas disponíveis aparecem juntas no respectivo espaço. As outras listas usam a mesma apresentação. Cada peça tem um link para sua ficha no PoE 2. O CSV mantém os nomes em português e inglês, as fichas dos dois jogos e a coluna **Conjunto de armadura** para filtrar as peças.
 
 ## Como interpretar
 
@@ -11,9 +11,11 @@ Cada linha identifica uma aparência ou variante pesquisável pelo nome em portu
 - **Lançamentos do PoE 2.** Itens relacionados a um lançamento ou caixa do segundo jogo também podem estar na coleção de quem joga PoE 1. O tema e a origem ajudam a identificar a coleção.
 - **Complementos.** Incluem objetos de refúgio gratuitos, itens de perfil e registros com disponibilidade regional ou especial. Uma decoração gratuita pode acompanhar uma base de refúgio paga. O catálogo documenta a compatibilidade por item. A plataforma, a região, a posse na conta e a disponibilidade na loja afetam o acesso individual.
 
-As contagens representam registros. Um conjunto de armadura geralmente produz quatro linhas. As variantes com o mesmo nome e artes distintas recebem um identificador na coluna **Variante**. Abas de baú, caixas fechadas, transferências de visual consumíveis e registros identificados como internos ficam fora das contagens. A existência de um item nos dados do jogo oferece evidência de compatibilidade, sujeita a diferenças entre versões e ao que foi efetivamente liberado pela GGG.
+As contagens de registros e os totais por categoria incluem cada peça individual. A coluna de conjuntos conta as famílias visuais. Algumas famílias têm capuzes, elmos ou peitorais alternativos vendidos separadamente. As variantes com o mesmo nome e artes distintas recebem um identificador na coluna **Variante** do CSV. Abas de baú, caixas fechadas, transferências de visual consumíveis e registros identificados como internos ficam fora das contagens. A existência de um item nos dados do jogo oferece evidência de compatibilidade, sujeita a diferenças entre versões e ao que foi efetivamente liberado pela GGG.
 
 ## Fontes e método
+
+O módulo `armaduras.py` compara os nomes de família em inglês entre espaços de armadura e reconhece as designações específicas de algumas peças. Stormborne reúne quatro variações de peitoral que compartilham as outras peças. Glimmerwood e Midnight Pact aparecem com a peça de cabeça encontrada no catálogo. [Stormborne](https://itemshop.gg/path-of-exile-2/catalogue/chaotic-stormborne-armour-pack) · [Glimmerwood](https://poedb.tw/us/Glimmerwood) · [Midnight Pact](https://poedb.tw/us/Midnight_Pact)
 
 1. O módulo `catalogo.py` cruza os catálogos de ambos os jogos pela ficha e pela arte. Quando a arte muda, consulta os indicadores de disponibilidade por jogo na ficha de detalhe. Também trata nomes diferentes para o mesmo identificador. O índice em português fornece a localização do PoE 2. [PoEDB](https://poedb.tw/us/Microtransactions) · [PoE2DB](https://poe2db.tw/us/Microtransactions) · [PoE2DB em português](https://poe2db.tw/pt/Microtransactions)
 2. O módulo `fashion.py` lê as categorias exibidas pela wiki para agrupar as aparências conforme o uso no PoE 2. O módulo `refugios.py` cruza as bases que o diretório de refúgios indica para ambos os jogos com os nomes de suas áreas em português. [poe.fashion](https://poe.fashion/cosmetics-wiki) · [Path of Hideouts](https://pathofhideouts.com/bases/)
