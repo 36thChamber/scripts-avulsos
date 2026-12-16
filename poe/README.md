@@ -1,0 +1,33 @@
+# Cosméticos de Path of Exile 1 em Path of Exile 2
+
+[Consultar o índice por origem e categoria](lista/README.md) · [Baixar a tabela completa em CSV](lista/cosmeticos.csv)
+
+Cada linha identifica uma aparência ou variante pesquisável pelo nome em português ou inglês. As listas incluem peças individuais de conjuntos, equipamentos, mascotes, portais, pegadas, recompensas de corrida e de liga, além de refúgios. A tabela informa os nomes que o PoE 2 usa. Em algumas compras, a mesma licença produz efeitos diferentes nos dois jogos. Cada linha tem links para consulta.
+
+## Como interpretar
+
+- **Histórico do PoE 1.** Um nome presente numa captura anterior ao acesso antecipado, um passe de Kirac, uma recompensa de corrida ou uma coleção associada ao primeiro jogo sustentam a atribuição. As fontes históricas atestam presença até a data da captura. A data exata de lançamento de cada variante pode ser anterior ou posterior ao primeiro registro do nome.
+- **Estreia sem identificação.** O cruzamento sustenta a compatibilidade e as fontes consultadas deixam em aberto qual jogo recebeu o item primeiro.
+- **Lançamentos do PoE 2.** Itens relacionados a um lançamento ou caixa do segundo jogo também podem estar na coleção de quem joga PoE 1. O tema e a origem ajudam a identificar a coleção.
+- **Complementos.** Incluem objetos de refúgio gratuitos, itens de perfil e registros com disponibilidade regional ou especial. Uma decoração gratuita pode acompanhar uma base de refúgio paga. O catálogo documenta a compatibilidade por item. A plataforma, a região, a posse na conta e a disponibilidade na loja afetam o acesso individual.
+
+As contagens representam registros. Um conjunto de armadura geralmente produz quatro linhas. As variantes com o mesmo nome e artes distintas recebem um identificador na coluna **Variante**. Abas de baú, caixas fechadas, transferências de visual consumíveis e registros identificados como internos ficam fora das contagens. A existência de um item nos dados do jogo oferece evidência de compatibilidade, sujeita a diferenças entre versões e ao que foi efetivamente liberado pela GGG.
+
+## Fontes e método
+
+1. O módulo `catalogo.py` cruza os catálogos de ambos os jogos pela ficha e pela arte. Quando a arte muda, consulta os indicadores de disponibilidade por jogo na ficha de detalhe. Também trata nomes diferentes para o mesmo identificador. O índice em português fornece a localização do PoE 2. [PoEDB](https://poedb.tw/us/Microtransactions) · [PoE2DB](https://poe2db.tw/us/Microtransactions) · [PoE2DB em português](https://poe2db.tw/pt/Microtransactions)
+2. O módulo `fashion.py` lê as categorias exibidas pela wiki para agrupar as aparências conforme o uso no PoE 2. O módulo `refugios.py` cruza as bases que o diretório de refúgios indica para ambos os jogos com os nomes de suas áreas em português. [poe.fashion](https://poe.fashion/cosmetics-wiki) · [Path of Hideouts](https://pathofhideouts.com/bases/)
+3. O módulo `legado.py` compara os nomes em inglês com a captura histórica do PoEDB e com as ofertas da loja arquivadas por Shadow-Bot. O gerador complementa as atribuições com campanhas, pacotes, desafios e notas de atualização identificados. [PoEDB em agosto de 2024](https://web.archive.org/web/20240827095832/https://poedb.tw/us/Microtransactions) · [Loja em fevereiro de 2022](https://gist.github.com/Shadow-Bot/9b64e0f0452001883cb341fee975c12b/b867a86f04dc9c075577c9119edfc3a9fee8315e) · [Passe de Kirac](https://poedb.tw/us/Kiracs_Vault)
+4. A GGG documenta as pegadas restantes, o refúgio da ExileCon 2023 e os talismãs de corrida na versão 1.0. Exemplos de concessões confirmadas antes disso incluem as molduras de retrato, o Invisible Buff Effect e o tocador de música do refúgio. [Notas da 1.0](https://pathofexile2.com/community/post/683) · [Notas da 0.5](https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges) · [Notas da 0.2](https://www.pathofexile.com/forum/view-thread/3740562#microtransactionchanges) · [Diferenças de uso da caixa Dawn of the Hunt](https://www.pathofexile.com/forum/view-thread/3789426)
+
+## Reproduzir a consulta
+
+Execute o comando abaixo a partir da raiz do repositório, com Python 3.9 ou superior e acesso HTTPS às fontes. O download histórico no Windows também pode usar o `curl.exe` do sistema para validar o certificado pelo repositório de confiança do Windows.
+
+```sh
+python -B poe/gerar_lista.py
+```
+
+A consulta lê páginas públicas sem autenticação. Cria ou substitui o CSV UTF-8 com BOM e as páginas Markdown em `poe/lista/`. Para gravar em outra pasta, passe `--saida PASTA`. A data registrada é a da execução. Para abrir o CSV por importação, escolha vírgula como delimitador.
+
+Path of Exile, os nomes e os itens de jogo pertencem à Grinding Gear Games. A compilação de nomes, categorias e correspondências credita PoEDB e PoE2DB e mantém a licença indicada por esses sites para seu conteúdo wiki. [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
