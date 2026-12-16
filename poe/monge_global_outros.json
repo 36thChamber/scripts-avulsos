@@ -1,0 +1,89 @@
+[
+  {
+    "fonte": "https://exilehideout.net/hideouts/showcase_8968/cozy-practical-monastery-poe2",
+    "campo": "nome_en",
+    "valores": [
+      "Saints End Monastery Hideout", "Monastery Bush", "Monastery Dead Bush", "Monastery Dead Hedge",
+      "Monastery Dead Oak", "Monastery Decaying Bush", "Monastery Decaying Hedge", "Monastery Door",
+      "Monastery Grass", "Monastery Hedge", "Monastery Path", "Monastery Path Connection",
+      "Monastery Pillar", "Monastery Rubble", "Monastery Ruined Wall", "Monastery Wall"
+    ],
+    "evidencia": "A composição Cozy Practical Monastery, publicada para PoE 2, identifica a base e traz cada decoração pelo nome no arquivo .hideout disponível na página."
+  },
+  {
+    "fonte": "https://exilehideout.net/hideouts/showcase_8729/dragonstone-poe2",
+    "campo": "nome_en", "valores": ["Fountain of Saint Cecilia Map Device"],
+    "evidencia": "O dispositivo consta no arquivo .hideout da composição Dragonstone publicada para PoE 2."
+  },
+  {
+    "fonte": "https://exilehideout.net/hideouts/showcase_8965/exile-s-end-sanctuary-poe2",
+    "campo": "nome_en", "valores": ["Divine Genesis Map Device"],
+    "evidencia": "O dispositivo consta no arquivo .hideout da composição Exile's End Sanctuary publicada para PoE 2."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/211/",
+    "campo": "nome_en", "valores": ["Apex of Divinity Hideout", "Archon of Divinity Throne", "Divine Candles", "Divine Offerings"],
+    "evidencia": "A composição Throne of Divinity documenta a base e os objetos colocados no PoE 2 com imagens e uma lista de peças."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/216/",
+    "campo": "nome_en", "valores": ["Desert Altar"],
+    "evidencia": "O altar consta entre as decorações colocadas em High Garden no PoE 2."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/192/",
+    "campo": "nome_en", "valores": ["Runestone Stash"],
+    "evidencia": "A arca consta entre as decorações colocadas neste refúgio do PoE 2."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/208/",
+    "campo": "nome_en", "valores": ["Ice Waypoint"],
+    "evidencia": "O ponto de viagem consta entre as peças colocadas na composição Cenote do PoE 2."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/207/",
+    "campo": "nome_en", "valores": ["Plateau of the Gods Hideout"],
+    "evidencia": "A composição publicada no PoE 2 usa o Plateau of the Gods como base."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/hideout/170/",
+    "campo": "nome_en", "valores": ["Water Djinn's Map Device"],
+    "evidencia": "O dispositivo consta entre as decorações colocadas neste refúgio do PoE 2."
+  },
+  {
+    "fonte": "https://pathofexile2.com/community/post/683",
+    "fonte_origem": "https://pathofhideouts.com/bases/exilecon-2023-hideout/",
+    "campo": "nome_en", "valores": ["Maraketh Goddess Statue", "Maraketh Mat", "Maraketh Pillows"],
+    "evidencia": "A versão 1.0 habilitou o refúgio da ExileCon 2023 no PoE 2. As três decorações são componentes identificados dessa base."
+  },
+  {
+    "fonte": "https://pathofhideouts.com/bases/exilecon-2026-hideout/",
+    "fonte_origem": "https://outputlag.com/news/path-of-exile-2-exilecon-2026-twitch-drops-four-nightfowl-cosmetics-for-up-to-8-hours-watched/",
+    "campo": "nome_en", "valores": ["Hinekora Figure", "Karui Shrine", "Twilight Offerings", "Twlight Worship Table"],
+    "evidencia": "São decorações do refúgio da ExileCon 2026, distribuído aos participantes do evento e identificado no catálogo de refúgios do PoE 2."
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3738756",
+    "fonte_origem": "https://pathofhideouts.com/bases/vastiri-racecourse-hideout/",
+    "campo": "nome_en", "valores": ["Comfortable Cushions"],
+    "evidencia": "A versão 0.1.1g habilitou o pacote Paladin no PoE 2. As almofadas acompanham o refúgio Vastiri Racecourse desse pacote."
+  },
+  {
+    "fonte": "https://poe.fashion/showcase/ee3sfdc8k146l5p930ekcdg1",
+    "fonte_origem": "https://store.steampowered.com/news/app/2694490/view/588410708157268991",
+    "campo": "nome_en", "valores": ["Magus Tome Hip Attachment"],
+    "evidencia": "O tomo aparece equipado e identificado pelo nome em um personagem do PoE 2. Foi recompensa do fim de semana de The Last of the Druids."
+  },
+  {
+    "fonte": "https://www.reddit.com/r/PathOfExile2/comments/1hmzr9b/",
+    "fonte_origem": "https://poe.fashion/cosmetics-wiki/pet/celestial-cat-pet",
+    "campo": "nome_en", "valores": ["Celestial Cat Pet"],
+    "evidencia": "O mascote foi identificado em imagem do PoE 2 global. A ficha do mascote também registra a oferta e o uso nos dois jogos."
+  },
+  {
+    "fonte": "https://www.reddit.com/r/PathOfExile2/comments/1h9by1q/comment/m149x5q/",
+    "fonte_origem": "https://poe.fashion/cosmetics-wiki/pet/celestial-turtle-pet",
+    "campo": "nome_en", "valores": ["Celestial Turtle Pet"],
+    "evidencia": "Um jogador confirmou o uso da tartaruga no PoE 2. O histórico público do mascote registra o lançamento comercial e sua compatibilidade."
+  }
+]

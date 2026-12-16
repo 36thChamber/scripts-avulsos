@@ -18,6 +18,27 @@ HISTORICOS = {"poe1": "PoE 1", "poe2": "Coleção do PoE 2", "sem-data": "Estrei
               "complementos": "Especial"}
 
 
+def ler_confirmacoes():
+    # Uma confirmação vale apenas para a peça, variante ou conjunto que a fonte identifica.
+    # A primeira fonte tem preferência quando mais de uma documenta a mesma entrada.
+    indices = {"nome_en": {}, "variante": {}}
+    for tipo in ("loja", "notas", "pacotes", "outros"):
+        arquivo = Path(__file__).with_name(f"monge_global_{tipo}.json")
+        for registro in json.loads(arquivo.read_text(encoding="utf-8-sig")):
+            if not registro["fonte"].startswith("https://") or not registro["evidencia"].strip():
+                raise ValueError(f"Confirmação sem fonte ou descrição em {arquivo.name}")
+            campo = registro["campo"]
+            nomes = registro["valores"]
+            if campo == "conjunto":
+                # Um anúncio do conjunto cobre as quatro peças padrão. Capuzes,
+                # elmos alternativos e peitorais especiais exigem menção própria.
+                nomes = [f"{nome} {peca}" for nome in nomes for peca in ("Helmet", "Body Armour", "Gloves", "Boots")]
+                campo = "nome_en"
+            for nome in nomes:
+                indices[campo].setdefault(nome, registro)
+    return indices
+
+
 def selecionar(linhas):
     # O nome exato inclui as variantes homônimas já identificadas no catálogo.
     # Uma regra de conjunto mantém juntas as peças e as variantes de armadura.
@@ -32,25 +53,43 @@ def selecionar(linhas):
                 if valor in indice:
                     raise ValueError(f"Seleção duplicada em {nome}: {valor}")
                 indice[valor] = regra
+    confirmacoes = ler_confirmacoes()
     selecionados = []
     for item in linhas:
         regra = regras["conjunto"].get(item["conjunto"]) or regras["nome_en"].get(item["nome_en"])
-        if regra:
-            selecionados.append(dict(item, afinidade=regra["tema"], motivo=regra["motivo"]))
+        if not regra:
+            continue
+        # As runas coloridas e as duas artes de Dream Fragments têm nomes iguais.
+        # A confirmação de uma variante precisa identificar a arte correspondente.
+        if item.get("variante"):
+            prova = confirmacoes["variante"].get(item["variante"])
+        else:
+            prova = confirmacoes["nome_en"].get(item["nome_en"])
+        if prova:
+            selecionados.append(dict(item, afinidade=regra["tema"], motivo=regra["motivo"],
+                                     evidencia_global=prova["evidencia"], fonte_global=prova["fonte"],
+                                     origem_global=prova.get("fonte_origem", "")))
     return selecionados
 
 
 def historico(item):
-    if "regional" in item["observacao"].casefold():
-        return "Oferta global incerta"
     if item["origem"] == "Gratuito no catálogo":
-        return "Decoração gratuita"
+        return "Decoração de refúgio"
     return HISTORICOS[item["grupo"]]
+
+
+def links_globais(item):
+    links = f'[fonte]({item["fonte_global"]})'
+    if item["origem_global"]:
+        links += f' · [origem]({item["origem_global"]})'
+    return links
 
 
 def escrever_monge(pasta, linhas, hoje, campos):
     itens = selecionar(linhas)
-    campos_csv = {**campos, "afinidade": "Tema do Monge", "motivo": "Afinidade com o Monge"}
+    campos_csv = {**campos, "afinidade": "Tema do Monge", "motivo": "Afinidade com o Monge",
+                  "evidencia_global": "Confirmação no PoE 2 global", "fonte_global": "Fonte da confirmação global",
+                  "origem_global": "Fonte complementar da distribuição global"}
     with (pasta / "monge.csv").open("w", encoding="utf-8-sig", newline="") as arquivo:
         csvout = csv.writer(arquivo)
         csvout.writerow(campos_csv.values())
@@ -61,15 +100,15 @@ def escrever_monge(pasta, linhas, hoje, campos):
     familias = {item["conjunto"] for item in itens if item["conjunto"]}
     avulsos_total = sum(not item["conjunto"] for item in itens)
     com_historico = sum(item["grupo"] == "poe1" for item in itens)
-    pagina = ["# Cosméticos para o Monge", "",
+    pagina = ["# Cosméticos para o Monge no PoE 2 global", "",
               f"**{len(familias)} conjuntos de armadura e {avulsos_total} cosméticos avulsos** "
               f"entre os {total_catalogo} registros compartilhados de Path of Exile 1 e 2 "
               f"no catálogo de {hoje:%d/%m/%Y}.",
               "", f"Contando cada peça ou variante uma vez, a seleção reúne **{len(itens)} registros**. "
               f"Destes, **{com_historico}** estão na lista com histórico documentado do PoE 1 e aparecem primeiro em cada tabela.",
-              "", "O critério é visual. Cada escolha traz o motivo e um link para a ficha da peça. "
-              "Os conjuntos reúnem as variantes disponíveis de elmo, peitoral, luvas e botas. "
-              "O CSV traz a origem e as observações de disponibilidade de cada peça.",
+              "", "Cada cosmético tem uma fonte que documenta sua liberação, oferta ou uso no PoE 2 global. "
+              "Isso inclui recompensas e pacotes encerrados que seus donos podem usar. "
+              "Cada conjunto reúne as peças confirmadas. O CSV identifica a evidência de cada peça e variante.",
               "", "[Filtrar no CSV](monge.csv) · [Catálogo geral](README.md) · "
               "[Habilidades do Monge](https://poe2db.tw/pt/Monk) · "
               "[Artista Marcial](https://poe2db.tw/pt/Martial_Artist) · "
@@ -90,23 +129,24 @@ def escrever_monge(pasta, linhas, hoje, campos):
         secoes.extend(["", f'<a id="estilo-{n}"></a>', "", f"## {tema}", "", descricao])
         if conjuntos:
             secoes.extend(["", "### Conjuntos", "",
-                           "| Conjunto | Peças no PoE 2 | Afinidade | Histórico |", "| --- | --- | --- | --- |"])
+                           "| Conjunto | Peças e fontes no PoE 2 global | Afinidade | Histórico |", "| --- | --- | --- | --- |"])
             for conjunto, pecas in sorted(conjuntos.items(), key=lambda par: (
                     all(p["grupo"] != "poe1" for p in par[1]), par[0].casefold())):
                 por_espaco = defaultdict(list)
                 for p in pecas:
-                    por_espaco[p["categoria"]].append(f'[{p["nome_pt"] or p["nome_en"]}]({p["url_poe2"]})')
+                    por_espaco[p["categoria"]].append(f'[{p["nome_pt"] or p["nome_en"]}]({p["url_poe2"]}) '
+                                                     f'({links_globais(p)})')
                 links = "<br>".join(" · ".join(por_espaco[c]) for c in ESPACOS if c in por_espaco)
                 origens = " · ".join(sorted({historico(p) for p in pecas}))
                 motivos = " ".join(dict.fromkeys(p["motivo"] for p in pecas))
                 secoes.append(f"| **{conjunto}** | {links} | {motivos} | {origens} |")
         if avulsos:
             secoes.extend(["", "### Peças, efeitos e outros cosméticos", "",
-                           "| Categoria | Cosmético | Afinidade | Histórico |", "| --- | --- | --- | --- |"])
+                           "| Categoria | Cosmético | Afinidade | Histórico | PoE 2 global |", "| --- | --- | --- | --- | --- |"])
             for p in sorted(avulsos, key=lambda i: (i["grupo"] != "poe1", i["categoria"],
                                                     i["nome_en"], i.get("variante", ""))):
                 nome = p["nome_pt"] or p["nome_en"]
                 variante = f' · {p["variante"]}' if p.get("variante") else ""
                 secoes.append(f'| {p["categoria"]} | [{nome}]({p["url_poe2"]})<br>{p["nome_en"]}{variante} '
-                              f'| {p["motivo"]} | {historico(p)} |')
+                              f'| {p["motivo"]} | {historico(p)} | {links_globais(p)} |')
     (pasta / "monge.md").write_text("\n".join(pagina + secoes) + "\n", encoding="utf-8")

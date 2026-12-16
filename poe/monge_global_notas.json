@@ -1,0 +1,376 @@
+[
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3621299",
+    "evidencia": "A GGG ajustou o áudio desse mascote nas cidades globais do PoE 2 na versão 0.1.0d.",
+    "campo": "nome_en",
+    "valores": [
+      "Baby Crowbell Pet"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3696353",
+    "evidencia": "A nota 0.1.1 do PoE 2 cita o cosmético entre os habilitados.",
+    "campo": "nome_en",
+    "valores": [
+      "Electroswarm Character Effect",
+      "Project Electroswarm Character Effect",
+      "Siren Electroswarm Character Effect",
+      "Void Emperor Electroswarm Character Effect",
+      "Harmonious Weapon Effect",
+      "Illusionist Character Effect",
+      "Penance Back Attachment",
+      "Sacred Wisps Portal Effect"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3717308",
+    "evidencia": "A nota 0.1.1c habilitou os dispositivos Evertree. A variante Night Lotus aparece na coleção global.",
+    "fonte_origem": "https://poe.fashion/cosmetics-wiki/map-device/night-lotus-evertree-map-device",
+    "campo": "nome_en",
+    "valores": [
+      "Night Lotus Evertree Map Device"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3696353",
+    "evidencia": "A nota 0.1.1 documenta uma variante menor desse adorno no menu de cosméticos do PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Hands of Xesht Back Attachment"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3738756",
+    "evidencia": "A nota 0.1.1g habilitou os cosméticos de todos os pacotes Penance e Paladin.",
+    "campo": "conjunto",
+    "valores": [
+      "Acolyte's Penance"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3738756",
+    "evidencia": "A nota 0.1.1g habilitou os cosméticos de todos os pacotes Penance e Paladin.",
+    "campo": "nome_en",
+    "valores": [
+      "Cleric's Bell Back Attachment",
+      "Zealot's Madness Portal Effect",
+      "Acolyte's Penance Portrait Frame",
+      "Penance Portrait Frame",
+      "Zealot's Penance Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3740562#microtransactionchanges",
+    "evidencia": "A nota 0.2.0 do PoE 2 cita o cosmético entre os habilitados.",
+    "campo": "nome_en",
+    "valores": [
+      "Bell Lizard Pet",
+      "Darkshard Falcon Pet",
+      "Lightning Bat Pet",
+      "Lightning Scorpion Pet",
+      "Rock Elemental Pet",
+      "Invisible Buff Effect",
+      "Vanishing Dye"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3811180",
+    "evidencia": "A nota 0.2.1b habilitou os pacotes da série Cryptkeeper no PoE 2.",
+    "campo": "conjunto",
+    "valores": [
+      "Hallowed Cryptkeeper"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3811180",
+    "evidencia": "A nota 0.2.1b habilitou os pacotes da série Cryptkeeper no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Hallowed Cryptkeeper Hood",
+      "Hallowed Cryptkeeper Helmet Attachment",
+      "Sacred Cryptkeeper Back Attachment",
+      "Sacred Archives Map Device",
+      "Cryptkeeper Unique Finisher Effect",
+      "Cryptkeeper Portal Effect",
+      "Cryptkeeper Portrait Frame",
+      "Hallowed Cryptkeeper Portrait Frame",
+      "Sacred Cryptkeeper Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3826682#microtransactionchanges",
+    "evidencia": "A nota 0.3.0 do PoE 2 nomeia o conjunto.",
+    "campo": "conjunto",
+    "valores": [
+      "Arctic",
+      "Celestial"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3826682#microtransactionchanges",
+    "evidencia": "A nota 0.3.0 do PoE 2 nomeia as pegadas.",
+    "campo": "nome_en",
+    "valores": [
+      "Arctic Footprints Effect",
+      "Darkshard Footprints Effect",
+      "Pure Light Footprints Effect",
+      "Ice Footprints Effect",
+      "Radiant Footprints Effect",
+      "Lightning Footprints Effect"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3826682#microtransactionchanges",
+    "evidencia": "A nota 0.3.0 habilitou as versões cosméticas dessas recompensas globais de corrida.",
+    "campo": "nome_en",
+    "valores": [
+      "Alternate Art Bereks Grip",
+      "Alternate Art Call Of The Brotherhood",
+      "Alternate Art Eye Of Chayula",
+      "Alternate Art Gifts From Above",
+      "Alternate Art Mings Heart",
+      "Alternate Art Taste Of Hate",
+      "Alternate Art Tear Of Purity",
+      "Alternate Art Winterheart"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3826682#microtransactionchanges",
+    "evidencia": "A nota 0.3.0 habilitou a arte alternativa de Dream Fragments. As duas artes identificadas no catálogo correspondem a premiações globais de corrida e de PvP.",
+    "fonte_origem": "https://forbiddentrove.com/race-rewards",
+    "campo": "variante",
+    "valores": [
+      "DreamFragmentsAlt2",
+      "DreamFragmentsAlt"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3826682",
+    "evidencia": "A GGG corrigiu a interação entre o visual das cargas e um efeito de personagem no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Luminary Charges"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3862213",
+    "evidencia": "A nota 0.3.1 nomeia o conjunto Darkshard e seu capuz.",
+    "campo": "conjunto",
+    "valores": [
+      "Darkshard"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3862213",
+    "evidencia": "A nota 0.3.1 cita o capuz e os adornos Darkshard habilitados no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Darkshard Hood",
+      "Darkshard Helmet Attachment",
+      "Darkshard Cloak",
+      "Darkshard Wings"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3870737",
+    "evidencia": "A nota 0.3.1d habilitou as recompensas de desafio da liga Keepers of the Flame.",
+    "fonte_origem": "https://poedb.tw/us/Keepers_challenges",
+    "campo": "conjunto",
+    "valores": [
+      "Keeper of the Flame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3870737",
+    "evidencia": "A nota 0.3.1d habilitou os Twitch Drops da liga Keepers of the Flame.",
+    "campo": "nome_en",
+    "valores": [
+      "Xesht's Slam Rare Finisher Effect",
+      "Breachlord's Claw Character Effect",
+      "Hiveborn Crawler Pet"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3883495#microtransactionchanges",
+    "evidencia": "A nota 0.4.0 habilitou o conjunto Harmonious no PoE 2.",
+    "campo": "conjunto",
+    "valores": [
+      "Harmonious"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3883495#microtransactionchanges",
+    "evidencia": "A nota 0.4.0 nomeia estes cosméticos entre os habilitados no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Celestial Wings",
+      "Celestial Tree",
+      "Onyx Oblivion Weapon Effect"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3911322",
+    "evidencia": "A nota 0.4.0e corrigiu o erro que impedia equipar o conjunto Cathedral no PoE 2.",
+    "campo": "conjunto",
+    "valores": [
+      "Cathedral"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 lista o conjunto entre os habilitados no PoE 2.",
+    "campo": "conjunto",
+    "valores": [
+      "Arctic Crystal",
+      "Fire and Ice",
+      "Miracle",
+      "Seeker"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 cita nominalmente o cosmético entre os habilitados no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Illusionist Back Attachment",
+      "Innocence Cloak",
+      "Sunprism Cloak",
+      "Trapped Wisps Chest Extra Effect"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/4000864",
+    "evidencia": "A nota 0.5.5 documenta o funcionamento da coleção Azmeri ou a correção de movimentação neste refúgio no PoE 2.",
+    "campo": "nome_en",
+    "valores": [
+      "Azmeri Weapon Effect",
+      "Azmeri Charges Effect",
+      "Azmeri Dodge Roll Effect",
+      "Azmeri Portal",
+      "Plateau of the Gods Hideout"
+    ]
+  },
+  {
+    "fonte": "https://pathofexile2.com/community/post/683",
+    "evidencia": "A GGG corrigiu a aplicação do efeito de arma Mirage e o equipamento do finalizador Aesir Lightning no PoE 2 1.0.",
+    "campo": "nome_en",
+    "valores": [
+      "Mirage Weapon Effect",
+      "Aesir Lightning Rare Finisher Effect"
+    ]
+  },
+  {
+    "fonte": "https://pathofexile2.com/community/post/683",
+    "evidencia": "A versão 1.0 do PoE 2 habilitou as pegadas restantes. Estes visuais constavam da loja global de PoE 1.",
+    "fonte_origem": "https://gist.github.com/Shadow-Bot/9b64e0f0452001883cb341fee975c12b",
+    "campo": "nome_en",
+    "valores": [
+      "Celestial Footprints Effect",
+      "Faith Guard Footprints Effect",
+      "Miracle Footprints Effect",
+      "Ultimate Chaos Footprints Effect"
+    ]
+  },
+  {
+    "fonte": "https://pathofexile2.com/community/post/683",
+    "evidencia": "A versão 1.0 habilitou as pegadas restantes. A liga Breach do PoE 1 global concedia essas pegadas ao completar 12 desafios.",
+    "fonte_origem": "https://poedb.tw/us/Version_2.5.0",
+    "campo": "nome_en",
+    "valores": [
+      "Breach Footprints Effect"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Crucible_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Ancestral Lithomancer Portrait Frame",
+      "Ancient Lithomancer Portrait Frame",
+      "Lithomancer Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/2021_Core_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Breach Core Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Legion_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Cult of Darkness Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Trial_of_the_Ancestors_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Midnight Shade Portrait Frame",
+      "Shade Portrait Frame",
+      "Ardent Disciple Portrait Frame",
+      "Devoted Disciple Portrait Frame",
+      "Disciple Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Ritual_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Faithsworn Portrait Frame",
+      "Elite Faithsworn Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Mirage_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Curator of Wisdom Portrait Frame",
+      "Grand Curator of Wisdom Portrait Frame",
+      "Supreme Curator of Wisdom Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Metamorph_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Sanctum Portrait Frame",
+      "Grand Sanctum Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://www.pathofexile.com/forum/view-thread/3932540#microtransactionchanges",
+    "evidencia": "A nota 0.5.0 habilitou todas as molduras restantes. O pacote global que concedia esta moldura já havia sido lançado.",
+    "fonte_origem": "https://poedb.tw/us/Rise_of_the_Abyssal_supporter_pack",
+    "campo": "nome_en",
+    "valores": [
+      "Apostle of Justice Portrait Frame",
+      "Herald of Justice Portrait Frame",
+      "Justice Portrait Frame"
+    ]
+  },
+  {
+    "fonte": "https://pathofexile2.com/community/post/683",
+    "evidencia": "A versão 1.0 habilitou as pegadas restantes. A GGG anunciou as pegadas Winter Dragon na loja global do PoE 1 em 2022.",
+    "fonte_origem": "https://www.pathofexile.com/forum/view-thread/3253380",
+    "campo": "nome_en",
+    "valores": [
+      "Winter Dragon Footprints Effect"
+    ]
+  }
+]
