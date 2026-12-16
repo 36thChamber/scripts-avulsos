@@ -1,6 +1,6 @@
 # Cosméticos compartilhados vinculados a lançamentos do PoE 2
 
-[Voltar ao índice](README.md) · 454 registros em 16/12/2026.
+[Voltar ao índice](README.md) · 466 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |
@@ -8,14 +8,14 @@
 | [Acessórios de elmo](#categoria-2) | 4 |
 | [Aparências de personagem](#categoria-3) | 4 |
 | [Armaduras de torso](#categoria-4) | 36 |
-| [Armas, aljavas e escudos](#categoria-5) | 34 |
+| [Armas, aljavas e escudos](#categoria-5) | 35 |
 | [Asas e adornos dorsais](#categoria-6) | 38 |
 | [Bases de refúgio](#categoria-7) | 15 |
 | [Botas](#categoria-8) | 33 |
-| [Decorações de refúgio](#categoria-9) | 33 |
-| [Dispositivos de mapas](#categoria-10) | 12 |
+| [Decorações de refúgio](#categoria-9) | 36 |
+| [Dispositivos de mapas](#categoria-10) | 14 |
 | [Efeitos ao subir de nível](#categoria-11) | 11 |
-| [Efeitos de arma](#categoria-12) | 6 |
+| [Efeitos de arma](#categoria-12) | 7 |
 | [Efeitos de cargas](#categoria-13) | 10 |
 | [Efeitos de esquiva](#categoria-14) | 14 |
 | [Efeitos de finalização](#categoria-15) | 24 |
@@ -25,10 +25,10 @@
 | [Formas de serpe](#categoria-19) | 1 |
 | [Frascos e talismãs](#categoria-20) | 1 |
 | [Luvas](#categoria-21) | 33 |
-| [Mascotes](#categoria-22) | 38 |
+| [Mascotes](#categoria-22) | 42 |
 | [Molduras de retrato](#categoria-23) | 28 |
 | [Pegadas](#categoria-24) | 1 |
-| [Portais](#categoria-25) | 27 |
+| [Portais](#categoria-25) | 28 |
 
 <a id="categoria-1"></a>
 
@@ -135,6 +135,7 @@
 | [Zweihander do Conde de Ferro](https://poe2db.tw/pt/Iron_Counts_Zweihander) | [Iron Count's Zweihander](https://poedb.tw/pt/Iron_Counts_Zweihander) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
 | [Visual: Cetro da Luz da Divindade](https://poe2db.tw/pt/Light_of_Divinity_Sceptre_Skin) | [Light of Divinity Sceptre Skin](https://poedb.tw/pt/Light_of_Divinity_Sceptre_Skin) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
 | [Visual de Arma do Tesouro Perdido](https://poe2db.tw/pt/Lost_Treasure_Weapon_Skin) | [Lost Treasure Weapon Skin](https://poedb.tw/pt/Lost_Treasure_Weapon_Skin) | Last of the Druids supporter pack: Kalguuran Seafarer |
+| [Visual de Aljava e Arco da Lótus Noturna](https://poe2db.tw/pt/Night_Lotus_Bow_and_Quiver_Skin) | [Night Lotus Bow and Quiver Skin](https://poedb.tw/pt/Night_Lotus_Bow_and_Quiver_Skin) |  |
 | [Visual: Escudo da Redenção](https://poe2db.tw/pt/Redemption_Shield_Skin) | [Redemption Shield Skin](https://poedb.tw/pt/Redemption_Shield_Skin) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
 | [Visual: Adaga Sacrificial Régia](https://poe2db.tw/pt/Royal_Sacrifical_Dagger_Skin) | [Royal Sacrifical Dagger Skin](https://poedb.tw/pt/Royal_Sacrifical_Dagger_Skin) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
 | [Visual de Arma da Marionete de Prata](https://poe2db.tw/pt/Silver_Marionette_Weapon_Skin) | [Silver Marionette Weapon Skin](https://poedb.tw/pt/Silver_Marionette_Weapon_Skin) |  |
@@ -262,7 +263,9 @@
 | [Bancada de Criação Canoa Ancestral](https://poe2db.tw/pt/Ancestral_Canoe_Crafting_Bench) | [Ancestral Canoe Crafting Bench](https://poedb.tw/pt/Ancestral_Canoe_Crafting_Bench) | Path of Exile 2 Early Access supporter pack: Warlord of the Karui |
 | [Ponto de Rota do Árbitro das Cinzas](https://poe2db.tw/pt/Arbiter_of_Ash_Waypoint) | [Arbiter of Ash Waypoint](https://poedb.tw/pt/Arbiter_of_Ash_Waypoint) | Twitch Drops: Return of the Ancients Launch |
 | [Decoração de Baú de Guilda Estoque Real de Atziri](https://poe2db.tw/pt/Atziris_Royal_Cache_Guild_Stash) | [Atziri's Royal Cache Guild Stash](https://poedb.tw/pt/Atziris_Royal_Cache_Guild_Stash) | Twitch Drops: The Last of the Druids Launch |
+| [Baú de Guilda Estoque Real de Atziri (Único)](https://poe2db.tw/pt/Atziris_Royal_Cache_Guild_Stash_%28Unique%29) | [Atziri's Royal Cache Guild Stash (Unique)](https://poedb.tw/pt/Atziris_Royal_Cache_Guild_Stash_%28Unique%29) |  |
 | [Pacote de Baú Estoque Real de Atziri](https://poe2db.tw/pt/Atziris_Royal_Cache_Stash) | [Atziri's Royal Cache Stash](https://poedb.tw/pt/Atziris_Royal_Cache_Stash) | Twitch Drops: The Last of the Druids Launch |
+| [Baú Estoque Real de Atziri (Único)](https://poe2db.tw/pt/Atziris_Royal_Cache_Stash_%28Unique%29) | [Atziri's Royal Cache Stash (Unique)](https://poedb.tw/pt/Atziris_Royal_Cache_Stash_%28Unique%29) |  |
 | [Baú Marisco](https://poe2db.tw/pt/Clam_Stash) | [Clam Stash](https://poedb.tw/pt/Clam_Stash) | Twitch Drops: The Third Edict Launch |
 | [Baú de Guilda Punho Fechado](https://poe2db.tw/pt/Clapsed_Hand_Guild_Stash) | [Clapsed Hand Guild Stash](https://poedb.tw/pt/Clapsed_Hand_Guild_Stash) |  |
 | [Baú Punho Fechado](https://poe2db.tw/pt/Clasped_Hand_Stash) | [Clasped Hand Stash](https://poedb.tw/pt/Clasped_Hand_Stash) |  |
@@ -284,6 +287,7 @@
 | [Baú de Guilda Pedra Rúnica](https://poe2db.tw/pt/Runestone_Guild_Stash) | [Runestone Guild Stash](https://poedb.tw/pt/Runestone_Guild_Stash) |  |
 | [Baú Pedra Rúnica](https://poe2db.tw/pt/Runestone_Stash) | [Runestone Stash](https://poedb.tw/pt/Runestone_Stash) |  |
 | [Comerciante Servo da Mansão](https://poe2db.tw/pt/Servant_of_the_Manor_Merchant) | [Servant of the Manor Merchant](https://poedb.tw/pt/Servant_of_the_Manor_Merchant) | Return of the Ancients supporter pack: Eternal Bloodreaver |
+| [Comerciante Suspeito](https://poe2db.tw/pt/Shady_Merchant) | [Shady Merchant](https://poedb.tw/pt/Shady_Merchant) |  |
 | [Baú de Guilda Espelho Estilhaçado](https://poe2db.tw/pt/Shattered_Mirror_Guild_Stash) | [Shattered Mirror Guild Stash](https://poedb.tw/pt/Shattered_Mirror_Guild_Stash) |  |
 | [Baú Espelho Estilhaçado](https://poe2db.tw/pt/Shattered_Mirror_Stash) | [Shattered Mirror Stash](https://poedb.tw/pt/Shattered_Mirror_Stash) |  |
 | [Decoração de refúgio "Esfinge Mística"](https://poe2db.tw/pt/Sphinx_Mystic_Hideout_Decoration) | [Sphinx Mystic Hideout Decoration](https://poedb.tw/pt/Sphinx_Mystic_Hideout_Decoration) | Rise of the Abyssal supporter pack: Justice |
@@ -301,9 +305,11 @@
 | [Dispositivo de Mapas Ampulheta Carmesim](https://poe2db.tw/pt/Crimson_Hourglass_Map_Device) | [Crimson Hourglass Map Device](https://poedb.tw/pt/Crimson_Hourglass_Map_Device) |  |
 | [Dispositivo de Mapas Ampulheta do Deserto](https://poe2db.tw/pt/Desert_Hourglass_Map_Device) | [Desert Hourglass Map Device](https://poedb.tw/pt/Desert_Hourglass_Map_Device) |  |
 | [Dispositivo de Mapas Gênese Divina](https://poe2db.tw/pt/Divine_Genesis_Map_Device) | [Divine Genesis Map Device](https://poedb.tw/pt/Divine_Genesis_Map_Device) | Return of the Ancients supporter pack: Arbiter of Divinity |
+| [Dispositivo de Mapas da Passagem da Prisão](https://poe2db.tw/pt/Prison_Waygate_Map_Device) | [Prison Waygate Map Device](https://poedb.tw/pt/Prison_Waygate_Map_Device) |  |
 | [Dispositivo de Mapas Pulverizador](https://poe2db.tw/pt/Pulveriser_Map_Device) | [Pulveriser Map Device](https://poedb.tw/pt/Pulveriser_Map_Device) | Rise of the Abyssal supporter pack: Merciless Trarthan Executioner |
 | [Dispositivo de Mapas Relíquia dos Precursores](https://poe2db.tw/pt/Relic_of_the_Precursors_Map_Device) | [Relic of the Precursors Map Device](https://poedb.tw/pt/Relic_of_the_Precursors_Map_Device) | Last of the Druids supporter pack: Eternal Precursor |
 | [Dispositivo de Mapas Profanador](https://poe2db.tw/pt/The_Defiler_Map_Device) | [The Defiler Map Device](https://poedb.tw/pt/The_Defiler_Map_Device) |  |
+| [Dispositivo de Mapas Mestre da Forja](https://poe2db.tw/pt/The_Forgemasters_Map_Device) | [The Forgemaster's Map Device](https://poedb.tw/pt/The_Forgemasters_Map_Device) |  |
 | [Dispositivo de Mapas Trono do Governante](https://poe2db.tw/pt/Throne_of_the_Ruler_Map_Device) | [Throne of the Ruler Map Device](https://poedb.tw/pt/Throne_of_the_Ruler_Map_Device) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
 | [Dispositivo de Mapas Djinn do Tempo](https://poe2db.tw/pt/Time_Djinns_Map_Device) | [Time Djinn's Map Device](https://poedb.tw/pt/Time_Djinns_Map_Device) |  |
 | [Dispositivo de Mapas Árvore da Eternidade](https://poe2db.tw/pt/Tree_of_Eternity_Map_Device) | [Tree of Eternity Map Device](https://poedb.tw/pt/Tree_of_Eternity_Map_Device) | Full Release supporter pack: Archon of Rebirth |
@@ -340,6 +346,7 @@
 | [Efeito: Arma Núcleo da Divindade](https://poe2db.tw/pt/Core_of_Divinity_Weapon_Effect) | [Core of Divinity Weapon Effect](https://poedb.tw/pt/Core_of_Divinity_Weapon_Effect) |  |
 | [Efeito: Arma do Dessangrador](https://poe2db.tw/pt/Exsanguinator_Weapon_Effect) | [Exsanguinator Weapon Effect](https://poedb.tw/pt/Exsanguinator_Weapon_Effect) | Return of the Ancients supporter pack: Bloodreaver |
 | [Efeito: Arma Núcleo d'Alma](https://poe2db.tw/pt/Soulcore_Weapon_Effect) | [Soulcore Weapon Effect](https://poedb.tw/pt/Soulcore_Weapon_Effect) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
+| [Efeito: Arma do Vampiro](https://poe2db.tw/pt/Vampires_Weapon_Effect) | [Vampire's Weapon Effect](https://poedb.tw/pt/Vampires_Weapon_Effect) |  |
 
 <a id="categoria-13"></a>
 
@@ -545,6 +552,7 @@
 | --- | --- | --- |
 | [Mascote Fênix Abissal](https://poe2db.tw/pt/Abyssal_Phoenix_Pet) | [Abyssal Phoenix Pet](https://poedb.tw/pt/Abyssal_Phoenix_Pet) |  |
 | [Mascote Pena de Livro Abissal](https://poe2db.tw/pt/Abyssal_Quillbook_Pet) | [Abyssal Quillbook Pet](https://poedb.tw/pt/Abyssal_Quillbook_Pet) |  |
+| [Mascote Cântaro Espectral Âmbar](https://poe2db.tw/pt/Amber_Wraithpot_Pet) | [Amber Wraithpot Pet](https://poedb.tw/pt/Amber_Wraithpot_Pet) |  |
 | [Mascote Artífice Ancestral](https://poe2db.tw/pt/Ancient_Artificer_Pet) | [Ancient Artificer Pet](https://poedb.tw/pt/Ancient_Artificer_Pet) |  |
 | [Mascote Tuneleiro Antigo](https://poe2db.tw/pt/Ancient_Tunneller_Pet) | [Ancient Tunneller Pet](https://poedb.tw/pt/Ancient_Tunneller_Pet) | Last of the Druids supporter pack: Awakened Precursor |
 | [Mascote Rhoa do Arconte das Cinzas](https://poe2db.tw/pt/Archon_of_Ash_Rhoa_Pet) | [Archon of Ash Rhoa Pet](https://poedb.tw/pt/Archon_of_Ash_Rhoa_Pet) | Full Release supporter pack: Archon of Ash |
@@ -561,6 +569,7 @@
 | [Mascote Raptor Carniceiro](https://poe2db.tw/pt/Carrion_Raptor_Pet) | [Carrion Raptor Pet](https://poedb.tw/pt/Carrion_Raptor_Pet) | Rise of the Abyssal supporter pack: Trarthan Executioner |
 | [Mascote Quimera](https://poe2db.tw/pt/Chimera_Pet) | [Chimera Pet](https://poedb.tw/pt/Chimera_Pet) | Twitch Drops: Path of Exile 2 in Early Access Launch |
 | [Mascote Besouro Talhado do Cronomante](https://poe2db.tw/pt/Chronomancers_Etched_Beetle_Pet) | [Chronomancer's Etched Beetle Pet](https://poedb.tw/pt/Chronomancers_Etched_Beetle_Pet) |  |
+| [Mascote Cântaro Espectral Carmesim](https://poe2db.tw/pt/Crimson_Wraithpot_Pet) | [Crimson Wraithpot Pet](https://poedb.tw/pt/Crimson_Wraithpot_Pet) |  |
 | [Mascote Besouro Talhado Faridun](https://poe2db.tw/pt/Fariduns_Etched_Beetle_Pet) | [Faridun's Etched Beetle Pet](https://poedb.tw/pt/Fariduns_Etched_Beetle_Pet) |  |
 | [Mascote "Esfinge Luminosa Gigante"](https://poe2db.tw/pt/Giant_Lucent_Sphynx_Pet) | [Giant Lucent Sphynx Pet](https://poedb.tw/pt/Giant_Lucent_Sphynx_Pet) |  |
 | [Mascote "Esfinge Maraketh Gigante"](https://poe2db.tw/pt/Giant_Maraketh_Sphynx_Pet) | [Giant Maraketh Sphynx Pet](https://poedb.tw/pt/Giant_Maraketh_Sphynx_Pet) |  |
@@ -569,12 +578,14 @@
 | [Mascote "Esfinge Malhada Gigante"](https://poe2db.tw/pt/Giant_Spotted_Sphynx_Pet) | [Giant Spotted Sphynx Pet](https://poedb.tw/pt/Giant_Spotted_Sphynx_Pet) |  |
 | [Mascote: Grifo Jovem](https://poe2db.tw/pt/Griffin_Fledgling_Pet) | [Griffin Fledgling Pet](https://poedb.tw/pt/Griffin_Fledgling_Pet) | Rise of the Abyssal supporter pack: Herald of Justice |
 | [Mascote Quadrilla Pelado](https://poe2db.tw/pt/Hairless_Quadrilla_Pet) | [Hairless Quadrilla Pet](https://poedb.tw/pt/Hairless_Quadrilla_Pet) |  |
+| [Mascote Cântaro Espectral de Jade](https://poe2db.tw/pt/Jade_Wraithpot_Pet) | [Jade Wraithpot Pet](https://poedb.tw/pt/Jade_Wraithpot_Pet) |  |
 | [Mascote Kiwi do Rei dos Faridun](https://poe2db.tw/pt/King_of_the_Faridun_Kiwi_Pet) | [King of the Faridun Kiwi Pet](https://poedb.tw/pt/King_of_the_Faridun_Kiwi_Pet) | Path of Exile 2 Early Access supporter pack: King of the Faridun |
 | [Mascote Kiwi do Libertador de Wraeclast](https://poe2db.tw/pt/Liberator_of_Wraeclast_Kiwi_Pet) | [Liberator of Wraeclast Kiwi Pet](https://poedb.tw/pt/Liberator_of_Wraeclast_Kiwi_Pet) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |
 | [Mascote Kiwi do Lorde de Ogham](https://poe2db.tw/pt/Lord_of_Ogham_Kiwi_Pet) | [Lord of Ogham Kiwi Pet](https://poedb.tw/pt/Lord_of_Ogham_Kiwi_Pet) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
 | [Mascote Pena de Livro do Mago](https://poe2db.tw/pt/Magus_Quillbook_Pet) | [Magus Quillbook Pet](https://poedb.tw/pt/Magus_Quillbook_Pet) |  |
 | [Mascote Fênix](https://poe2db.tw/pt/Phoenix_Pet) | [Phoenix Pet](https://poedb.tw/pt/Phoenix_Pet) |  |
 | [Mascote Espírito do Renascimento](https://poe2db.tw/pt/Spirit_of_Rebirth_Pet) | [Spirit of Rebirth Pet](https://poedb.tw/pt/Spirit_of_Rebirth_Pet) | Full Release supporter pack: Archon of Rebirth |
+| [Mascote Cântaro Espectral de Pedra](https://poe2db.tw/pt/Stone_Wraithpot_Pet) | [Stone Wraithpot Pet](https://poedb.tw/pt/Stone_Wraithpot_Pet) |  |
 | [Mascote Besouro Talhado da Tempesta](https://poe2db.tw/pt/Stormweavers_Etched_Beetle_Pet) | [Stormweaver's Etched Beetle Pet](https://poedb.tw/pt/Stormweavers_Etched_Beetle_Pet) |  |
 | [Mascote Kiwi do Taumaturgo Vaal](https://poe2db.tw/pt/Thaumaturge_of_the_Vaal_Kiwi_Pet) | [Thaumaturge of the Vaal Kiwi Pet](https://poedb.tw/pt/Thaumaturge_of_the_Vaal_Kiwi_Pet) | Path of Exile 2 Early Access supporter pack: Thaumaturge of the Vaal |
 | [Mascote Pena de Livro Vaal](https://poe2db.tw/pt/Vaal_Quillbook_Pet) | [Vaal Quillbook Pet](https://poedb.tw/pt/Vaal_Quillbook_Pet) |  |
@@ -655,6 +666,7 @@
 | [Portal da Rainha Vermelha](https://poe2db.tw/pt/The_Red_Queens_Portal) | [The Red Queen's Portal](https://poedb.tw/pt/The_Red_Queens_Portal) |  |
 | [Efeito: Portal do Rei Enferrujado](https://poe2db.tw/pt/The_Rust_King_Portal_Effect) | [The Rust King Portal Effect](https://poedb.tw/pt/The_Rust_King_Portal_Effect) | Path of Exile 2 Early Access supporter pack: Lord of Ogham |
 | [Portal do Djinn do Tempo](https://poe2db.tw/pt/Time_Djinns_Portal) | [Time Djinn's Portal](https://poedb.tw/pt/Time_Djinns_Portal) |  |
+| [Portal do Vampiro](https://poe2db.tw/pt/Vampires_Portal) | [Vampire's Portal](https://poedb.tw/pt/Vampires_Portal) |  |
 | [Efeito: Portal das Areias da Desolação](https://poe2db.tw/pt/Wasteland_Sands_Portal_Effect) | [Wasteland Sands Portal Effect](https://poedb.tw/pt/Wasteland_Sands_Portal_Effect) |  |
 | [Portal do Djinn da Água](https://poe2db.tw/pt/Water_Djinns_Portal) | [Water Djinn's Portal](https://poedb.tw/pt/Water_Djinns_Portal) |  |
 | [Efeito: Portal Janela para o Crepúsculo](https://poe2db.tw/pt/Window_to_Twilight_Portal_Effect) | [Window to Twilight Portal Effect](https://poedb.tw/pt/Window_to_Twilight_Portal_Effect) | Path of Exile 2 Early Access supporter pack: Liberator of Wraeclast |

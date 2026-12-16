@@ -6,10 +6,10 @@ Consulta de 16/12/2026. **2.306 registros** com nomes em português e inglês.
 
 | Lista | Registros |
 | --- | ---: |
-| [Cosméticos com histórico documentado no PoE 1](poe1.md) | 1359 |
-| [Cosméticos compartilhados com estreia sem identificação](sem-data.md) | 145 |
-| [Cosméticos compartilhados vinculados a lançamentos do PoE 2](poe2.md) | 454 |
-| [Decoração padrão, perfil e registros com disponibilidade especial](complementos.md) | 348 |
+| [Cosméticos com histórico documentado no PoE 1](poe1.md) | 1390 |
+| [Cosméticos compartilhados com estreia sem identificação](sem-data.md) | 99 |
+| [Cosméticos compartilhados vinculados a lançamentos do PoE 2](poe2.md) | 466 |
+| [Decoração padrão, perfil e registros com disponibilidade especial](complementos.md) | 351 |
 
 O CSV permite filtrar categoria, tema e histórico. As fichas indicam o jogo e a variante. O catálogo inclui aparências obtidas em pacotes, eventos, desafios e corridas. A disponibilidade para compra pode mudar.
 

@@ -1,13 +1,13 @@
 # Decoração padrão, perfil e registros com disponibilidade especial
 
-[Voltar ao índice](README.md) · 348 registros em 16/12/2026.
+[Voltar ao índice](README.md) · 351 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |
 | [Aparições](#categoria-1) | 2 |
 | [Armaduras de torso](#categoria-2) | 7 |
 | [Armas, aljavas e escudos](#categoria-3) | 4 |
-| [Asas e adornos dorsais](#categoria-4) | 3 |
+| [Asas e adornos dorsais](#categoria-4) | 6 |
 | [Botas](#categoria-5) | 7 |
 | [Decorações de refúgio](#categoria-6) | 239 |
 | [Efeitos de arma](#categoria-7) | 2 |
@@ -63,6 +63,9 @@
 
 | Nome em português | Nome em inglês | Detalhes |
 | --- | --- | --- |
+| [Asas Relampejantes Brancas I](https://poe2db.tw/pt/White_Lightning_Wings_I) | [White Lightning Wings I](https://poedb.tw/pt/White_Lightning_Wings_I) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
+| [Asas Relampejantes Brancas II](https://poe2db.tw/pt/White_Lightning_Wings_II) | [White Lightning Wings II](https://poedb.tw/pt/White_Lightning_Wings_II) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
+| [Asas Relampejantes Brancas III](https://poe2db.tw/pt/White_Lightning_Wings_III) | [White Lightning Wings III](https://poedb.tw/pt/White_Lightning_Wings_III) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Manto Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Cloak) | [Wuzhiqi Cloak](https://poedb.tw/pt/Wuzhiqi_Cloak) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Asas Wuzhiqi](https://poe2db.tw/pt/Wuzhiqi_Wings) | [Wuzhiqi Wings](https://poedb.tw/pt/Wuzhiqi_Wings) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |
 | [Adorno Dorsal: Dragão do Zodíaco](https://poe2db.tw/pt/Zodiac_Dragon_Back_Attachment) | [Zodiac Dragon Back Attachment](https://poedb.tw/pt/Zodiac_Dragon_Back_Attachment) | Família regional ou variante de mascote premium. Oferta na versão global sem confirmação. |

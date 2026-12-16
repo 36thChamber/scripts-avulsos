@@ -77,6 +77,12 @@ ANUNCIOS_1 = {
 }
 HALLOWEEN_2025 = {"Devil Tail Hip Attachment", "Skeleton Skin", "Wide-brimmed Witch Hat",
                   "Severed Arm Weapon Skin", "Ghost Dog Pet", "Mummified Giant Sphynx Pet"}
+OFERTAS_POE2 = {
+    "716782312047509511": {"Vampire's Weapon Effect", "Vampire's Portal", "Night Lotus Bow and Quiver Skin"},
+    "498332362493394946": {"The Forgemaster's Map Device"},
+    "537747742027418102": {"Prison Waygate Map Device"},
+    "565894691447373944": {"Atziri's Royal Cache Stash (Unique)", "Atziri's Royal Cache Guild Stash (Unique)"},
+}
 
 
 def procedencia(item, arquivo):
@@ -86,10 +92,30 @@ def procedencia(item, arquivo):
         return "poe1", "Constava no PoE 1 antes do acesso antecipado do PoE 2", ref
     if nome.startswith(KIRAC):
         return "poe1", "Kirac's Vault Pass do PoE 1", "https://poedb.tw/us/Kiracs_Vault"
+    if nome.startswith("Remidus Knight ") or nome in {"Remidus Weapon Skin", "Medi-Rhoa Pet", "Remidus Portrait Frame"}:
+        return "poe1", "Pacote Remidus Knight do PoE 1", "https://store.steampowered.com/app/4941680/"
+    if nome.startswith("Rhoa Race "):
+        return "poe1", "Componente do Vastiri Racecourse Hideout", "https://pathofhideouts.com/bases/vastiri-racecourse-hideout/"
+    if item["tipo"] == "Hideout Decoration" and nome.startswith(("Divergence ", "Heritage ")):
+        return "poe1", "Coleção Harmony do PoE 1", "https://poedb.tw/us/Harmony"
+    if nome == "Warp Rune" and item["variante"].startswith("WarpRunesHideoutDecoration"):
+        cor = item["variante"].removeprefix("WarpRunesHideoutDecoration")
+        return "poe1", "Decoração da loja do PoE 1", f"https://poedb.tw/us/{cor}_Warp_Rune_Hideout_Decoration"
+    if item["tema"] == "Zodiac Dragon":
+        return "poe1", "Coleção Zodiac Dragon do PoE 1 na China", "https://www.bilibili.com/video/BV1foN5zMEoD/"
+    if nome in {"Wuzhiqi Cloak", "Wuzhiqi Weapon Skin", "Wuzhiqi Shield"}:
+        return "poe1", "Coleção Wuzhiqi do PoE 1 na China", "https://poe.17173.com/content/08052024/172155712.shtml"
     for noticia, nomes in ANUNCIOS_1.items():
         if nome in nomes:
             return ("poe1", "Oferta ou recompensa anunciada para o PoE 1",
                     f"https://steamcommunity.com/games/238960/announcements/detail/{noticia}")
+    for noticia, nomes in OFERTAS_POE2.items():
+        if nome in nomes:
+            return ("poe2", "Oferta ou recompensa anunciada para o PoE 2",
+                    f"https://steamcommunity.com/games/2694490/announcements/detail/{noticia}")
+    if nome.endswith(" Wraithpot Pet") or nome == "Shady Merchant":
+        return ("poe2", "Caixa Return of the Ancients do PoE 2",
+                "https://poe.fashion/mystery-boxes/return-of-the-ancients-mystery-box")
     if nome in HALLOWEEN_2025:
         return ("poe1", "Lançamento conjunto nos dois jogos no Halloween de 2025",
                 "https://store.steampowered.com/news/posts/?appids=238960&enddate=1762476317&feed=steam_community_announcements")
@@ -129,7 +155,7 @@ def preparar(item, moda, arquivo):
     if item["origem"] == "Free" or nome in PADRAO:
         grupo = "complementos"
         obs = "Objeto padrão ou decoração gratuita. Algumas peças acompanham um refúgio específico."
-    elif (nome.startswith("Tencent ") or nome.endswith((" Premium Pet", " Premium Expired Pet"))
+    elif (nome.startswith(("Tencent ", "White Lightning Wings ")) or nome.endswith((" Premium Pet", " Premium Expired Pet"))
           or item["tema"] in {"Zodiac Dragon", "Wuzhiqi", "Jingwei", "Chiyou"}):
         grupo = "complementos"
         obs = "Família regional ou variante de mascote premium. Oferta na versão global sem confirmação."

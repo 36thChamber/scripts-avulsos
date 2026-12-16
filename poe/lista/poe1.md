@@ -1,6 +1,6 @@
 # Cosméticos com histórico documentado no PoE 1
 
-[Voltar ao índice](README.md) · 1359 registros em 16/12/2026.
+[Voltar ao índice](README.md) · 1390 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |
@@ -10,29 +10,29 @@
 | [Anéis](#categoria-4) | 39 |
 | [Aparições](#categoria-5) | 2 |
 | [Aparências de personagem](#categoria-6) | 1 |
-| [Armaduras de torso](#categoria-7) | 100 |
-| [Armas, aljavas e escudos](#categoria-8) | 52 |
-| [Asas e adornos dorsais](#categoria-9) | 151 |
+| [Armaduras de torso](#categoria-7) | 101 |
+| [Armas, aljavas e escudos](#categoria-8) | 53 |
+| [Asas e adornos dorsais](#categoria-9) | 152 |
 | [Bases de refúgio](#categoria-10) | 8 |
-| [Botas](#categoria-11) | 99 |
+| [Botas](#categoria-11) | 100 |
 | [Cintos](#categoria-12) | 12 |
 | [Cursores](#categoria-13) | 5 |
-| [Decorações de refúgio](#categoria-14) | 19 |
+| [Decorações de refúgio](#categoria-14) | 40 |
 | [Dispositivos de mapas](#categoria-15) | 15 |
 | [Efeitos ao abrir baús](#categoria-16) | 3 |
 | [Efeitos ao subir de nível](#categoria-17) | 4 |
-| [Efeitos de arma](#categoria-18) | 24 |
+| [Efeitos de arma](#categoria-18) | 25 |
 | [Efeitos de cargas](#categoria-19) | 2 |
 | [Efeitos de esquiva](#categoria-20) | 4 |
 | [Efeitos de finalização](#categoria-21) | 31 |
 | [Efeitos de habilidades](#categoria-22) | 1 |
 | [Efeitos de personagem](#categoria-23) | 30 |
-| [Elmos](#categoria-24) | 130 |
+| [Elmos](#categoria-24) | 131 |
 | [Frascos e talismãs](#categoria-25) | 5 |
 | [Joias](#categoria-26) | 1 |
-| [Luvas](#categoria-27) | 101 |
-| [Mascotes](#categoria-28) | 140 |
-| [Molduras de retrato](#categoria-29) | 174 |
+| [Luvas](#categoria-27) | 102 |
+| [Mascotes](#categoria-28) | 141 |
+| [Molduras de retrato](#categoria-29) | 176 |
 | [Música do refúgio](#categoria-30) | 1 |
 | [Pegadas](#categoria-31) | 102 |
 | [Portais](#categoria-32) | 59 |
@@ -250,6 +250,7 @@
 | [Peitoral do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Body_Armour) | [Phrecian Grand Magistrate Body Armour](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Body_Armour) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
 | [Peitoral do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Body_Armour) | [Plaguebearer Body Armour](https://poedb.tw/pt/Plaguebearer_Body_Armour) | Curse of the Allflame supporter pack: Plaguebearer |
 | [Peitoral Projetado](https://poe2db.tw/pt/Project_Body_Armour) | [Project Body Armour](https://poedb.tw/pt/Project_Body_Armour) |  |
+| [Peitoral do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Body_Armour) | [Remidus Knight Body Armour](https://poedb.tw/pt/Remidus_Knight_Body_Armour) |  |
 | [Peitoral do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Body_Armour) | [Scarlet Clay Mage Body Armour](https://poedb.tw/pt/Scarlet_Clay_Mage_Body_Armour) |  |
 | [Peitoral da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Body_Armour) | [Scarlet Watchmen Body Armour](https://poedb.tw/pt/Scarlet_Watchmen_Body_Armour) |  |
 | [Peitoral do Carniceiro](https://poe2db.tw/pt/Scavenger_Body_Armour) | [Scavenger Body Armour](https://poedb.tw/pt/Scavenger_Body_Armour) |  |
@@ -314,6 +315,7 @@
 | [Visual: Arma Praga](https://poe2db.tw/pt/Plague_Weapon_Skin) | [Plague Weapon Skin](https://poedb.tw/pt/Plague_Weapon_Skin) | Curse of the Allflame supporter pack: Plague |
 | [Escudo do Pavor Primordial](https://poe2db.tw/pt/Primordial_Dread_Shield) | [Primordial Dread Shield](https://poedb.tw/pt/Primordial_Dread_Shield) | Scourge supporter pack: Primordial Dread |
 | [Arma do Assolador](https://poe2db.tw/pt/Ravager_Weapon) | [Ravager Weapon](https://poedb.tw/pt/Ravager_Weapon) | 2022 Core supporter pack: Ravager |
+| [Visual: Arma Remissão](https://poe2db.tw/pt/Remidus_Weapon_Skin) | [Remidus Weapon Skin](https://poedb.tw/pt/Remidus_Weapon_Skin) |  |
 | [Escudo do Escaravelho Tremulante Régio](https://poe2db.tw/pt/Royal_Fluttering_Scarab_Shield) | [Royal Fluttering Scarab Shield](https://poedb.tw/pt/Royal_Fluttering_Scarab_Shield) |  |
 | [Arma do Flagelo](https://poe2db.tw/pt/Scourge_Weapon) | [Scourge Weapon](https://poedb.tw/pt/Scourge_Weapon) | Challenge Rewards: Scourge |
 | [Visual de Arma de Braço Decepado](https://poe2db.tw/pt/Severed_Arm_Weapon_Skin) | [Severed Arm Weapon Skin](https://poedb.tw/pt/Severed_Arm_Weapon_Skin) |  |
@@ -443,6 +445,7 @@
 | [Adorno Dorsal: Tanque de Mana Puro](https://poe2db.tw/pt/Pure_Mana_Tank_Back_Attachment) | [Pure Mana Tank Back Attachment](https://poedb.tw/pt/Pure_Mana_Tank_Back_Attachment) |  |
 | [Adorno Dorsal: Arroubo](https://poe2db.tw/pt/Rapture_Back_Attachment) | [Rapture Back Attachment](https://poedb.tw/pt/Rapture_Back_Attachment) |  |
 | [Asas do Assolador](https://poe2db.tw/pt/Ravager_Wings) | [Ravager Wings](https://poedb.tw/pt/Ravager_Wings) | 2022 Core supporter pack: Ravager |
+| [Adorno Dorsal: Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Back_Attachment) | [Remidus Knight Back Attachment](https://poedb.tw/pt/Remidus_Knight_Back_Attachment) |  |
 | [Adorno Dorsal do Guardião da Cripta Sagrada](https://poe2db.tw/pt/Sacred_Cryptkeeper_Back_Attachment) | [Sacred Cryptkeeper Back Attachment](https://poedb.tw/pt/Sacred_Cryptkeeper_Back_Attachment) | Mercenaries of Trarthus supporter pack: Sacred Cryptkeeper |
 | [Adorno Dorsal da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Back_Attachment) | [Scarlet Watchmen Back Attachment](https://poedb.tw/pt/Scarlet_Watchmen_Back_Attachment) |  |
 | [Adorno Dorsal: Carniceiro](https://poe2db.tw/pt/Scavenger_Back_Attachment) | [Scavenger Back Attachment](https://poedb.tw/pt/Scavenger_Back_Attachment) |  |
@@ -588,6 +591,7 @@
 | [Botas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Boots) | [Phrecian Grand Magistrate Boots](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Boots) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
 | [Botas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Boots) | [Plaguebearer Boots](https://poedb.tw/pt/Plaguebearer_Boots) | Curse of the Allflame supporter pack: Plaguebearer |
 | [Botas Projetadas](https://poe2db.tw/pt/Project_Boots) | [Project Boots](https://poedb.tw/pt/Project_Boots) |  |
+| [Botas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Boots) | [Remidus Knight Boots](https://poedb.tw/pt/Remidus_Knight_Boots) |  |
 | [Botas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Boots) | [Scarlet Clay Mage Boots](https://poedb.tw/pt/Scarlet_Clay_Mage_Boots) |  |
 | [Botas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Boots) | [Scarlet Watchmen Boots](https://poedb.tw/pt/Scarlet_Watchmen_Boots) |  |
 | [Botas do Carniceiro](https://poe2db.tw/pt/Scavenger_Boots) | [Scavenger Boots](https://poedb.tw/pt/Scavenger_Boots) |  |
@@ -653,11 +657,25 @@
 | [Decoração de Refúgio: Chuva do Mascate Caótico](https://poe2db.tw/pt/Chaotic_Peddlers_Rain_Hideout_Decoration) | [Chaotic Peddler's Rain Hideout Decoration](https://poedb.tw/pt/Chaotic_Peddlers_Rain_Hideout_Decoration) |  |
 | [Ponto de Rota do Artesão do Fragmento Sombrio](https://poe2db.tw/pt/Darkshard_Tinkers_Waypoint) | [Darkshard Tinker's Waypoint](https://poedb.tw/pt/Darkshard_Tinkers_Waypoint) |  |
 | [Ponto de Rota Demoníaco](https://poe2db.tw/pt/Demonic_Waypoint) | [Demonic Waypoint](https://poedb.tw/pt/Demonic_Waypoint) |  |
+| [Materiais de Construção da Divergência](https://poe2db.tw/pt/Divergence_Building_Supplies) | [Divergence Building Supplies](https://poedb.tw/pt/Divergence_Building_Supplies) |  |
+| [Antiguidades da Divergência](https://poe2db.tw/pt/Divergence_Curios) | [Divergence Curios](https://poedb.tw/pt/Divergence_Curios) |  |
+| [Efeito: Ambiente da Divergência](https://poe2db.tw/pt/Divergence_Environmental_Effect) | [Divergence Environmental Effect](https://poedb.tw/pt/Divergence_Environmental_Effect) |  |
 | [Ponto de Rota do Artesão Divino](https://poe2db.tw/pt/Divine_Tinkers_Waypoint) | [Divine Tinker's Waypoint](https://poedb.tw/pt/Divine_Tinkers_Waypoint) |  |
 | [Decoração de Refúgio: Chuva do Mascate Exaltado](https://poe2db.tw/pt/Exalted_Peddlers_Rain_Hideout_Decoration) | [Exalted Peddler's Rain Hideout Decoration](https://poedb.tw/pt/Exalted_Peddlers_Rain_Hideout_Decoration) |  |
 | [Decoração de Refúgio: Tesoureiro do Exilado](https://poe2db.tw/pt/Exiles_Treasurer_Hideout_Decoration) | [Exile's Treasurer Hideout Decoration](https://poedb.tw/pt/Exiles_Treasurer_Hideout_Decoration) | Twitch Drops: Keepers of the Flame Launch |
+| [Materiais de Construção da Herança](https://poe2db.tw/pt/Heritage_Building_Supplies) | [Heritage Building Supplies](https://poedb.tw/pt/Heritage_Building_Supplies) |  |
+| [Antiguidades da Herança](https://poe2db.tw/pt/Heritage_Curios) | [Heritage Curios](https://poedb.tw/pt/Heritage_Curios) |  |
+| [Efeito: Ambiente da Herança](https://poe2db.tw/pt/Heritage_Environmental_Effect) | [Heritage Environmental Effect](https://poedb.tw/pt/Heritage_Environmental_Effect) |  |
 | [Djinn Comerciante Aprisionado](https://poe2db.tw/pt/Imprisoned_Djinn_Merchant) | [Imprisoned Djinn Merchant](https://poedb.tw/pt/Imprisoned_Djinn_Merchant) |  |
 | [Mostruário de Itens](https://poe2db.tw/pt/Item_Display_Case) | [Item Display Case](https://poedb.tw/pt/Item_Display_Case) |  |
+| [Controle de Corrida de Rhoas](https://poe2db.tw/pt/Rhoa_Race_Controller) | [Rhoa Race Controller](https://poedb.tw/pt/Rhoa_Race_Controller) |  |
+| [Bandeira de Corrida de Rhoas (Azul)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Blue%29) | [Rhoa Race Flag (Blue)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Blue%29) |  |
+| [Bandeira de Corrida de Rhoas (Ciana)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Cyan%29) | [Rhoa Race Flag (Cyan)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Cyan%29) |  |
+| [Bandeira de Corrida de Rhoas (Verde)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Green%29) | [Rhoa Race Flag (Green)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Green%29) |  |
+| [Bandeira de Corrida de Rhoas (Roxa)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Purple%29) | [Rhoa Race Flag (Purple)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Purple%29) |  |
+| [Bandeira de Corrida de Rhoas (Vermelha)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Red%29) | [Rhoa Race Flag (Red)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Red%29) |  |
+| [Bandeira de Corrida de Rhoas (Amarela)](https://poe2db.tw/pt/Rhoa_Race_Flag_%28Yellow%29) | [Rhoa Race Flag (Yellow)](https://poedb.tw/pt/Rhoa_Race_Flag_%28Yellow%29) |  |
+| [Espectador de Corrida de Rhoas](https://poe2db.tw/pt/Rhoa_Race_Spectate) | [Rhoa Race Spectate](https://poedb.tw/pt/Rhoa_Race_Spectate) |  |
 | [Ponto de Rota do Artesão Cientista](https://poe2db.tw/pt/Scientist_Tinkers_Waypoint) | [Scientist Tinker's Waypoint](https://poedb.tw/pt/Scientist_Tinkers_Waypoint) |  |
 | [Ponto de Rota do Artesão Invocador de Tormentas](https://poe2db.tw/pt/Stormcaller_Tinkers_Waypoint) | [Stormcaller Tinker's Waypoint](https://poedb.tw/pt/Stormcaller_Tinkers_Waypoint) |  |
 | [Ponto de Rota Sintetizado](https://poe2db.tw/pt/Synthesis_Waypoint) | [Synthesis Waypoint](https://poedb.tw/pt/Synthesis_Waypoint) |  |
@@ -666,6 +684,13 @@
 | [Decoração de Refúgio: Mestre das Provações](https://poe2db.tw/pt/Trialmaster_Hideout_Decoration) | [Trialmaster Hideout Decoration](https://poedb.tw/pt/Trialmaster_Hideout_Decoration) | Settlers of Kalguur supporter pack: Penance |
 | [Decoração de Refúgio Provação do Caos](https://poe2db.tw/pt/Trials_of_Chaos_Hideout_Decoration) | [Trials of Chaos Hideout Decoration](https://poedb.tw/pt/Trials_of_Chaos_Hideout_Decoration) | Mercenaries of Trarthus supporter pack: Phrecian Imperial Magistrate |
 | [Ponto de Rota do Artesão Verdejante](https://poe2db.tw/pt/Verdant_Tinkers_Waypoint) | [Verdant Tinker's Waypoint](https://poedb.tw/pt/Verdant_Tinkers_Waypoint) |  |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationBlue |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationGreen |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationOrange |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationPurple |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationRed |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationWhite |
+| [Runa de Teletransporte](https://poe2db.tw/pt/Warp_Rune) | [Warp Rune](https://poedb.tw/pt/Warp_Rune) | WarpRunesHideoutDecorationYellow |
 
 <a id="categoria-15"></a>
 
@@ -736,6 +761,7 @@
 | [Efeito de Arma: Magistrado Fireciano](https://poe2db.tw/pt/Phrecian_Magistrate_Weapon_Effect) | [Phrecian Magistrate Weapon Effect](https://poedb.tw/pt/Phrecian_Magistrate_Weapon_Effect) | Mercenaries of Trarthus supporter pack: Phrecian Magistrate |
 | [Efeito: Arma do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Weapon_Effect) | [Plaguebearer Weapon Effect](https://poedb.tw/pt/Plaguebearer_Weapon_Effect) | Curse of the Allflame supporter pack: Plaguebearer |
 | [Efeito: Arma do Assolador](https://poe2db.tw/pt/Ravager_Weapon_Effect) | [Ravager Weapon Effect](https://poedb.tw/pt/Ravager_Weapon_Effect) | 2022 Core supporter pack: Ravager |
+| [Efeito: Arma do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Weapon_Effect) | [Remidus Knight Weapon Effect](https://poedb.tw/pt/Remidus_Knight_Weapon_Effect) |  |
 | [Efeito: Arma da Sereia](https://poe2db.tw/pt/Siren_Weapon_Effect) | [Siren Weapon Effect](https://poedb.tw/pt/Siren_Weapon_Effect) |  |
 | [Efeito: Arma Jade de Tukohama](https://poe2db.tw/pt/Tukohamas_Jade_Weapon_Effect) | [Tukohama's Jade Weapon Effect](https://poedb.tw/pt/Tukohamas_Jade_Weapon_Effect) |  |
 | [Efeito: Arma Dracônica Invernal](https://poe2db.tw/pt/Winter_Dragon_Weapon_Effect) | [Winter Dragon Weapon Effect](https://poedb.tw/pt/Winter_Dragon_Weapon_Effect) |  |
@@ -953,6 +979,7 @@
 | [Elmo do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Helmet) | [Plaguebearer Helmet](https://poedb.tw/pt/Plaguebearer_Helmet) | Curse of the Allflame supporter pack: Plaguebearer |
 | [Elmo Projetado](https://poe2db.tw/pt/Project_Helmet) | [Project Helmet](https://poedb.tw/pt/Project_Helmet) |  |
 | [Capuz Projetado](https://poe2db.tw/pt/Project_Hood) | [Project Hood](https://poedb.tw/pt/Project_Hood) |  |
+| [Elmo do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Helmet) | [Remidus Knight Helmet](https://poedb.tw/pt/Remidus_Knight_Helmet) |  |
 | [Elmo do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Helmet) | [Scarlet Clay Mage Helmet](https://poedb.tw/pt/Scarlet_Clay_Mage_Helmet) |  |
 | [Elmo da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Helmet) | [Scarlet Watchmen Helmet](https://poedb.tw/pt/Scarlet_Watchmen_Helmet) |  |
 | [Elmo do Carniceiro](https://poe2db.tw/pt/Scavenger_Helmet) | [Scavenger Helmet](https://poedb.tw/pt/Scavenger_Helmet) |  |
@@ -1087,6 +1114,7 @@
 | [Luvas do Magistrado Fireciano Majestoso](https://poe2db.tw/pt/Phrecian_Grand_Magistrate_Gloves) | [Phrecian Grand Magistrate Gloves](https://poedb.tw/pt/Phrecian_Grand_Magistrate_Gloves) | Mercenaries of Trarthus supporter pack: Phrecian Grand Magistrate |
 | [Luvas do Porta-pestes](https://poe2db.tw/pt/Plaguebearer_Gloves) | [Plaguebearer Gloves](https://poedb.tw/pt/Plaguebearer_Gloves) | Curse of the Allflame supporter pack: Plaguebearer |
 | [Luvas Projetadas](https://poe2db.tw/pt/Project_Gloves) | [Project Gloves](https://poedb.tw/pt/Project_Gloves) |  |
+| [Luvas do Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Gloves) | [Remidus Knight Gloves](https://poedb.tw/pt/Remidus_Knight_Gloves) |  |
 | [Luvas do Mago de Barro Escarlate](https://poe2db.tw/pt/Scarlet_Clay_Mage_Gloves) | [Scarlet Clay Mage Gloves](https://poedb.tw/pt/Scarlet_Clay_Mage_Gloves) |  |
 | [Luvas da Patrulha Escarlate](https://poe2db.tw/pt/Scarlet_Watchmen_Gloves) | [Scarlet Watchmen Gloves](https://poedb.tw/pt/Scarlet_Watchmen_Gloves) |  |
 | [Luvas do Carniceiro](https://poe2db.tw/pt/Scavenger_Gloves) | [Scavenger Gloves](https://poedb.tw/pt/Scavenger_Gloves) |  |
@@ -1204,6 +1232,7 @@
 | [Mascote Coelho Lunar](https://poe2db.tw/pt/Lunar_Rabbit_Pet) | [Lunar Rabbit Pet](https://poedb.tw/pt/Lunar_Rabbit_Pet) |  |
 | [Mascote Pato-do-paraíso](https://poe2db.tw/pt/Male_Paradise_Duck_Pet) | [Male Paradise Duck Pet](https://poedb.tw/pt/Male_Paradise_Duck_Pet) |  |
 | [Mascote Pato-real](https://poe2db.tw/pt/Mallard_Duck_Pet) | [Mallard Duck Pet](https://poedb.tw/pt/Mallard_Duck_Pet) |  |
+| [Mascote Doutor Rhoa](https://poe2db.tw/pt/Medi-Rhoa_Pet) | [Medi-Rhoa Pet](https://poedb.tw/pt/Medi-Rhoa_Pet) |  |
 | [Mel](https://poe2db.tw/pt/Mel) | [Mel](https://poedb.tw/pt/Mel) | AlchemistCompanionPet |
 | [Mel](https://poe2db.tw/pt/Mel) | [Mel](https://poedb.tw/pt/Mel) | AlchemistCompanionPremiumPet |
 | [Mascote Octoparasita Derretido](https://poe2db.tw/pt/Molten_Octoparasite_Pet) | [Molten Octoparasite Pet](https://poedb.tw/pt/Molten_Octoparasite_Pet) |  |
@@ -1393,6 +1422,8 @@
 | [Moldura do Pavor Primordial](https://poe2db.tw/pt/Primordial_Dread_Portrait_Frame) | [Primordial Dread Portrait Frame](https://poedb.tw/pt/Primordial_Dread_Portrait_Frame) | Scourge supporter pack: Primordial Dread |
 | [Moldura do Assolador](https://poe2db.tw/pt/Ravager_Portrait_Frame) | [Ravager Portrait Frame](https://poedb.tw/pt/Ravager_Portrait_Frame) | 2022 Core supporter pack: Ravager |
 | [Moldura do Ceifador](https://poe2db.tw/pt/Reaper_Portrait_Frame) | [Reaper Portrait Frame](https://poedb.tw/pt/Reaper_Portrait_Frame) | Sentinel supporter pack: Reaper |
+| [Moldura Cavaleiro da Remissão](https://poe2db.tw/pt/Remidus_Knight_Portrait_Frame) | [Remidus Knight Portrait Frame](https://poedb.tw/pt/Remidus_Knight_Portrait_Frame) |  |
+| [Moldura Remissão](https://poe2db.tw/pt/Remidus_Portrait_Frame) | [Remidus Portrait Frame](https://poedb.tw/pt/Remidus_Portrait_Frame) |  |
 | [Moldura do Renegado](https://poe2db.tw/pt/Renegade_Portrait_Frame) | [Renegade Portrait Frame](https://poedb.tw/pt/Renegade_Portrait_Frame) | Ritual supporter pack: Renegade |
 | [Moldura do Capataz Renegado](https://poe2db.tw/pt/Rogue_Overseer_Portrait_Frame) | [Rogue Overseer Portrait Frame](https://poedb.tw/pt/Rogue_Overseer_Portrait_Frame) | Lake of Kalandra supporter pack: Rogue Overseer |
 | [Moldura do Renegado](https://poe2db.tw/pt/Rogue_Portrait_Frame) | [Rogue Portrait Frame](https://poedb.tw/pt/Rogue_Portrait_Frame) | Lake of Kalandra supporter pack: Rogue |
