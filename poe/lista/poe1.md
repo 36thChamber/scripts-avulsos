@@ -1,6 +1,6 @@
 # Cosméticos com histórico documentado no PoE 1
 
-[Voltar ao índice](README.md) · 1390 registros em 16/12/2026.
+[Voltar ao índice](README.md) · [Cosméticos para o Monge](monge.md) · 1390 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |

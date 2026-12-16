@@ -2,7 +2,7 @@
 
 Consulta de 16/12/2026. **2.306 registros** com nomes em português e inglês.
 
-[Abrir a lista inteira em CSV](cosmeticos.csv) · [Fontes e critérios](../README.md)
+[Abrir a lista inteira em CSV](cosmeticos.csv) · [Cosméticos para o Monge](monge.md) · [Fontes e critérios](../README.md)
 
 | Lista | Registros | Conjuntos de armadura |
 | --- | ---: | ---: |

@@ -1,6 +1,6 @@
 # Cosméticos compartilhados vinculados a lançamentos do PoE 2
 
-[Voltar ao índice](README.md) · 466 registros em 16/12/2026.
+[Voltar ao índice](README.md) · [Cosméticos para o Monge](monge.md) · 466 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |

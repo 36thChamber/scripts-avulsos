@@ -11,6 +11,7 @@ from armaduras import ESPACOS, identificar_conjuntos
 from catalogo import cosmeticos
 from fashion import fashion
 from legado import nomes_historicos
+from monge import escrever_monge
 from refugios import refugios
 
 
@@ -228,7 +229,7 @@ def escrever(pasta, linhas, hoje):
     indice = ["# Cosméticos de Path of Exile 1 utilizáveis em Path of Exile 2", "",
               f"Consulta de {hoje:%d/%m/%Y}. **{len(linhas):,} registros** com nomes em português e inglês."
               .replace(",", "."),
-              "", "[Abrir a lista inteira em CSV](cosmeticos.csv) · [Fontes e critérios](../README.md)", "",
+              "", "[Abrir a lista inteira em CSV](cosmeticos.csv) · [Cosméticos para o Monge](monge.md) · [Fontes e critérios](../README.md)", "",
               "| Lista | Registros | Conjuntos de armadura |", "| --- | ---: | ---: |"]
     for grupo, titulo in GRUPOS.items():
         categorias = defaultdict(list)
@@ -246,7 +247,7 @@ def escrever(pasta, linhas, hoje):
         ancoras = {cat: f"categoria-{n}" for n, cat in enumerate(categorias_originais, 1)}
         link_conjuntos = f"[{len(conjuntos)}]({grupo}.md#conjuntos-de-armadura)" if conjuntos else "0"
         indice.append(f"| [{titulo}]({grupo}.md) | {total} | {link_conjuntos} |")
-        pagina = [f"# {titulo}", "", f"[Voltar ao índice](README.md) · {total} registros em {hoje:%d/%m/%Y}.", "",
+        pagina = [f"# {titulo}", "", f"[Voltar ao índice](README.md) · [Cosméticos para o Monge](monge.md) · {total} registros em {hoje:%d/%m/%Y}.", "",
                   "| Categoria | Registros |", "| --- | ---: |"]
         if conjuntos:
             pagina.append(f"| [Conjuntos de armadura ({len(conjuntos)})](#conjuntos-de-armadura) "
@@ -274,6 +275,7 @@ def escrever(pasta, linhas, hoje):
     for categoria, total in sorted(Counter(i["categoria"] for i in linhas).items()):
         indice.append(f"| {categoria} | {total} |")
     (pasta / "README.md").write_text("\n".join(indice) + "\n", encoding="utf-8")
+    escrever_monge(pasta, linhas, hoje, CAMPOS)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Cosméticos compartilhados com estreia sem identificação
 
-[Voltar ao índice](README.md) · 99 registros em 16/12/2026.
+[Voltar ao índice](README.md) · [Cosméticos para o Monge](monge.md) · 99 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |

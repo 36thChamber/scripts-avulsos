@@ -1,6 +1,6 @@
 # Decoração padrão, perfil e registros com disponibilidade especial
 
-[Voltar ao índice](README.md) · 351 registros em 16/12/2026.
+[Voltar ao índice](README.md) · [Cosméticos para o Monge](monge.md) · 351 registros em 16/12/2026.
 
 | Categoria | Registros |
 | --- | ---: |

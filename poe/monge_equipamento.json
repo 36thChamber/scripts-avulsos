@@ -1,0 +1,170 @@
+[
+  {
+    "campo": "conjunto", "valores": ["Keeper of the Flame"], "tema": "Chayula e caos",
+    "motivo": "É o traje da ordem monástica que venera o Sonhador. O Acólito de Chayula pode convocar um membro dessa ordem."
+  },
+  {
+    "campo": "conjunto", "valores": ["Breachlord's Knight", "Breachlord's Crusader"], "tema": "Chayula e caos",
+    "motivo": "As mãos e a matéria da Fenda aparecem na armadura e se repetem no bastão correspondente."
+  },
+  {
+    "campo": "nome_en", "valores": ["Breachlord's Knight Quarterstaff", "Breachlord's Crusader Quarterstaff"], "tema": "Chayula e caos",
+    "motivo": "Bastões com mãos da Fenda esculpidas nas extremidades, próprios para o visual de um Acólito."
+  },
+  {
+    "campo": "nome_en", "valores": ["Hands of Xesht Back Attachment"], "tema": "Chayula e caos",
+    "motivo": "As mãos de Xesht levam para as costas o motivo da Fenda que também aparece na habilidade Mão de Chayula."
+  },
+  {
+    "campo": "conjunto", "valores": ["Fractured Dreamer", "Fractured Nightmare"], "tema": "Chayula e caos",
+    "motivo": "Os trapos, apêndices e mãos que pendem da armadura dão forma às imagens de sonho e pesadelo do Acólito."
+  },
+  {
+    "campo": "nome_en", "valores": ["Fractured Dreamer Back Attachment", "Fractured Nightmare Back Attachment"], "tema": "Chayula e caos",
+    "motivo": "Prolongam nas costas os motivos de sonho e pesadelo das armaduras Fractured."
+  },
+  {
+    "campo": "nome_en", "valores": ["Chaotic Stormborne Back Attachment"], "tema": "Chayula e caos",
+    "motivo": "É a variante de caos do adorno Stormborne, para combinar com o peitoral caótico e os ataques do Acólito."
+  },
+  {
+    "campo": "conjunto", "valores": ["Arctic", "Arctic Crystal"], "tema": "Gelo e raio",
+    "motivo": "Os cristais de gelo nos ombros e no peito retomam o elemento dos ataques de frio do Invocador."
+  },
+  {
+    "campo": "conjunto", "valores": ["Snowcaller", "Winter Dragon"], "tema": "Gelo e raio",
+    "motivo": "Neve e dragão invernal são duas maneiras de vestir o Monge para um estilo centrado em ataques de frio."
+  },
+  {
+    "campo": "conjunto", "valores": ["Fire and Ice"], "tema": "Gelo e raio",
+    "motivo": "A armadura divide o corpo entre chama e gelo, uma combinação para o Invocador que alterna elementos."
+  },
+  {
+    "campo": "conjunto", "valores": ["Stormborne"], "tema": "Gelo e raio",
+    "motivo": "As variantes Frigid e Thunderous representam gelo e trovão. A faixa de cabeça, as luvas e as botas são compartilhadas pelas quatro versões."
+  },
+  {
+    "campo": "nome_en", "valores": ["Frigid Stormborne Back Attachment", "Thunderous Stormborne Back Attachment", "Stormborne Weapon Skin"], "tema": "Gelo e raio",
+    "motivo": "Os adornos frígido e trovejante acompanham o traje Stormborne. O visual de arma da coleção aceita bastões."
+  },
+  {
+    "campo": "nome_en", "valores": ["Winter Dragon Wings", "Frosted Mana Tank Back Attachment"], "tema": "Gelo e raio",
+    "motivo": "Levam o tema de gelo para as costas, com asas de dragão invernal ou um reservatório coberto de geada."
+  },
+  {
+    "campo": "nome_en", "valores": ["White Lightning Wings I", "White Lightning Wings II", "White Lightning Wings III"], "tema": "Gelo e raio",
+    "motivo": "As três versões usam relâmpagos brancos para acompanhar os golpes elétricos do Invocador."
+  },
+  {
+    "campo": "conjunto", "valores": ["Darkshard"], "tema": "Gelo e raio",
+    "motivo": "Oferece a estética escura da coleção Darkshard, que combina metal negro e relâmpagos violetas."
+  },
+  {
+    "campo": "nome_en", "valores": ["Darkshard Helmet Attachment", "Darkshard Cloak", "Darkshard Wings"], "tema": "Gelo e raio",
+    "motivo": "Acessórios da coleção Darkshard para acompanhar a versão sombria do Invocador de raio."
+  },
+  {
+    "campo": "conjunto", "valores": ["Wuzhiqi"], "tema": "Artes marciais",
+    "motivo": "A veste escura de mangas largas e a faixa azul funcionam como traje de combate com bastão."
+  },
+  {
+    "campo": "nome_en", "valores": ["Wuzhiqi Weapon Skin", "Wuzhiqi Cloak", "Wuzhiqi Wings"], "tema": "Artes marciais",
+    "motivo": "Completam o traje Wuzhiqi. O visual de arma da coleção pode ser aplicado ao bastão."
+  },
+  {
+    "campo": "nome_en", "valores": ["Zodiac Dragon Weapon Skin", "Zodiac Dragon Back Attachment"], "tema": "Artes marciais",
+    "motivo": "O visual de arma permite usar o motivo do dragão do zodíaco no bastão. O adorno dorsal traz dois dragões ao redor de um orbe."
+  },
+  {
+    "campo": "conjunto", "valores": ["Miracle", "Harmonious"], "tema": "Artes marciais",
+    "motivo": "As faixas cruzadas no torso, a cintura marcada e os painéis de tecido sugerem uma veste de luta."
+  },
+  {
+    "campo": "conjunto", "valores": ["Jingwei"], "tema": "Artes marciais",
+    "motivo": "O traje comprido preso por uma faixa e a máscara de combate compõem um artista marcial cerimonial."
+  },
+  {
+    "campo": "conjunto", "valores": ["Seeker"], "tema": "Artes marciais",
+    "motivo": "O casaco comprido aberto na frente, a calça e a gola de tecido compõem um viajante que luta com o bastão."
+  },
+  {
+    "campo": "conjunto", "valores": ["Scarlet Clay Mage", "Violet Clay Mage"], "tema": "Artes marciais",
+    "motivo": "A argila das placas e os painéis de tecido combinam com as técnicas de pedra do Artista Marcial."
+  },
+  {
+    "campo": "nome_en", "valores": ["Illusionist Back Attachment"], "tema": "Artes marciais",
+    "motivo": "O triângulo com três discos nas costas dá ao Artista Marcial um adorno de ilusionista para acompanhar as cópias que ele projeta."
+  },
+  {
+    "campo": "nome_en", "valores": ["Exile's Hood", "Exile's Cloak"], "tema": "Artes marciais",
+    "motivo": "O capuz simples e a capa com alforje e manta enrolada formam o traje de um peregrino."
+  },
+  {
+    "campo": "nome_en", "valores": ["Vanishing Dye"], "tema": "Artes marciais",
+    "motivo": "Oculta uma peça de armadura para deixar a cabeça ou as mãos à mostra no visual de combate desarmado."
+  },
+  {
+    "campo": "nome_en", "valores": ["Cleric's Bell Back Attachment"], "tema": "Artes marciais",
+    "motivo": "O sino toca nas costas em acertos críticos, como o sino etéreo de Ressonância Oca do Artista Marcial."
+  },
+  {
+    "campo": "conjunto", "valores": ["Djinn"], "tema": "Espiritualidade",
+    "motivo": "Faixas sobrepostas, joias e inscrições que pendem da cintura dão ao traje do espírito a aparência de uma veste cerimonial."
+  },
+  {
+    "campo": "nome_en", "valores": ["Djinn Weapon Skin", "Djinn Helmet Attachment"], "tema": "Espiritualidade",
+    "motivo": "O adorno de elmo e a arma acompanham as vestes do espírito Djinn. O visual de arma aceita bastões."
+  },
+  {
+    "campo": "conjunto", "valores": ["Grand Curator of Wisdom"], "tema": "Espiritualidade",
+    "motivo": "O manto traz pergaminhos presos à cintura, como os de um estudioso que leva seus ensinamentos consigo."
+  },
+  {
+    "campo": "nome_en", "valores": ["Travelling Wisdom Back Attachment", "Magus Tome Hip Attachment"], "tema": "Espiritualidade",
+    "motivo": "Os pergaminhos nas costas ou o livro preso à cintura dão ao Monge a aparência de um mestre itinerante."
+  },
+  {
+    "campo": "conjunto", "valores": ["Acolyte's Penance"], "tema": "Espiritualidade",
+    "motivo": "É um traje de penitente. A armadura se mancha de sangue à medida que o personagem perde vida."
+  },
+  {
+    "campo": "nome_en", "valores": ["Penance Back Attachment"], "tema": "Espiritualidade",
+    "motivo": "As correntes e o símbolo nas costas acompanham o aspecto penitente de Acolyte's Penance."
+  },
+  {
+    "campo": "conjunto", "valores": ["Hallowed Keeper", "Hallowed Cryptkeeper"], "tema": "Espiritualidade",
+    "motivo": "Capuzes, símbolos sagrados e vestes escuras dão ao Monge o aspecto de um guardião de santuário ou cripta."
+  },
+  {
+    "campo": "nome_en", "valores": ["Hallowed Cryptkeeper Helmet Attachment", "Sacred Cryptkeeper Back Attachment"], "tema": "Espiritualidade",
+    "motivo": "Os adornos do guardião da cripta complementam um traje de cerimônia fúnebre."
+  },
+  {
+    "campo": "conjunto", "valores": ["Apostle of Justice", "Cathedral", "Archon of Divinity"], "tema": "Espiritualidade",
+    "motivo": "São opções de armadura cerimonial para um sacerdote guerreiro, com referências a um apóstolo, a uma catedral e à divindade."
+  },
+  {
+    "campo": "nome_en", "valores": ["Apostle of Justice Back Attachment", "Archon of Divinity Back Attachment"], "tema": "Espiritualidade",
+    "motivo": "A balança do apóstolo ou o adorno do arconte completam os respectivos trajes de sacerdote guerreiro."
+  },
+  {
+    "campo": "conjunto", "valores": ["Immortal Body", "Immortal Spirit"], "tema": "Espiritualidade",
+    "motivo": "As duas armaduras exploram corpo e espírito. A intensidade do peitoral acompanha a vida ou o escudo de energia, conforme a variante."
+  },
+  {
+    "campo": "conjunto", "valores": ["Lunar", "Celestial"], "tema": "Espiritualidade",
+    "motivo": "A túnica com ornamentos lunares ou o céu estrelado no peitoral oferecem um visual contemplativo."
+  },
+  {
+    "campo": "nome_en", "valores": ["Lunar Cloak", "Lunar Weapon Skin", "Celestial Wings"], "tema": "Espiritualidade",
+    "motivo": "Repetem a lua ou o firmamento das armaduras Lunar e Celestial. A arma Lunar também aceita bastões."
+  },
+  {
+    "campo": "nome_en", "valores": ["Halo of the Righteous Helmet Attachment", "Innocence Cloak", "Sunprism Cloak"], "tema": "Espiritualidade",
+    "motivo": "O halo na cabeça e os emblemas dourados das capas dão ao personagem um aspecto devocional."
+  },
+  {
+    "campo": "nome_en", "valores": ["Exile's Staff"], "tema": "Espiritualidade",
+    "motivo": "O cajado de viajante tem uma lanterna pendurada. O visual se aplica a cajados ou maças de uma mão."
+  }
+]

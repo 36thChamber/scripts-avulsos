@@ -2,6 +2,10 @@
 
 [Consultar o índice por origem e categoria](lista/README.md) · [Baixar a tabela completa em CSV](lista/cosmeticos.csv)
 
+[Cosméticos para o Monge](lista/monge.md) reúne as armaduras, armas, efeitos, mascotes e objetos de refúgio associados ao combate com bastão, à vida monástica e às três ascendências do PoE 2. O [CSV do Monge](lista/monge.csv) permite filtrar por estilo, conjunto, categoria e histórico. Cada associação descreve o detalhe que motivou a escolha.
+
+O Sino do Clérigo ressoa em acertos críticos, e o traje do Protetor da Chama foi recompensa de desafio no PoE 1. Para as aparências de arma, a base equipada também importa. Usamos a categoria *Quarterstaves* para identificar os visuais aplicáveis ao bastão do Monge. [Sino do Clérigo](https://poedb.tw/us/Clerics_Bell_Back_Attachment) · [Recompensas da liga](https://poedb.tw/us/Keepers_challenges) · [Visuais de bastão](https://poe.fashion/cosmetics-wiki/weapon-skin?for=quarterstaves)
+
 Na [lista principal de conjuntos](lista/poe1.md#conjuntos-de-armadura), cada linha mostra o elmo, o peitoral, as luvas e as botas da mesma armadura. As alternativas disponíveis aparecem juntas no respectivo espaço. As outras listas usam a mesma apresentação. Cada peça tem um link para sua ficha no PoE 2. O CSV mantém os nomes em português e inglês, as fichas dos dois jogos e a coluna **Conjunto de armadura** para filtrar as peças.
 
 ## Como interpretar
@@ -31,5 +35,7 @@ python -B poe/gerar_lista.py
 ```
 
 A consulta lê páginas públicas sem autenticação. Cria ou substitui o CSV UTF-8 com BOM e as páginas Markdown em `poe/lista/`. Para gravar em outra pasta, passe `--saida PASTA`. A data registrada é a da execução. Para abrir o CSV por importação, escolha vírgula como delimitador.
+
+Na mesma execução, `monge.py` gera `monge.md` e `monge.csv` a partir dos registros compartilhados. As seleções editoriais em `monge_equipamento.json` e `monge_efeitos.json` indicam o nome inglês do item ou conjunto, o tema e o motivo. Uma entrada de conjunto inclui suas peças e variantes presentes no catálogo. Novos visuais com nome próprio exigem revisão temática.
 
 Path of Exile, os nomes e os itens de jogo pertencem à Grinding Gear Games. A compilação de nomes, categorias e correspondências credita PoEDB e PoE2DB e mantém a licença indicada por esses sites para seu conteúdo wiki. [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)

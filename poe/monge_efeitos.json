@@ -1,0 +1,622 @@
+[
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Bell Lizard Pet"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "O lagarto leva um sino que lembra o Sino Tempestuoso e os sinos espectrais do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Baby Crowbell Pet"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "O filhote carrega um sino em miniatura, lembrando tanto o Sinorvo do Ato 1 quanto o Sino Tempestuoso do Monge."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Illusionist Character Effect",
+      "Mirage Weapon Effect",
+      "Mirage Quicksilver Flask Effect"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "As ilusões e miragens combinam com as duplicatas do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Runic Weapon Effect",
+      "Runic Charges Effect",
+      "Runic Dodge Roll Effect"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "As runas lembram as tatuagens da passiva Meridianos Rúnicos do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Runic Portal",
+      "Runestone Stash",
+      "Runestone Guild Stash",
+      "Warp Rune"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Leva para os portais e o refúgio o tema da passiva Meridianos Rúnicos do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Marble Statue Character Effect",
+      "Lithomancer's Character Effect I",
+      "Lithomancer's Character Effect II",
+      "Lithomancer's Character Effect III",
+      "Rock Elemental Pet",
+      "Lithomancer Portrait Frame",
+      "Ancient Lithomancer Portrait Frame",
+      "Ancestral Lithomancer Portrait Frame"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "A aparência de pedra combina com os Punhos de Pedra e os Ensinamentos da Montanha do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Alpine Plateau Hideout"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "O planalto serve de cenário de treino para quem segue o Preceito da Montanha do Artista Marcial."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Invisible Buff Effect"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Oculta efeitos de bônus compatíveis para destacar a postura e o movimento dos golpes."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Wuzhiqi Apparition Effect",
+      "Wuzhiqi Weapon Effect",
+      "Wuzhiqi Character Effect",
+      "Wuzhiqi Footprints Effect",
+      "Wuzhiqi Portal Effect",
+      "Wuzhiqi Pet",
+      "Wuzhiqi Premium Pet",
+      "Wuzhiqi Premium Expired Pet",
+      "Wuzhiqi Portrait Frame"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Combina com a Arma Wuzhiqi, visual da mesma coleção que se aplica a bastões."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Zodiac Dragon Apparition Effect",
+      "Zodiac Dragon Charge Effect",
+      "Zodiac Dragon Character Effect",
+      "Zodiac Dragon Weapon Effect",
+      "Zodiac Dragon Flask Effect",
+      "Zodiac Dragon Rare Finisher Effect",
+      "Zodiac Dragon Footprints Effect",
+      "Zodiac Dragon Portal Effect",
+      "Zodiac Dragon Pet",
+      "Zodiac Dragon Premium Pet",
+      "Zodiac Dragon Premium Expired Pet",
+      "Zodiac Dragon Portrait Frame",
+      "Zodiac Dragon Map Device"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Repete o dragão da Arma do Dragão do Zodíaco, visual da mesma coleção que se aplica a bastões."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Saints End Monastery Hideout"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "O próprio mosteiro serve de refúgio para a ordem do personagem."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Monastery Bush",
+      "Monastery Dead Bush",
+      "Monastery Dead Hedge",
+      "Monastery Dead Oak",
+      "Monastery Decaying Bush",
+      "Monastery Decaying Hedge",
+      "Monastery Door",
+      "Monastery Grass",
+      "Monastery Hedge",
+      "Monastery Path",
+      "Monastery Path Connection",
+      "Monastery Pillar",
+      "Monastery Rubble",
+      "Monastery Ruined Wall",
+      "Monastery Wall"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Peça da coleção do mosteiro para compor seus jardins, caminhos e construções."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Divine Candles",
+      "Divine Offerings",
+      "Desert Altar",
+      "Twilight Offerings",
+      "Twlight Worship Table"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Velas, altares e oferendas permitem montar um local de oração ou meditação."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Nameless Shrine Map Device",
+      "Sacred Archives Map Device",
+      "Sanctum Portrait Frame",
+      "Grand Sanctum Portrait Frame",
+      "Karui Shrine"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Motivo de santuário ou espaço de estudo que combina com a vida em uma ordem monástica."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Comfortable Cushions",
+      "Maraketh Mat",
+      "Maraketh Pillows"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Almofadas e esteira permitem montar um canto para meditação no refúgio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Night Lotus Evertree Map Device"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A árvore da Lótus Noturna pode ocupar o centro de um jardim de meditação, com os portais entre as raízes."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Disciple Portrait Frame",
+      "Ardent Disciple Portrait Frame",
+      "Devoted Disciple Portrait Frame",
+      "Acolyte's Penance Portrait Frame",
+      "Penance Portrait Frame",
+      "Zealot's Penance Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Evoca a condição de discípulo, acólito ou penitente na moldura do personagem."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Acquired Wisdom Unique Finisher Effect",
+      "Curator of Wisdom Portrait Frame",
+      "Grand Curator of Wisdom Portrait Frame",
+      "Supreme Curator of Wisdom Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "O símbolo da sabedoria combina com o estudo e a disciplina do Monge."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Divine Surge Character Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A energia divina irrompe do personagem quando ele usa uma habilidade."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Pure Light Footprints Effect",
+      "Radiant Footprints Effect",
+      "Faith Guard Footprints Effect",
+      "Luminary Charges",
+      "Divinity Dodge Roll Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A luz sagrada acompanha um Monge devoto nos passos, nas esquivas e nas cargas."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Gateway of Divinity Portal",
+      "Apex of Divinity Hideout",
+      "Plateau of the Gods Hideout",
+      "Fountain of Saint Cecilia Map Device",
+      "Divine Genesis Map Device",
+      "Divinity Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Um portal, refúgio ou artefato consagrado prolonga a aparência de um santuário."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Azmeri Portal",
+      "Azmeri Charges Effect",
+      "Azmeri Weapon Effect",
+      "Azmeri Dodge Roll Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A coleção Azmeri evoca espíritos da natureza e combina com o lado espiritual do Invocador."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Trapped Wisps Chest Extra Effect",
+      "Sacred Wisps Portal Effect",
+      "Spirit of Rebirth Pet",
+      "Halls of the Dead Portal Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A presença de espíritos ou luzes sagradas acompanha a invocação e a meditação."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Deshret's Blessing Level-up Extra Effect",
+      "Maraketh Goddess Statue",
+      "Hinekora Figure",
+      "Tukohama's Jade Weapon Effect",
+      "Tukohama's Jade Level-up Extra Effect",
+      "Tukohama's Jade Portal",
+      "Tukohama's Jade Unique Finisher Effect",
+      "Tukohama's Jade Quicksilver Flask Skin"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A iconografia de bênção e devoção funciona como alternativa de inspiração karui ou maraketh."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Core of Divinity Weapon Effect",
+      "Alternate Art Tear Of Purity",
+      "Alternate Art Gifts From Above",
+      "Faithsworn Portrait Frame",
+      "Elite Faithsworn Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Os símbolos de devoção e proteção combinam com a disciplina espiritual do Invocador."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Electroswarm Character Effect",
+      "Project Electroswarm Character Effect",
+      "Siren Electroswarm Character Effect",
+      "Void Emperor Electroswarm Character Effect"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "As águas-vivas acumulam eletricidade e descarregam no personagem quando ele usa uma habilidade de raio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Aesir Lightning Rare Finisher Effect",
+      "Electro Charge Skin",
+      "Energising Bolt Flask Effect",
+      "Lightning Footprints Effect",
+      "Thundering Portal Effect",
+      "Storm of Valako Portal",
+      "Storm of Divinity Portal Effect"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "Descargas, trovões ou cargas elétricas acompanham as técnicas de raio do Invocador."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Lightning Bat Pet",
+      "Lightning Scorpion Pet",
+      "Stormcaller Tinker's Waypoint",
+      "Stormweaver's Etched Beetle Pet"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "O mascote ou o ponto de viagem traz o tema da tempestade para o personagem ou o refúgio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Blue God of Thunder Pet",
+      "Blue God of Thunder Premium Pet",
+      "Blue God of Thunder Premium Expired Pet",
+      "Blue God of Thunder Footprints Effect",
+      "God of Thunder Footprints Effect",
+      "Blue God of Thunder Portrait Frame",
+      "God of Thunder Portrait Frame"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "A coleção do deus do trovão acrescenta o mesmo motivo elétrico ao mascote, ao retrato e aos passos."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Arctic Footprints Effect",
+      "Ice Footprints Effect",
+      "Arctic Crystal Portal Effect",
+      "Frozen Lake Hideout",
+      "Ice Waypoint"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "Pegadas, superfícies ou cristais de gelo acompanham os golpes congelantes do Invocador."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Winter Dragon Weapon Effect",
+      "Winter Dragon Character Effect",
+      "Winter Dragon Footprints Effect",
+      "Winter Dragon Portal Effect"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "O motivo do dragão de inverno combina com os golpes de gelo do Monge."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Doryani's Freeze Ray Rare Finisher Effect",
+      "Glacial Black Hole Unique Finisher Effect"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "A finalização enfatiza o congelamento do alvo."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Alternate Art Call Of The Brotherhood",
+      "Alternate Art Bereks Grip"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "A arte alternativa homenageia um anel do PoE 1 que reúne frio e relâmpago."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Alternate Art Winterheart",
+      "Alternate Art Dream Fragments",
+      "Alternate Art Taste Of Hate"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "A arte alternativa remete a um item histórico associado ao frio e ao congelamento."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Alternate Art Eye Of Chayula",
+      "Chayula's Grasp Rare Finisher Effect"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "Representa Chayula diretamente e combina com o patrono do Acólito."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Breach Footprints Effect",
+      "Breach Hedron Portal",
+      "Breach Core Portrait Frame",
+      "Hiveborn Crawler Pet"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "Traz para o personagem ou o refúgio a aparência da Fenda, domínio dos Lordes da Fenda como Chayula."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Breach Fae Charge Skin",
+      "Breach Flame Charge Skin",
+      "Breach Imp Charge Skin"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "As cargas tomam a forma de criaturas ou chamas da Fenda, combinando com as técnicas do Acólito."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Breachlord's Claw Character Effect",
+      "Xesht's Clap Rare Finisher Effect",
+      "Xesht's Slam Rare Finisher Effect"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "A garra do Lorde da Fenda e as mãos de Xesht levam para o combate as mãos monstruosas da Fenda."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Clasped Hand Stash",
+      "Clapsed Hand Guild Stash"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "A mão da Fenda reaparece na arca do refúgio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Ultimate Chaos Footprints Effect",
+      "Chaosborn Druid's Rare Finisher Effect",
+      "Alternate Art Mings Heart"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "A referência explícita ao caos complementa os efeitos e as armas do Acólito."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Umbral Portal",
+      "Umbral Tentacle Slam Rare Finisher Effect",
+      "Onyx Oblivion Weapon Effect",
+      "Cult of Darkness Portrait Frame",
+      "Midnight Shade Portrait Frame",
+      "Shade Portrait Frame"
+    ],
+    "tema": "Chayula e caos",
+    "motivo": "Motivos de sombra, trevas e vazio acompanham a magia sombria do Acólito."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Darkshard Footprints Effect",
+      "Darkshard Falcon Pet",
+      "Darkshard Tinker's Waypoint"
+    ],
+    "tema": "Gelo e raio",
+    "motivo": "As pegadas, as penas do falcão e o ponto de rota têm o brilho violeta dos relâmpagos da armadura do Fragmento Sombrio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Harmonious Weapon Effect"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Os fios de luz dourados e as contas de metal levam os adornos da veste Harmoniosa à arma."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Miracle Footprints Effect",
+      "Miracle Map Device I",
+      "Miracle Map Device II",
+      "Miracle Map Device III"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "Os triângulos dourados das pegadas e a geometria do dispositivo de mapas acompanham a veste marcial do Milagre."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Jingwei Footprints Effect",
+      "Jingwei Portrait Frame"
+    ],
+    "tema": "Artes marciais",
+    "motivo": "As pegadas retomam o turquesa dos ornamentos de Jingwei. A moldura traz a máscara de combate do traje."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Lunar Character Effect",
+      "Lunar Apparition Effect",
+      "Lunar Weapon Effect",
+      "Lunar Footprints Effect",
+      "Lunar Portrait Frame",
+      "Lunar Rabbit Pet",
+      "Lunar Rabbit Premium Pet",
+      "Lunar Rabbit Premium Expired Pet"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Os discos dourados, as luas crescentes ou as fitas em tons de ouro e violeta retomam os ornamentos da túnica Lunar."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Lunar Paladin Portal Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Um guerreiro sagrado pratica golpes de espada junto ao portal, como num pátio de treinamento."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Celestial Footprints Effect",
+      "Celestial Tree",
+      "Celestial Cat Pet",
+      "Celestial Turtle Pet"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "As estrelas e os orbes levam o firmamento da armadura Celestial aos passos, aos mascotes ou ao jardim do refúgio."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Archon of Divinity Throne",
+      "Archon of Divinity Rhoa Pet",
+      "Archon of Divinity Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Os emblemas dourados e os tecidos ou detalhes vermelhos retomam os ornamentos litúrgicos do Arconte da Divindade."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Arbiter of Divinity Portrait Frame",
+      "Knight of Divinity Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "O contorno dourado da coleção Divindade acompanha a aparência cerimonial de um sacerdote guerreiro."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Apostle of Justice Unique Finisher Effect",
+      "Banner of Justice Portal"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A aparição armada e o estandarte sagrado estendem o tema do Apóstolo da Justiça ao combate e aos portais."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Apostle of Justice Portrait Frame",
+      "Herald of Justice Portrait Frame",
+      "Justice Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "As bordas azuis com detalhes dourados acompanham as vestes cerimoniais do Apóstolo da Justiça."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Cryptkeeper Unique Finisher Effect",
+      "Cryptkeeper Portal Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "A figura espectral da finalização e o guardião esquelético do portal acompanham o traje de guardião da cripta."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Hallowed Cryptkeeper Portrait Frame",
+      "Cryptkeeper Portrait Frame",
+      "Sacred Cryptkeeper Portrait Frame"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "As molduras da cripta complementam o traje de um guardião de santuário funerário."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Scrollshaper Familiar Pet"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "O familiar dobrado em papel faz par com os pergaminhos que o Curador da Sabedoria carrega à cintura."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Zealot's Madness Portal Effect"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "Os elos escuros e o brilho vermelho acompanham as correntes e o sangue do traje de penitente."
+  },
+  {
+    "campo": "nome_en",
+    "valores": [
+      "Assassin Djinn's Map Device",
+      "Water Djinn's Map Device",
+      "Time Djinn's Map Device"
+    ],
+    "tema": "Espiritualidade",
+    "motivo": "O espírito no centro do dispositivo leva o tema da veste Djinn para o refúgio."
+  }
+]
