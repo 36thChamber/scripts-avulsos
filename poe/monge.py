@@ -104,6 +104,7 @@ def escrever_monge(pasta, linhas, hoje, campos):
     avulsos_total = sum(not item["conjunto"] for item in itens)
     com_historico = sum(item["grupo"] == "poe1" for item in itens)
     pagina = ["# Cosméticos para o Monge no PoE 2 global", "",
+              "[Abrir a loja oficial do PoE 1](https://www.pathofexile.com/shop)", "",
               f"**{len(familias)} conjuntos de armadura e {avulsos_total} cosméticos avulsos** "
               f"entre os {total_catalogo} registros compartilhados de Path of Exile 1 e 2 "
               f"com preços consultados em {hoje:%d/%m/%Y}.",

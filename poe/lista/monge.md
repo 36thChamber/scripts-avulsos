@@ -1,5 +1,7 @@
 # Cosméticos para o Monge no PoE 2 global
 
+[Abrir a loja oficial do PoE 1](https://www.pathofexile.com/shop)
+
 **18 conjuntos de armadura e 78 cosméticos avulsos** entre os 2.306 registros compartilhados de Path of Exile 1 e 2 com preços consultados em 17/12/2026.
 
 Contando cada peça ou variante uma vez, a seleção reúne **156 registros**. Destes, **99** estão na lista com histórico documentado do PoE 1 e aparecem primeiro em cada tabela.
