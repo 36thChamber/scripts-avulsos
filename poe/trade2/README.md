@@ -1,0 +1,58 @@
+# Busca de equipamentos no Trade do PoE 2
+
+[consultar.py](consultar.py) prepara uma pesquisa de itens por liga, nome, base, categoria, atributos e preço. Roda no terminal com **Python 3.11 ou superior**, usando apenas a biblioteca padrão. Dispensa a instalação do PoE Upgrade Checker, MCP, navegador automatizado, senha, cookie e `.env`.
+
+**Por padrão, o script só monta um link localmente.** Ele imprime o link e termina. Você decide quando abri-lo no site oficial. O script não controla o mouse, envia teclas, lê a área de transferência ou abre janelas sobre o jogo.
+
+## Preparar um link sem rede
+
+Execute a partir da raiz do repositório. Para outro personagem ou temporada, substitua o nome da liga pelo nome exato em inglês.
+
+Uma busca por Astramentis por até 2 Divine Orbs pode ser preparada assim.
+
+```sh
+python -B poe/trade2/consultar.py --liga "Conquerors of Wraeclast" --nome Astramentis --moeda divine --preco-max 2
+```
+
+Para botas raras sem corrupção, que exijam no máximo nível 60, com pelo menos 70 de vida e 25% de resistência a frio, por até 20 Exalted Orbs, use este exemplo.
+
+```sh
+python -B poe/trade2/consultar.py --liga "Conquerors of Wraeclast" --categoria armour.boots --raridade rare --sem-corrupcao --nivel-max 60 --mod vida=70 --mod res-frio=25 --moeda exalted --preco-max 20
+```
+
+| Opção | Como usar |
+|---|---|
+| `--liga` | Obrigatória. Aceita também `Standard`. |
+| `--nome`, `--base`, `--categoria` | Informe pelo menos um. Use o nome em inglês de um único, uma base como `"Sapphire Ring"` ou um código como `accessory.ring`, `armour.boots` ou `weapon.warstaff`. |
+| `--raridade` | `normal`, `magic`, `rare` ou `unique`. |
+| `--status` | `available` inclui compra imediata e negociação presencial. `securable` pede compra imediata, `online` filtra jogadores online e `any` inclui offline. |
+| `--mod` | Mínimo positivo. Aceita `vida`, `dano-frio`, `res-fogo`, `res-frio` ou um ID como `explicit.stat_3299347043=80`. Os atalhos filtram modificadores explícitos. Cada condição adicional é obrigatória. |
+| `--nivel-max`, `--sem-corrupcao` | Limitam o nível exigido do personagem e excluem itens corrompidos. |
+| `--moeda`, `--preco-max` | `exalted`, `divine` ou `chaos`. O teto exige a moeda. Não há conversão entre moedas. |
+| `--limite` | Quantidade de ofertas a detalhar na consulta direta, de 1 a 10. Padrão de 5. Não altera o link preparado. |
+| `--json` | Saída estruturada em UTF-8 no terminal. No modo local contém a liga, o modo e o link. |
+| `--help` | Mostra todas as opções. |
+
+## Consulta direta e limites
+
+A [documentação da GGG](https://www.pathofexile.com/developer/docs) não inclui a pesquisa de anúncios de equipamentos do Trade na API oficial. A [cláusula 7 dos termos da GGG](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) restringe o uso de software automatizado e a extração de dados do site sem autorização prévia por escrito. **Use a opção `--consultar` somente se tiver essa autorização.** Os testes deste projeto usam respostas simuladas. O funcionamento atual do serviço, o acesso anônimo e a interpretação dos filtros pelo site permanecem sem validação ao vivo.
+
+Com autorização, acrescentar `--consultar` ao comando envia por HTTPS os critérios ao Trade e, se houver resultados, pede os detalhes de um lote. Essa execução requer internet. São no máximo duas requisições por chamada. Não há monitoramento contínuo, tentativas automáticas, redirecionamento, login, compra nem mensagem a vendedores.
+
+A saída traz o total informado pelo Trade, a hora da consulta em UTC, o link da pesquisa e os dados disponíveis de cada oferta, incluindo preço, moeda e modificadores. O JSON também traz a data de indexação, quando fornecida. Uma oferta pode sumir entre a busca e a leitura dos detalhes. O link leva à busca e o preço pedido não comprova uma venda. O programa não grava resultados em disco nem inclui nomes de contas, mensagens ou tokens na saída.
+
+O código de saída é `0` em caso de sucesso, inclusive para zero ofertas, `1` em falhas de rede ou do serviço e `2` para parâmetros inválidos. Se o serviço recusar o acesso, o programa encerra. Em HTTP 429, respeite o prazo indicado pelo servidor.
+
+## Testes sem acesso ao Trade
+
+```sh
+python -B -X utf8 -m unittest discover -s poe/trade2 -v
+```
+
+[test_consultar.py](test_consultar.py) substitui o transporte HTTPS por respostas fictícias e bloqueia DNS e conexões de rede durante os casos de teste. Confere a pesquisa, os detalhes, a saída, a omissão de dados pessoais e as falhas de acesso.
+
+## Referências
+
+Implementação em Python escrita para este repositório. O formato da pesquisa, os campos e o fluxo em duas etapas foram conferidos no PoE Upgrade Checker [v0.5.10](https://github.com/ets-public/poe2-upgrade-checker/releases/tag/v0.5.10), especialmente em [endereços](https://github.com/ets-public/poe2-upgrade-checker/blob/v0.5.10/src/core/trade/urls.js), [busca](https://github.com/ets-public/poe2-upgrade-checker/blob/v0.5.10/src/features/search.js), [detalhes](https://github.com/ets-public/poe2-upgrade-checker/blob/v0.5.10/src/features/results.js) e [atributos](https://github.com/ets-public/poe2-upgrade-checker/blob/v0.5.10/test/price-accuracy.test.js). O projeto original mantém sua [licença GPL-3.0](https://github.com/ets-public/poe2-upgrade-checker/blob/v0.5.10/LICENSE). Nenhum componente dele é instalado ou distribuído com este utilitário.
+
+Path of Exile é da Grinding Gear Games. Esta ferramenta é independente e não tem endosso da empresa.
