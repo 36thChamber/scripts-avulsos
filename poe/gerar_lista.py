@@ -227,6 +227,7 @@ def escrever(pasta, linhas, hoje):
         csvout.writerow(CAMPOS.values())
         csvout.writerows([item.get(k, "") for k in CAMPOS] for item in linhas_csv)
     indice = ["# Cosméticos de Path of Exile 1 utilizáveis em Path of Exile 2", "",
+              "[Ofertas para todas as classes com preços em pontos](compras.md)", "",
               f"Consulta de {hoje:%d/%m/%Y}. **{len(linhas):,} registros** com nomes em português e inglês."
               .replace(",", "."),
               "", "[Abrir a lista inteira em CSV](cosmeticos.csv) · [Cosméticos para o Monge](monge.md) · [Fontes e critérios](../README.md)", "",

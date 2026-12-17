@@ -1,5 +1,7 @@
 # Cosméticos de Path of Exile 1 utilizáveis em Path of Exile 2
 
+[Ofertas para todas as classes com preços em pontos](compras.md)
+
 Consulta de 16/12/2026. **2.306 registros** com nomes em português e inglês.
 
 [Abrir a lista inteira em CSV](cosmeticos.csv) · [Cosméticos para o Monge](monge.md) · [Fontes e critérios](../README.md)

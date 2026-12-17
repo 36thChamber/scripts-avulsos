@@ -38,7 +38,7 @@ def nome_loja(item):
     return item["nome_en"]
 
 
-def ofertas(itens):
+def ofertas(itens, somente_global=False):
     # Comparação por nome exato, com sufixos que diferem entre a loja e a ficha.
     por_nome = {}
     for item in itens:
@@ -46,6 +46,7 @@ def ofertas(itens):
         for alias in (nome, nome + " Effect", nome + " Decoration", nome.removesuffix(" Footprints Effect") + " Footprints"):
             por_nome[alias] = nome
     candidatos = {}
+    globais = set()
     with ThreadPoolExecutor(2) as pool:
         lojas = list(pool.map(consultar, (2, 1)))
     for jogo, loja in zip((2, 1), lojas):
@@ -66,12 +67,18 @@ def ofertas(itens):
                     if nome not in por_nome:
                         continue
                     chave = (por_nome[nome], pacote)
+                    # A presença na loja global do segundo jogo também valida
+                    # uma oferta mais barata para o mesmo visual na primeira.
+                    if jogo == 2 or any(t.startswith("PoE2") for t in grupo["tags"]):
+                        globais.add(chave[0])
                     if chave not in candidatos or preco < candidatos[chave]["preco"]:
                         candidatos[chave] = dict(preco=preco, loja=jogo, produto=produto["name"],
                                                  compra=pagina(jogo, grupo), pacote=pacote)
     resultado = []
     for item in itens:
         nome = nome_loja(item)
+        if somente_global and nome not in globais and not item.get("confirmado"):
+            continue
         avulso = candidatos.get((nome, False))
         conjunto = candidatos.get((nome, True))
         if avulso or conjunto:

@@ -1,5 +1,9 @@
 # Cosméticos de Path of Exile 1 em Path of Exile 2
 
+[Ofertas para todas as classes](lista/compras.md) · [Preços em CSV](lista/compras.csv)
+
+Execute `python -B poe/compras.py` na raiz com Python 3.11 e acesso HTTPS. O script cruza `lista/cosmeticos.csv` com os indicadores de ambos os jogos do poe.fashion, as confirmações locais em `monge_global_*.json` e as lojas oficiais. Aceita ofertas pessoais ativas em pontos, avulsas ou em pacotes de armadura, com confirmação de uso global. Uma oferta na loja do PoE 2 ou uma etiqueta PoE2 da loja também confirma o uso. A execução substitui `lista/compras.md` e `lista/compras.csv`. O CSV repete o preço do pacote por peça quando não há venda individual. A página agrupa conjuntos e exibe apenas links de loja.
+
 [Consultar o índice por origem e categoria](lista/README.md) · [Baixar a tabela completa em CSV](lista/cosmeticos.csv)
 
 [Cosméticos para o Monge](lista/monge.md) reúne apenas visuais com uso confirmado no PoE 2 global e oferta ativa em pontos na data indicada. Cada preço abre a loja oficial. No PC, use a mesma subconta e selecione o modelo indicado quando houver variantes. O [CSV do Monge](lista/monge.csv) repete o preço integral do pacote em cada peça incluída.
