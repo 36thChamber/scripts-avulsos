@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from armaduras import ESPACOS
+from lojas_monge import ofertas
 
 
 TEMAS = {
@@ -14,8 +15,6 @@ TEMAS = {
     "Gelo e raio": "Cristais de gelo, faíscas e tempestades acompanham as técnicas elementais do Invocador.",
     "Chayula e caos": "Mãos da Fenda, sonhos e escuridão remetem ao pacto do Acólito de Chayula.",
 }
-HISTORICOS = {"poe1": "PoE 1", "poe2": "Coleção do PoE 2", "sem-data": "Estreia incerta",
-              "complementos": "Especial"}
 
 
 def ler_confirmacoes():
@@ -72,12 +71,6 @@ def selecionar(linhas):
     return selecionados
 
 
-def historico(item):
-    if item["origem"] == "Gratuito no catálogo":
-        return "Decoração de refúgio"
-    return HISTORICOS[item["grupo"]]
-
-
 def links_globais(item):
     links = f'[fonte]({item["fonte_global"]})'
     if item["origem_global"]:
@@ -85,15 +78,25 @@ def links_globais(item):
     return links
 
 
+def compra(oferta):
+    return f'[{oferta["preco"]} pts · PoE {oferta["loja"]}]({oferta["compra"]})'
+
+
 def escrever_monge(pasta, linhas, hoje, campos):
-    itens = selecionar(linhas)
+    itens = ofertas(selecionar(linhas))
+    if not itens:
+        raise ValueError("Nenhuma oferta do Monge encontrada nas lojas")
     campos_csv = {**campos, "afinidade": "Tema do Monge", "motivo": "Afinidade com o Monge",
                   "evidencia_global": "Confirmação no PoE 2 global", "fonte_global": "Fonte da confirmação global",
-                  "origem_global": "Fonte complementar da distribuição global"}
+                  "origem_global": "Fonte complementar da distribuição global",
+                  "produto": "Oferta em inglês", "preco": "Preço em pontos", "loja": "Loja (1 ou 2)",
+                  "compra": "Link de compra", "tipo_venda": "Tipo de venda", "consulta": "Data dos preços"}
     with (pasta / "monge.csv").open("w", encoding="utf-8-sig", newline="") as arquivo:
         csvout = csv.writer(arquivo)
         csvout.writerow(campos_csv.values())
         for item in sorted(itens, key=lambda i: (i["afinidade"], i["conjunto"], i["categoria"], i["nome_en"])):
+            item["tipo_venda"] = "Pacote completo" if item["pacote"] else "Individual"
+            item["consulta"] = hoje.strftime("%d/%m/%Y")
             csvout.writerow([item.get(k, "") for k in campos_csv])
 
     total_catalogo = f"{len(linhas):,}".replace(",", ".")
@@ -103,12 +106,14 @@ def escrever_monge(pasta, linhas, hoje, campos):
     pagina = ["# Cosméticos para o Monge no PoE 2 global", "",
               f"**{len(familias)} conjuntos de armadura e {avulsos_total} cosméticos avulsos** "
               f"entre os {total_catalogo} registros compartilhados de Path of Exile 1 e 2 "
-              f"no catálogo de {hoje:%d/%m/%Y}.",
+              f"com preços consultados em {hoje:%d/%m/%Y}.",
               "", f"Contando cada peça ou variante uma vez, a seleção reúne **{len(itens)} registros**. "
               f"Destes, **{com_historico}** estão na lista com histórico documentado do PoE 1 e aparecem primeiro em cada tabela.",
-              "", "Cada cosmético tem uma fonte que documenta sua liberação, oferta ou uso no PoE 2 global. "
-              "Isso inclui recompensas e pacotes encerrados que seus donos podem usar. "
-              "Cada conjunto reúne as peças confirmadas. O CSV identifica a evidência de cada peça e variante.",
+              "", "Clique no preço para abrir a oferta oficial. **PoE 1** e **PoE 2** identificam a loja. "
+              "Todos os visuais têm uso confirmado no PoE 2 global. Use a mesma subconta no PC. "
+              "Nas páginas com variantes, escolha o modelo indicado. Os preços podem mudar após a consulta.",
+              "", "O preço de um pacote cobre todas as peças incluídas. No CSV, o valor se repete por peça. "
+              "Elmos alternativos vendidos à parte têm preço próprio.",
               "", "[Filtrar no CSV](monge.csv) · [Catálogo geral](README.md) · "
               "[Habilidades do Monge](https://poe2db.tw/pt/Monk) · "
               "[Artista Marcial](https://poe2db.tw/pt/Martial_Artist) · "
@@ -129,24 +134,33 @@ def escrever_monge(pasta, linhas, hoje, campos):
         secoes.extend(["", f'<a id="estilo-{n}"></a>', "", f"## {tema}", "", descricao])
         if conjuntos:
             secoes.extend(["", "### Conjuntos", "",
-                           "| Conjunto | Peças e fontes no PoE 2 global | Afinidade | Histórico |", "| --- | --- | --- | --- |"])
+                           "| Conjunto | Comprar em pontos | Peças e fontes no PoE 2 global | Afinidade |", "| --- | --- | --- | --- |"])
             for conjunto, pecas in sorted(conjuntos.items(), key=lambda par: (
                     all(p["grupo"] != "poe1" for p in par[1]), par[0].casefold())):
                 por_espaco = defaultdict(list)
+                precos = {}
                 for p in pecas:
+                    oferta = p["oferta_conjunto"]
+                    if oferta:
+                        precos[oferta["produto"]] = compra(oferta)
+                    if not p["pacote"]:
+                        precos[p["produto"]] = compra(p)
                     por_espaco[p["categoria"]].append(f'[{p["nome_pt"] or p["nome_en"]}]({p["url_poe2"]}) '
                                                      f'({links_globais(p)})')
                 links = "<br>".join(" · ".join(por_espaco[c]) for c in ESPACOS if c in por_espaco)
-                origens = " · ".join(sorted({historico(p) for p in pecas}))
+                compras = "<br>".join(f"{nome}<br>{link}" for nome, link in sorted(precos.items()))
                 motivos = " ".join(dict.fromkeys(p["motivo"] for p in pecas))
-                secoes.append(f"| **{conjunto}** | {links} | {motivos} | {origens} |")
+                secoes.append(f"| **{conjunto}** | {compras} | {links} | {motivos} |")
         if avulsos:
             secoes.extend(["", "### Peças, efeitos e outros cosméticos", "",
-                           "| Categoria | Cosmético | Afinidade | Histórico | PoE 2 global |", "| --- | --- | --- | --- | --- |"])
+                           "| Categoria | Cosmético | Comprar em pontos | Afinidade | PoE 2 global |", "| --- | --- | --- | --- | --- |"])
             for p in sorted(avulsos, key=lambda i: (i["grupo"] != "poe1", i["categoria"],
                                                     i["nome_en"], i.get("variante", ""))):
                 nome = p["nome_pt"] or p["nome_en"]
-                variante = f' · {p["variante"]}' if p.get("variante") else ""
-                secoes.append(f'| {p["categoria"]} | [{nome}]({p["url_poe2"]})<br>{p["nome_en"]}{variante} '
-                              f'| {p["motivo"]} | {historico(p)} | {links_globais(p)} |')
+                oferta = compra(p)
+                if p["pacote"]:
+                    oferta += f'<br>Pacote {p["produto"]}'
+                modelo = p["nome_en"] if p["pacote"] else p["produto"]
+                secoes.append(f'| {p["categoria"]} | [{nome}]({p["url_poe2"]})<br>{modelo} '
+                              f'| {oferta} | {p["motivo"]} | {links_globais(p)} |')
     (pasta / "monge.md").write_text("\n".join(pagina + secoes) + "\n", encoding="utf-8")

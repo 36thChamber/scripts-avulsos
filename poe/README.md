@@ -2,9 +2,9 @@
 
 [Consultar o índice por origem e categoria](lista/README.md) · [Baixar a tabela completa em CSV](lista/cosmeticos.csv)
 
-[Cosméticos para o Monge no servidor global](lista/monge.md) reúne armaduras, armas, efeitos, mascotes e objetos de refúgio com uso confirmado no PoE 2 global. Cada entrada indica o motivo da escolha e a fonte da confirmação. O [CSV do Monge](lista/monge.csv) permite filtrar por estilo, conjunto, categoria e histórico.
+[Cosméticos para o Monge](lista/monge.md) reúne apenas visuais com uso confirmado no PoE 2 global e oferta ativa em pontos na data indicada. Cada preço abre a loja oficial. No PC, use a mesma subconta e selecione o modelo indicado quando houver variantes. O [CSV do Monge](lista/monge.csv) repete o preço integral do pacote em cada peça incluída.
 
-A confirmação vem da loja global do PoE 2, de um anúncio de lançamento, de notas que habilitam o cosmético ou de uso documentado no jogo. Os links por peça permitem conferir itens de pacotes e recompensas de eventos encerrados. A disponibilidade para novas compras pode mudar. Para aparências de arma, a categoria *Quarterstaves* identifica os visuais aplicáveis ao bastão do Monge. [Loja global](https://pathofexile2.com/shop) · [Visuais de bastão](https://poe.fashion/cosmetics-wiki/weapon-skin?for=quarterstaves)
+Para atualizar só os preços e a seleção, execute `python -B poe/gerar_lista.py --precos-monge` na raiz do repositório. O processo completo também executa essa etapa. O módulo `lojas_monge.py` consulta por HTTPS os catálogos oficiais de microtransações (`game=poe1` e `game=poe2`), cruza as ofertas com `poe/lista/cosmeticos.csv` e as confirmações de uso em `monge.py` e gera `monge.md` e `monge.csv` em `poe/lista`. A seleção prioriza o menor preço encontrado e, em caso de empate, a loja do PoE 2. A disponibilidade pode mudar após a consulta.
 
 Na [lista principal de conjuntos](lista/poe1.md#conjuntos-de-armadura), cada linha mostra o elmo, o peitoral, as luvas e as botas da mesma armadura. As alternativas disponíveis aparecem juntas no respectivo espaço. As outras listas usam a mesma apresentação. Cada peça tem um link para sua ficha no PoE 2. O CSV mantém os nomes em português e inglês, as fichas dos dois jogos e a coluna **Conjunto de armadura** para filtrar as peças.
 

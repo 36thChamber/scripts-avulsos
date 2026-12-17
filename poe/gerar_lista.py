@@ -282,5 +282,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--saida", type=Path, default=Path(__file__).resolve().parent / "lista",
                         help="Pasta destinada ao CSV e às listas Markdown.")
+    parser.add_argument("--precos-monge", action="store_true", help="Atualiza as ofertas usando o catálogo local.")
     argumentos = parser.parse_args()
-    escrever(argumentos.saida, coletar(), date.today())
+    if argumentos.precos_monge:
+        # A atualização de preços só depende do catálogo salvo e das duas lojas.
+        grupos = {titulo: chave for chave, titulo in GRUPOS.items()}
+        with (argumentos.saida / "cosmeticos.csv").open(encoding="utf-8-sig", newline="") as arquivo:
+            linhas = [{k: registro[coluna] for k, coluna in CAMPOS.items()} for registro in csv.DictReader(arquivo)]
+        for item in linhas:
+            item["grupo"] = grupos[item["lista"]]
+        escrever_monge(argumentos.saida, linhas, date.today(), CAMPOS)
+    else:
+        escrever(argumentos.saida, coletar(), date.today())
