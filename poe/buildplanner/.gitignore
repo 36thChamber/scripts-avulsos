@@ -1,0 +1,5 @@
+# Exportações do jogador, árvore de terceiros e cache do Python ficam locais.
+*.zip
+*.build
+tree.json
+__pycache__/

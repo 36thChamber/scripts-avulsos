@@ -6,3 +6,4 @@ Repositório pessoal para consultas, scripts e utilitários sem outro projeto as
 - [Publicação e conferência no GitHub](github/README.md) — distribui uma diretriz e verifica os arquivos publicados.
 - [Cosméticos compartilhados entre Path of Exile 1 e 2](poe/lista/README.md) — nomes em português e inglês, histórico por item e fichas dos dois jogos. [Como reproduzir a consulta](poe/README.md).
 - [Busca de equipamentos no Trade do PoE 2](poe/trade2/README.md) — prepara links por atributos e preço sem acessar a rede e inclui consulta pontual para uso autorizado.
+- [Guia do Monge para o Build Planner do PoE 2](poe/buildplanner/README.md) — confere a árvore da troca para Whirling Assault e cria um arquivo local com dicas em português.
