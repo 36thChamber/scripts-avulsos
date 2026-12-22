@@ -2,6 +2,24 @@
 
 ## Consultas salvas
 
+### Peitorais com resistências elementais
+
+Abra uma das buscas abaixo em um navegador com internet. O Trade de Conquerors of Wraeclast pode pedir login. Todas buscam **Body Armour** com pelo menos **+48 de Spirit** e exibem os anúncios disponíveis ao abrir o link. As consultas não compram itens nem contatam vendedores.
+
+| Busca | Evasão / ES mínimos | Fogo / frio / raio mínimos | Modalidade |
+|---|---:|---|---|
+| [Até o nível 72][nivel-72] | 1.200 / 360 | 20% / 1% / 19% | Imediata ou presencial |
+| [Até o nível 73][nivel-73] | 1.295 / 389 | 20% / 1% / 19% | Imediata |
+| [Com +21 de Destreza][destreza] | 1.200 / 360 | 22% / livre / 19% | Imediata |
+| [Fogo e raio][fogo-raio] | 1.200 / 360 | 22% / livre / 19% | Imediata ou presencial |
+
+O [arquivo com as quatro consultas](peitorais-defesa.json) guarda os filtros de cada link. Os mínimos individuais garantem que uma resistência alta não esconda outra baixa. As duas primeiras buscas pressupõem 55% de fogo, 74% de frio e 56% de raio depois de retirar as peças antigas. Para outro conjunto, subtraia cada resistência remanescente do limite desejado e edite o mínimo correspondente em **Stat Filters**. Confira os requisitos de atributos e os valores atuais de evasão e ES na peça, pois o Trade pode projetá-los com qualidade máxima.
+
+[nivel-72]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2R3Y6CMBCF32WuG4JoRPsqG0MqHXCS0mI7EA3pu5tComx2pTf9OZ3vdE4nCKx4CCAncD2TsyBBjYqMuhqEKGY9gPyZgJ89JtVqENCQYfSLQBok9AEH7bJlqtixMlVDHiuPgQIrWyMIGJUZMJl1ZEEWeRSgKSQvDbJRJmAUG0BD7Y0t2XaLujvHNwQfvaGaOEttVPvzaVcc8rI8_ik6nOKmc-2M3jT9p5NLvKyCWgKsVvvVslaMrfPP3__gOzf4rL5hYIgxCsD7QH2Hlr9gcPw8qMhTuhjeJ_tjPkM83r-Um9HMt9UDZFnENF7tBJ9_IQIAAA
+[nivel-73]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2RYY-DIAyG_0s_E7Pp7lT-ymUxDKtrguCgmC2G_35xJjsvd5MvhZb3eWmZIbDiGEDO4EYmZ0FCQB29uhiEJJ71APJrBn6MCBKUbUFAR4bRrwVqQcIYMLYuW0PDjpVpOvLYeAwUWFmNIGBSJuJiNpAFmR-SgJbC4tWC7JQJmMQO0FB_ZUu236Me6_SC4H00pImzpY2mqKtjfjqU5ecf0alKu87amXbX9J9Ozum8GdQ6wGZz3my1Yuydf_z6B-UHF32mrxgYUkoC8BZpHNDyGwxOPw_K649FEV6ZoqqfEI-3N3IzmedtdQdZFmlZ3_T5WL0hAgAA
+[destreza]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn1QW2rDMBC8y34LYzshD12lBKHKG2dBllRpFWKM7l4cQ-IS6v3ZFzPDzASJNecEcgIfmLwDCQlNjvrbIhTx_CeQXxPwGBAkaNeBgCtZxrg8qAMJIWHufLU0xZ61VVeKqCImSqydQRBw1zbjLDaQA9m2pYgNvKX-xo5cv0XSnLdJOnwwRuLxU755I_ERLBniavardudT0-7r4_HwAdqfSrmUyyqBJRm12lej0Yy9j-OfgHUcfI6VuWFiKKUIwJ9MYUDH_9Dg_e23resZkV6X3aEuc_0Cjian3M0BAAA
+[fogo-raio]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn1Q22rDMAz9Fz2bkKalF__KKMZL1FTg2J4th5Wgfx9eYM0Yq150OZyjIy2Q2XLJoBcIkSl40GBnS86-OwRR33gG_bYAPyJW1A-g4EaOMa0ADaAhZixDaNZkOLB15kYJTcJMma3vERTM1hWsyybyoLtORL3gOxrv7MmPr0R2l6cIfkZHPXFTXZv95bzrDu3pdPxDOpxFrnLd3LHeZzb9puwt4xjS4_eb0hRKavo7ZgYRUYAfheKEnv-Rwfnpumvbysg_k_2xlRpfZwZkrJMBAAA
+
 ### Peitoral híbrido com Spirit
 
 [Abrir no Trade do PoE 2 — 1.000 de evasão, 300 de escudo de energia e +48 de Spirit](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWOzQ6CMBCE32XOjSlKBPsqxpAKi25SfqQLkZC-u6kkBA_uaXcnM98s8GJl9DALul64a2FgJ8vO3h0hqK_uYa4LZO4pqm0FhZqd0LAKXMGA3r3jkuUQDcXpkifHVGfZGQqTdSNFQsMtTJoHhYp9BFQwtXWewi3cdpkrq9jdu7W0Qo9umH8rD003DofySV4QQlCg18h9Q638iaFpa5RoraPDb5-T1iHOB4A9L0sfAQAA)
