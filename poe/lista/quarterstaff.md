@@ -1,14 +1,18 @@
 # Quarterstaff no PoE 2
 
-As 19 skins da seleção de 22/12/2026. As prévias vêm da loja da Grinding Gear Games. Clique no nome para ver o vídeo. Só os dois Breachlord têm o tipo de arma confirmado na própria imagem do produto.
+**Só as duas primeiras imagens mostram um Quarterstaff identificado com segurança.** Staff e Quarterstaff são tipos diferentes. As outras 17 imagens da loja ilustram a coleção e podem mostrar outra arma. Clique no nome para abrir o vídeo geral da skin ou da caixa.
 
-## Bastões confirmados
+Em 22/12/2026, as 19 skins constavam no filtro específico de Quarterstaves. A loja do PoE 2 identifica 12 delas como compatíveis, incluindo as seis das caixas. Para as sete vendidas apenas na loja do PoE 1, a compatibilidade se baseia no catálogo comunitário de Quarterstaves.
+
+## Quarterstaff confirmado na imagem
 
 | Prévia | Prévia |
 |---|---|
 | [**Breachlord's Knight Quarterstaff**](https://www.youtube.com/watch?v=UZsAx6k9PFw)<br>![Prévia da loja](https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1Nob3AvaXRlbS9pdGVtLWVmZmVjdHMvQnJlYWNobG9yZHNLbmlnaHRRdWFydGVyc3RhZmYiLCJyZWFsbSI6InBvZTIifV0/f5953a1184/BreachlordsKnightQuarterstaff.webp) | [**Breachlord's Crusader Quarterstaff**](https://www.youtube.com/watch?v=UZsAx6k9PFw)<br>![Prévia da loja](https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1Nob3AvaXRlbS9pdGVtLWVmZmVjdHMvQnJlYWNobG9yZHNDcnVzYWRlclF1YXJ0ZXJzdGFmZiIsInJlYWxtIjoicG9lMiJ9XQ/e0d2b1117a/BreachlordsCrusaderQuarterstaff.webp) |
 
-## Bastões em prévias de skins para várias armas • Djinn mostra o bastão no centro, Verdant em primeiro plano
+## Djinn e Verdant • modelo de Quarterstaff sem confirmação visual
+
+A descrição de Djinn inclui Quarterstaff. Verdant tem a etiqueta PoE2QuarterstaffSkin e aceita tanto Staff quanto Quarterstaff. A foto de Verdant não permite distinguir os dois.
 
 | Prévia | Prévia |
 |---|---|
