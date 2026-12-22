@@ -2,6 +2,16 @@
 
 ## Consultas salvas
 
+### Peitoral híbrido com Spirit
+
+[Abrir no Trade do PoE 2 — 1.000 de evasão, 300 de escudo de energia e +48 de Spirit](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWOzQ6CMBCE32XOjSlKBPsqxpAKi25SfqQLkZC-u6kkBA_uaXcnM98s8GJl9DALul64a2FgJ8vO3h0hqK_uYa4LZO4pqm0FhZqd0LAKXMGA3r3jkuUQDcXpkifHVGfZGQqTdSNFQsMtTJoHhYp9BFQwtXWewi3cdpkrq9jdu7W0Qo9umH8rD003DofySV4QQlCg18h9Q638iaFpa5RoraPDb5-T1iHOB4A9L0sfAQAA)
+
+Abra o link em um navegador com internet e entre na sua conta se o Trade solicitar. A consulta mostra peitorais disponíveis para compra imediata ou negociação presencial em Conquerors of Wraeclast, com a ordenação padrão por menor preço. Não há limite de preço, nível ou raridade. Abrir a consulta não realiza compras nem envia mensagens.
+
+O [JSON dos filtros](peitoral-ev-es-spirit.json) registra os parâmetros que o site gravou no link. Para reproduzir ou ajustar a consulta, escolha **Body Armour** em **Item Category**. Em **Equipment Filters**, use os mínimos de 1.000 para **Evasion** e 300 para **Energy Shield**. O Trade calcula ambos com qualidade máxima, então confira a qualidade atual da peça. Em **Stat Filters**, use o modificador explícito **# to Spirit** com mínimo 48 para contar o bônus concedido pelo peitoral. Clique em **Search** para atualizar as ofertas.
+
+### Monge do PoB 305b6
+
 [Metas de compra do Monge de Whirling Assault](whirling-assault.md) reúne as buscas de equipamentos e joias do [PoB 305b6](https://poe.ninja/poe2/pob/305b6). Abra a lista e clique no nome ou nos atributos da peça. Basta um navegador com internet. Os links contêm a liga Conquerors of Wraeclast, o nome do item e os filtros indicados em cada linha. O Trade exibe os anúncios disponíveis quando a busca é aberta. A lista mantém os preços de referência de 22/12/2026. Os links não fazem compras nem enviam mensagens. Para acompanhar as aquisições, marque as caixas em uma cópia pessoal.
 
 ## Utilitário de busca

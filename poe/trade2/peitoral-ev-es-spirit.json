@@ -1,0 +1,22 @@
+{
+  "status": { "option": "available" },
+  "stats": [
+    {
+      "type": "and",
+      "filters": [
+        { "id": "explicit.stat_3981240776", "value": { "min": 48 }, "disabled": false }
+      ]
+    }
+  ],
+  "filters": {
+    "type_filters": {
+      "filters": { "category": { "option": "armour.chest" } }
+    },
+    "equipment_filters": {
+      "filters": {
+        "ev": { "min": 1000 },
+        "es": { "min": 300 }
+      }
+    }
+  }
+}
