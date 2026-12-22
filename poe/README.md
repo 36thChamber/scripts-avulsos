@@ -1,5 +1,7 @@
 # Cosméticos de Path of Exile 1 em Path of Exile 2
 
+[Galeria de Quarterstaff](lista/quarterstaff.md) reúne as prévias oficiais e os vídeos de 19 skins. A página é estática e requer internet para exibir as imagens da loja.
+
 [Ofertas para todas as classes](lista/compras.md) · [Preços em CSV](lista/compras.csv)
 
 Execute `python -B poe/compras.py` na raiz com Python 3.11 e acesso HTTPS. O script cruza `lista/cosmeticos.csv` com os indicadores de ambos os jogos do poe.fashion, as confirmações locais em `monge_global_*.json` e as lojas oficiais. Aceita ofertas pessoais ativas em pontos, avulsas ou em pacotes de armadura, com confirmação de uso global. Uma oferta na loja do PoE 2 ou uma etiqueta PoE2 da loja também confirma o uso. A execução substitui `lista/compras.md` e `lista/compras.csv`. O CSV repete o preço do pacote por peça quando não há venda individual. A página agrupa conjuntos e exibe apenas links de loja.
