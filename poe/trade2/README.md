@@ -1,5 +1,11 @@
 # Busca de equipamentos no Trade do PoE 2
 
+## Consultas salvas
+
+[Metas de compra do Monge de Whirling Assault](whirling-assault.md) reúne as buscas de equipamentos e joias do [PoB 305b6](https://poe.ninja/poe2/pob/305b6). Abra a lista e clique no nome ou nos atributos da peça. Basta um navegador com internet. Os links contêm a liga Conquerors of Wraeclast, o nome do item e os filtros indicados em cada linha. O Trade exibe os anúncios disponíveis quando a busca é aberta. A lista mantém os preços de referência de 22/12/2026. Os links não fazem compras nem enviam mensagens. Para acompanhar as aquisições, marque as caixas em uma cópia pessoal.
+
+## Utilitário de busca
+
 [consultar.py](consultar.py) prepara uma pesquisa de itens por liga, nome, base, categoria, atributos e preço. Roda no terminal com **Python 3.11 ou superior**, usando apenas a biblioteca padrão. Dispensa a instalação do PoE Upgrade Checker, MCP, navegador automatizado, senha, cookie e `.env`.
 
 **Por padrão, o script só monta um link localmente.** Ele imprime o link e termina. Você decide quando abri-lo no site oficial. O script não controla o mouse, envia teclas, lê a área de transferência ou abre janelas sobre o jogo.
