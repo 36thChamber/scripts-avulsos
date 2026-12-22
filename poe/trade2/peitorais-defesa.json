@@ -1,4 +1,67 @@
 {
+  "vida-72": {
+    "status": { "option": "securable" },
+    "stats": [
+      {
+        "type": "and",
+        "filters": [
+          { "id": "pseudo.pseudo_total_fire_resistance", "value": { "min": 20 } },
+          { "id": "pseudo.pseudo_total_lightning_resistance", "value": { "min": 19 } },
+          { "id": "pseudo.pseudo_total_cold_resistance", "value": { "min": 1 } },
+          { "id": "explicit.stat_3299347043", "value": { "min": 100 }, "disabled": false }
+        ]
+      }
+    ],
+    "filters": {
+      "type_filters": {
+        "filters": {
+          "category": { "option": "armour.chest" }
+        }
+      },
+      "equipment_filters": {
+        "filters": {
+          "ev": { "min": 850 },
+          "es": { "min": 250 }
+        }
+      },
+      "req_filters": {
+        "filters": {
+          "lvl": { "max": 72 }
+        }
+      }
+    }
+  },
+  "defesas-72": {
+    "status": { "option": "securable" },
+    "stats": [
+      {
+        "type": "and",
+        "filters": [
+          { "id": "pseudo.pseudo_total_fire_resistance", "value": { "min": 20 } },
+          { "id": "pseudo.pseudo_total_lightning_resistance", "value": { "min": 19 } },
+          { "id": "pseudo.pseudo_total_cold_resistance", "value": { "min": 1 } }
+        ]
+      }
+    ],
+    "filters": {
+      "type_filters": {
+        "filters": {
+          "category": { "option": "armour.chest" }
+        }
+      },
+      "equipment_filters": {
+        "filters": {
+          "ev": { "min": 1000 },
+          "es": { "min": 300 }
+        }
+      },
+      "req_filters": {
+        "filters": {
+          "lvl": { "max": 72 }
+        }
+      }
+    }
+  },
   "nivel-72": {
     "status": { "option": "available" },
     "stats": [

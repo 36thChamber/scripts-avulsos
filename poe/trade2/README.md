@@ -4,7 +4,14 @@
 
 ### Peitorais com resistências elementais
 
-Abra uma das buscas abaixo em um navegador com internet. O Trade de Conquerors of Wraeclast pode pedir login. Todas buscam **Body Armour** com pelo menos **+48 de Spirit** e exibem os anúncios disponíveis ao abrir o link. As consultas não compram itens nem contatam vendedores.
+Abra uma das buscas abaixo em um navegador com internet. O Trade de Conquerors of Wraeclast pode pedir login. As consultas exibem os anúncios de **Body Armour** disponíveis ao abrir o link. Não compram itens nem contatam vendedores.
+
+Para o nível 72, há duas buscas de compra imediata sem exigência de Spirit. Ambas pedem 20% de resistência a fogo, 1% a frio e 19% a raio. A [busca com vida][vida-72] exige pelo menos 100 de vida explícita, 850 de evasão e 250 de ES. A [busca focada em defesa][defesas-72] eleva os mínimos para 1.000 de evasão e 300 de ES e deixa a vida em aberto. Confira a qualidade e os requisitos do item antes de decidir.
+
+[vida-72]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2Q0YrDIBBF_2WeJWSTlm78laUEVyfpgNFUx9AS_PclCWyzLI0vKuO5M54ZIitOEeQMfmTyDiRE1Cmob4uQxVqPIL9m4OeIIEE5AwI6soxhK5ABCWPEZHyxbS17VrbtKGAbMFJk5TSCgEnZhEuzgRzIqsxZHPCW-hs7cv1RyEdzHKK9NYf8C8fHaEkTF8un27pqmvp0KU_1f6YsswBDcbFkQHbKRszXfN2J2YS1u_vuqBVj78Pzj3cVBp9CoW8YGXLOAvCeaBzQ8ZsYnH5H-jwvI2F8yT2Xa0bA-xvaTnZ9rR4gL1Ve1g91I4AMEAIAAA
+[defesas-72]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn1Qy4rDMAz8lzmb4nYPZf0rpQSvo6YGx05tObQE_XtJArvZQ6OLHqOZQZpQ2HItMBPSwD5FGBRyNdufQBC14AXmMoFfA8HAxhYKNx-Y8gr4FgZDodqmw5oaTmxDc_OZmkzFF7bRERRGGyrNZr2PMCctonb4wXd3jj52eyLH730Rl0K7yxe5ynVz0Xpps-k3pbNMXcqvfw-zuU81H9ydCkNEFOhR_dBT5A8yNP75a61nRvmdfGm9iGR6fKCHMSzb9glzPskcb-RF9l_KAQAA
+
+As quatro opções a seguir incluem pelo menos **+48 de Spirit**.
 
 | Busca | Evasão / ES mínimos | Fogo / frio / raio mínimos | Modalidade |
 |---|---:|---|---|
@@ -13,7 +20,7 @@ Abra uma das buscas abaixo em um navegador com internet. O Trade de Conquerors o
 | [Com +21 de Destreza][destreza] | 1.200 / 360 | 22% / livre / 19% | Imediata |
 | [Fogo e raio][fogo-raio] | 1.200 / 360 | 22% / livre / 19% | Imediata ou presencial |
 
-O [arquivo com as quatro consultas](peitorais-defesa.json) guarda os filtros de cada link. Os mínimos individuais garantem que uma resistência alta não esconda outra baixa. As duas primeiras buscas pressupõem 55% de fogo, 74% de frio e 56% de raio depois de retirar as peças antigas. Para outro conjunto, subtraia cada resistência remanescente do limite desejado e edite o mínimo correspondente em **Stat Filters**. Confira os requisitos de atributos e os valores atuais de evasão e ES na peça, pois o Trade pode projetá-los com qualidade máxima.
+O [arquivo de consultas](peitorais-defesa.json) guarda os filtros de cada link. Os mínimos individuais garantem que uma resistência alta não esconda outra baixa. As buscas por nível pressupõem 55% de fogo, 74% de frio e 56% de raio depois de retirar as peças antigas. Para outro conjunto, subtraia cada resistência remanescente do limite desejado e edite o mínimo correspondente em **Stat Filters**. Confira os requisitos de atributos e os valores atuais de evasão e ES na peça, pois o Trade pode projetá-los com qualidade máxima.
 
 [nivel-72]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2R3Y6CMBCF32WuG4JoRPsqG0MqHXCS0mI7EA3pu5tComx2pTf9OZ3vdE4nCKx4CCAncD2TsyBBjYqMuhqEKGY9gPyZgJ89JtVqENCQYfSLQBok9AEH7bJlqtixMlVDHiuPgQIrWyMIGJUZMJl1ZEEWeRSgKSQvDbJRJmAUG0BD7Y0t2XaLujvHNwQfvaGaOEttVPvzaVcc8rI8_ik6nOKmc-2M3jT9p5NLvKyCWgKsVvvVslaMrfPP3__gOzf4rL5hYIgxCsD7QH2Hlr9gcPw8qMhTuhjeJ_tjPkM83r-Um9HMt9UDZFnENF7tBJ9_IQIAAA
 [nivel-73]: https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2RYY-DIAyG_0s_E7Pp7lT-ymUxDKtrguCgmC2G_35xJjsvd5MvhZb3eWmZIbDiGEDO4EYmZ0FCQB29uhiEJJ71APJrBn6MCBKUbUFAR4bRrwVqQcIYMLYuW0PDjpVpOvLYeAwUWFmNIGBSJuJiNpAFmR-SgJbC4tWC7JQJmMQO0FB_ZUu236Me6_SC4H00pImzpY2mqKtjfjqU5ecf0alKu87amXbX9J9Ozum8GdQ6wGZz3my1Yuydf_z6B-UHF32mrxgYUkoC8BZpHNDyGwxOPw_K649FEV6ZoqqfEI-3N3IzmedtdQdZFmlZ3_T5WL0hAgAA
