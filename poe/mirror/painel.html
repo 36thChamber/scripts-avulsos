@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Meta de 1 Mirror · Path of Exile 2</title>
+  <style>
+    :root {
+      --fundo: #101619; --bloco: #182125; --campo: #10181c; --linha: #344248;
+      --texto: #f3f1e9; --suave: #b3c2c6; --ouro: #f5cb85; --verde: #87ddc2; --erro: #ffac9e;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: var(--fundo); color: var(--texto);
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    main { max-width: 1190px; padding: 32px 28px 42px; margin: auto }
+    header, .linha, .botoes, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+    header, .linha { justify-content: space-between }
+    header { margin-bottom: 17px }
+    nav { padding: 12px 0; border-block: 1px solid var(--linha); gap: 8px 24px }
+    nav a { color: var(--suave); font-weight: 600; text-decoration: none }
+    nav a:hover, button:hover { color: var(--ouro); border-color: var(--ouro) }
+    button, input { font: inherit; color: inherit; min-width: 0 }
+    button {
+      padding: 9px 14px; background: transparent; border: 1px solid #52666b; border-radius: 8px;
+      font-size: .91rem; font-weight: 600; cursor: pointer;
+    }
+    button:disabled { color: var(--suave); opacity: .6; cursor: default; border-color: var(--linha) }
+    :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px }
+    h1, h2, h3, p { margin: 0 }
+    h1, h2 { font-weight: 500; line-height: 1.16; font-family: Georgia, serif }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); margin: 4px 0 }
+    h2 { font-size: 1.65rem; margin-bottom: 8px }
+    h3 { font-size: 1.02rem; font-weight: 600; color: var(--suave) }
+    p, small, footer { color: var(--suave) }
+    p, nav, footer { font-size: .92rem }
+    small { display: block; font-size: .83rem }
+    .rotulo { text-transform: uppercase; color: var(--ouro); letter-spacing: .14em; font-size: .73rem; font-weight: 700 }
+    .botoes { justify-content: end; gap: 8px }
+    #estado { margin-top: 6px; text-align: right }
+    section { margin-top: 24px; scroll-margin-top: 10px }
+    .dupla, .tripla, .campos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .tripla { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    .bloco { border: 1px solid var(--linha); border-radius: 14px; padding: 22px; background: var(--bloco); min-width: 0 }
+    .resumo { margin-top: 16px; border-top: 3px solid var(--ouro) }
+    .resumo.livre { border-color: var(--verde) }
+    .resumo output, .grande { display: block; font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 600; line-height: 1.35; margin: 8px 0 }
+    output, strong { overflow-wrap: anywhere }
+    .dourado { color: var(--ouro) }
+    .verde, .positivo { color: var(--verde) }
+    .negativo, .aviso { color: var(--erro) }
+    .valor { font-weight: 650; color: var(--texto) }
+    .barra { height: 8px; border-radius: 8px; background: var(--linha); margin: 6px 0 10px; overflow: hidden }
+    .barra div { height: 100%; background: var(--ouro); border-radius: inherit }
+    .livre .barra div { background: var(--verde) }
+    .campos { gap: 12px 16px; margin: 16px 0 12px; align-items: end }
+    .cotacao { margin: 0; grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)); align-items: center }
+    .cotacao p { margin-top: 4px }
+    label { min-width: 0; display: block; font-size: .89rem; color: var(--suave) }
+    input {
+      display: block; margin-top: 6px; width: 100%; border: 1px solid #45595f; border-radius: 7px;
+      padding: 9px 11px; color: var(--texto); font-size: 1rem; font-weight: 550; background: var(--campo);
+    }
+    input[aria-invalid="true"] { border-color: var(--erro) }
+    .aviso { font-size: .88rem; margin-top: 12px; font-weight: 600 }
+    .aviso:empty { display: none }
+    .dados { display: grid; gap: 8px; margin: 16px 0 12px; padding-top: 14px; border-top: 1px solid var(--linha) }
+    .dados .linha { gap: 3px 12px; color: var(--suave); font-size: .92rem }
+    .dados output { font-weight: 650; font-size: 1rem }
+    .explica { margin-top: 12px }
+    #lotes { margin-top: 16px }
+    .lote button { margin-top: 4px; width: 100% }
+    #comparacao, #sinal { color: var(--texto); margin-top: 12px }
+    #comparacao { border-left: 3px solid var(--verde); padding-left: 12px }
+    footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linha) }
+    @media (max-width: 960px) {
+      .tripla { grid-template-columns: 1fr }
+      .lote .campos { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+      .lote button { width: auto }
+      .cotacao { grid-template-columns: 1fr 1fr }
+      .cotacao > div { grid-column: 1 / -1 }
+    }
+    @media (max-width: 760px) {
+      main { padding: 22px 15px }
+      #estado { text-align: left }
+      .botoes { justify-content: start }
+      .dupla { grid-template-columns: 1fr; gap: 12px }
+      .resumo.livre { margin-top: 0 }
+      .bloco { padding: 16px }
+      .lote .campos { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .campos { column-gap: 12px }
+      nav { gap: 8px 16px }
+    }
+    @media (max-width: 360px) {
+      .campos, .lote .campos { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="rotulo">Path of Exile 2 · Trade</div>
+      <h1>Meta de 1 Mirror</h1>
+      <p>Quanto você já tem e quanto falta para comprar sem desmontar a build?</p>
+    </div>
+    <div>
+      <div class="botoes">
+        <button id="restaurar">Restaurar exemplo</button>
+        <button id="limpar">Limpar dados</button>
+      </div>
+      <small id="estado" role="status"></small>
+    </div>
+  </header>
+  <nav aria-label="Seções do painel">
+    <a href="#cotacoes">Cotação</a><a href="#saldos">Patrimônio</a>
+    <a href="#ritmo">Prazo</a><a href="#sessoes">Pausas e mapas</a><a href="#farm">Farm</a><a href="#craft">Craft</a>
+  </nav>
+  <noscript>Habilite o JavaScript neste arquivo para calcular as metas.</noscript>
+
+  <section id="cotacoes" class="bloco">
+    <div class="campos cotacao">
+      <div>
+        <h2>Cotação manual</h2>
+        <p>Exemplo de 23/12/2026 · Conquerors of Wraeclast SC. Atualize os dois preços na Currency Exchange da sua liga.</p>
+      </div>
+      <label>Divine por 1 Mirror<input id="mirror" inputmode="decimal" value="2140"></label>
+      <label>Exalted por 1 Divine<input id="cambio" inputmode="decimal" value="310"></label>
+    </div>
+    <small class="explica">Digite sem separador de milhar, como 2140. Use vírgula ou ponto para decimais. Os saldos e rendimentos de exemplo são fictícios.</small>
+  </section>
+
+  <div class="dupla" aria-live="polite">
+    <article class="bloco resumo">
+      <h3>Patrimônio de liquidação</h3>
+      <div class="linha dourado"><output id="total"></output><strong id="pctTotal"></strong></div>
+      <div class="barra" aria-hidden="true"><div id="barraTotal"></div></div>
+      <p class="valor" id="faltaTotal"></p>
+      <p>Inclui equipamento, reserva e estoque com desconto.</p>
+    </article>
+    <article class="bloco resumo livre">
+      <h3>Caixa livre para a compra</h3>
+      <div class="linha verde"><output id="caixa"></output><strong id="pctCaixa"></strong></div>
+      <div class="barra" aria-hidden="true"><div id="barraCaixa"></div></div>
+      <p class="valor" id="faltaCompra"></p>
+      <p id="obsReserva">Preserva a reserva, o equipamento e o estoque incerto.</p>
+    </article>
+  </div>
+  <div class="dupla">
+    <section class="bloco" id="saldos">
+      <h2>Saldos e revenda</h2>
+      <p>Conte cada item uma vez. Use o preço que alguém pagaria agora.</p>
+      <div class="campos">
+        <label>Saldo em Divine<input id="div" inputmode="decimal" value="300"></label>
+        <label>Saldo em Exalted<input id="ex" inputmode="decimal" value="1550"></label>
+        <label>Outros líquidos em div<input id="liquidos" inputmode="decimal" value="75"></label>
+        <label>Equipamento em div<input id="equipamento" inputmode="decimal" value="160"></label>
+        <label>Estoque incerto em div<input id="estoque" inputmode="decimal" value="80"></label>
+        <label>Desconto no estoque (%)<input id="desconto" inputmode="decimal" value="50"></label>
+        <label>Reserva operacional em div<input id="reserva" inputmode="decimal" value="30"></label>
+      </div>
+      <small>Outros líquidos incluem moedas e materiais que você consegue vender já. A reserva sai desse saldo e banca os próximos mapas.</small>
+      <p id="erroSaldo" class="aviso" role="alert"></p>
+      <div class="dados">
+        <div class="linha">Líquidos antes da reserva<output id="bruto"></output></div>
+        <div class="linha">Estoque após desconto<output id="estoqueLiquido"></output></div>
+      </div>
+    </section>
+    <section class="bloco" id="ritmo">
+      <h2>Prazo de compra</h2>
+      <p>Use o lucro depois dos custos e das melhorias que ainda pretende pagar.</p>
+      <div class="campos">
+        <label>Horas ativas por semana<input id="horas" inputmode="decimal" value="10"></label>
+        <label>Lucro líquido em div/h<input id="taxa" inputmode="decimal" value="8"></label>
+        <label>Prazo desejado em semanas<input id="prazo" inputmode="decimal" value="12"></label>
+      </div>
+      <p class="aviso" id="erroPrazo" role="alert"></p>
+      <div class="dados">
+        <h3>Tempo estimado até a compra</h3>
+        <output id="semanas" class="grande verde"></output>
+        <div class="linha">Horas de jogo restantes<output id="horasRestantes"></output></div>
+        <div class="linha">Lucro necessário para o prazo<output id="metaHora"></output></div>
+      </div>
+      <p>Projeção com cotação e ritmo constantes. Recalcule ao fim de cada sessão. Confira também o custo em ouro antes de enviar a ordem.</p>
+    </section>
+  </div>
+
+  <section class="bloco" id="sessoes">
+    <h2>Quanto precisa sobrar por mapa?</h2>
+    <div class="dupla">
+      <div>
+        <p>Simule outra agenda com pausas. Inclua preparo e vendas no tempo ativo. Mantenha a mesma meta de compra e o mesmo prazo acima.</p>
+        <div class="campos">
+          <label>Sessões por semana<input id="vezes" inputmode="decimal" value="5"></label>
+          <label>Horas por sessão com pausas<input id="janela" inputmode="decimal" value="6"></label>
+          <label>Tempo ativo (%)<input id="ativo" inputmode="decimal" value="50"></label>
+          <label>Mapas concluídos por sessão<input id="mapas" inputmode="decimal" value="15"></label>
+        </div>
+        <button id="aplicar">Usar estas horas no prazo</button>
+        <p class="aviso" id="erroAgenda" role="alert"></p>
+      </div>
+      <div class="dados" aria-live="polite">
+        <h3>Ritmo necessário nesta agenda</h3>
+        <output id="porMapa" class="grande dourado"></output>
+        <div class="linha">Horas ativas por semana<output id="ativas"></output></div>
+        <div class="linha">Por hora ativa<output id="alvoAtivo"></output></div>
+        <div class="linha">Por sessão<output id="porSessao"></output></div>
+        <small>O alvo por mapa distribui toda a diferença pelos mapas concluídos. Inclua nas despesas as entradas perdidas. Se também obtiver renda de crafts ou comandantes, ela ajuda a cumprir o mesmo alvo.</small>
+      </div>
+    </div>
+  </section>
+  <section id="farm">
+    <h2>Comparar lotes de farm</h2>
+    <p>Some preparo, mapas, mortes, organização e vendas. Inclua o prêmio raro na receita e repita seu valor no campo do prêmio. Conte só o que já vendeu ou recebeu em moeda.</p>
+    <div id="lotes" class="tripla"></div>
+    <p id="comparacao" role="status"></p>
+    <small class="explica">Nos custos, inclua materiais consumidos pelo valor que renderiam se vendidos. Teste mais lotes antes de mudar de estratégia. Usar uma taxa copia o valor sem prêmio para a projeção, sem alterar os saldos.</small>
+  </section>
+
+  <section class="bloco" id="craft">
+    <h2>Vale a pena craftar?</h2>
+    <div class="dupla">
+      <div>
+        <p>Modele uma tentativa com dois resultados. Informe o que receberia pelas vendas, antes de descontar o custo da tentativa.</p>
+        <div class="campos">
+          <label>Custo com a base em div<input id="custoCraft" inputmode="decimal" value="5"></label>
+          <label>Venda no acerto em div<input id="acerto" inputmode="decimal" value="15"></label>
+          <label>Revenda no erro em div<input id="erro" inputmode="decimal" value="2"></label>
+          <label>Chance de acerto (%)<input id="chance" inputmode="decimal" value="20"></label>
+        </div>
+        <small>Inclua base e insumos mesmo quando vieram do seu farm. Se perder tudo no erro, use zero na revenda.</small>
+        <p id="erroCraft" class="aviso" role="alert"></p>
+      </div>
+      <div aria-live="polite">
+        <h3>Lucro médio por tentativa (EV)</h3>
+        <output class="grande" id="ev"></output>
+        <div class="dados">
+          <div class="linha">Chance mínima para não perder<output id="equilibrio"></output></div>
+        </div>
+        <p id="sinal"></p>
+        <small class="explica">EV = chance × venda no acerto + chance de erro × revenda no erro − custo. Um resultado médio positivo ainda permite sequências de perdas.</small>
+      </div>
+    </div>
+  </section>
+  <footer>Esta página funciona offline. Se o navegador permitir, os dados ficam só neste perfil e neste endereço. Mover o arquivo, navegar em modo privado ou limpar os dados do navegador pode apagar o histórico de preenchimento.</footer>
+</main>
+
+<script id="calculos">
+// Funções independentes da tela. Os valores monetários já estão em Divine,
+// exceto o saldo ex. Todos os percentuais entram e saem na escala 0 a 100.
+"use strict";
+function numero(texto) {
+  // Rejeita expoentes, frações incompletas, separadores mistos e campos vazios.
+  const s = String(texto).trim();
+  if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) return NaN;
+  const n = Number(s.replace(",", "."));
+  return Number.isFinite(n) ? n : NaN;
+}
+function validar(valores) {
+  for (const [nome, valor] of Object.entries(valores)) {
+    if (!Number.isFinite(valor) || valor < 0) throw new RangeError(nome);
+  }
+}
+function patrimonio({ mirror, cambio, div, ex, liquidos, equipamento, estoque, desconto, reserva }) {
+  validar({ mirror, cambio, div, ex, liquidos, equipamento, estoque, desconto, reserva });
+  if (!mirror || !cambio || desconto > 100) throw new RangeError("Cotação ou desconto inválido.");
+  const bruto = div + ex / cambio + liquidos;
+  const estoqueLiquido = estoque * (100 - desconto) / 100;
+  const total = bruto + equipamento + estoqueLiquido;
+  const caixa = Math.max(0, bruto - reserva);
+  // Uma reserva ainda incompleta também deve ser recomposta antes da compra.
+  const faltaReserva = Math.max(0, reserva - bruto);
+  return { bruto, estoqueLiquido, total, caixa, faltaReserva,
+    pctTotal: 100 * total / mirror, pctCaixa: 100 * caixa / mirror,
+    faltaTotal: Math.max(0, mirror - total), faltaCompra: Math.max(0, mirror - caixa) + faltaReserva };
+}
+function projecao({ faltaCompra, horas, taxa, prazo }) {
+  validar({ faltaCompra, horas, taxa, prazo });
+  if (horas > 168 || !prazo) throw new RangeError("Horas ou prazo inválidos.");
+  if (!faltaCompra) return { horasRestantes: 0, semanas: 0, metaHora: 0 };
+  // null distingue uma projeção indisponível de uma meta já concluída.
+  const horasRestantes = taxa ? faltaCompra / taxa : null;
+  return { horasRestantes, semanas: taxa && horas ? horasRestantes / horas : null,
+    metaHora: horas ? faltaCompra / (horas * prazo) : null };
+}
+// As pausas afetam o alvo por hora. Com o mesmo total de mapas concluídos,
+// o valor necessário em cada mapa independe do tempo que o jogo fica aberto.
+function agenda({ faltaCompra, cambio, prazo, vezes, janela, ativo, mapas }) {
+  validar({ faltaCompra, cambio, prazo, vezes, janela, ativo, mapas });
+  if (!cambio || !prazo || !vezes || !janela || janela > 24 || vezes * janela > 168 ||
+      !ativo || ativo > 100 || !mapas) throw new RangeError("Agenda inválida.");
+  const ativas = vezes * janela * ativo / 100;
+  const porSessao = faltaCompra / prazo / vezes;
+  return { ativas, porSessao, porMapa: porSessao * cambio / mapas, alvoAtivo: faltaCompra / prazo / ativas };
+}
+function lote({ minutos, receita, premio, custo }) {
+  validar({ minutos, receita, premio, custo });
+  if (!minutos || premio > receita) throw new RangeError("Duração ou prêmio inválido.");
+  const lucro = receita - custo;
+  // O prêmio já está incluído na receita. Os custos permanecem nos dois cenários.
+  const semPremio = lucro - premio;
+  return { lucro, semPremio, porHora: lucro * 60 / minutos, porHoraSemPremio: semPremio * 60 / minutos };
+}
+function craft({ custo, acerto, erro, chance }) {
+  validar({ custo, acerto, erro, chance });
+  if (chance > 100 || acerto < erro) throw new RangeError("Chance ou preços inválidos.");
+  // Um equilíbrio acima de 100% é impossível. null indica vendas de mesmo valor.
+  const equilibrio = acerto === erro ? null : 100 * (custo - erro) / (acerto - erro);
+  const ev = (chance * (acerto - custo) + (100 - chance) * (erro - custo)) / 100;
+  return { equilibrio, ev };
+}
+</script>
+
+<script>
+"use strict";
+// Os lotes de partida demonstram como um prêmio isolado pode inverter a classificação.
+const porId = id => document.getElementById(id);
+const exemplos = [
+  ["Expedition", 120, 27, 6, 5],
+  ["Ritual", 150, 39, 18, 9],
+  ["Breach", 90, 22, 3, 4]
+];
+const titulos = ["Tempo total (min)", "Receita (div)", "Prêmio raro (div)", "Custos (div)"];
+const chaves = ["minutos", "receita", "premio", "custo"];
+for (const [i, exemplo] of exemplos.entries()) {
+  const bloco = document.createElement("article");
+  bloco.className = "lote bloco";
+  // Somente os dados fixos acima entram no HTML. Nomes editados usam textContent.
+  bloco.innerHTML = `
+    <label>Lote ${i + 1}<input id="nome${i}" value="${exemplo[0]}" maxlength="36"></label>
+    <div class="campos">
+      ${titulos.map((titulo, j) => `<label>${titulo}<input id="${chaves[j]}${i}" inputmode="decimal" value="${exemplo[j + 1]}"></label>`).join("")}
+    </div>
+    <p class="aviso" id="erroLote${i}" role="alert"></p>
+    <div class="dados">
+      <div class="linha">Lucro do lote<output id="lucro${i}"></output></div>
+      <div class="linha">Com prêmio<output id="porHora${i}"></output></div>
+      <div class="linha">Sem prêmio<output id="semPremio${i}"></output></div>
+    </div>
+    <button id="usar${i}">Usar taxa sem prêmio</button>`;
+  porId("lotes").append(bloco);
+  porId("usar" + i).addEventListener("click", () => {
+    porId("taxa").value = porId("usar" + i).dataset.taxa;
+    atualizar();
+    salvar();
+    porId("taxa").focus();
+  });
+}
+
+const campos = Array.from(document.querySelectorAll("input"));
+const chaveLocal = "poe2.mirror.painel.v1";
+const formato = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+const fmt = n => {
+  if (n !== 0 && Math.abs(n) < 0.01) return n > 0 ? "< 0,01" : "> −0,01";
+  return formato.format(n);
+};
+function escrever(id, texto) { porId(id).textContent = texto; }
+function mostrar(id, n, unidade = "div", colorir = false) {
+  escrever(id, n == null ? "—" : fmt(n) + " " + unidade);
+  if (colorir) {
+    porId(id).classList.toggle("negativo", n < 0);
+    porId(id).classList.toggle("positivo", n > 0);
+  }
+}
+function invalido(id, aviso, texto) {
+  porId(id).setAttribute("aria-invalid", "true");
+  porId(id).setAttribute("aria-describedby", aviso);
+  if (!porId(aviso).textContent) escrever(aviso, texto);
+}
+function ler(ids, aviso, positivos = [], limites = {}) {
+  escrever(aviso, "");
+  const d = {};
+  for (const id of ids) {
+    const campo = porId(id);
+    const n = numero(campo.value);
+    campo.removeAttribute("aria-invalid");
+    campo.removeAttribute("aria-describedby");
+    const max = limites[id] ?? 1e12;
+    const nome = campo.parentElement.textContent.trim();
+    if (!Number.isFinite(n) || n > max || (n > 0 && n < 0.000001)) {
+      invalido(id, aviso, nome + " requer um número entre 0 e " + fmt(max) + ", com mínimo positivo de 0,000001.");
+    } else if (positivos.includes(id) && !n) {
+      invalido(id, aviso, nome + " deve ser maior que zero.");
+    }
+    d[id] = n;
+  }
+  return porId(aviso).textContent ? null : d;
+}
+
+function atualizar() {
+  const saldos = ler(["mirror", "cambio", "div", "ex", "liquidos", "equipamento", "estoque", "desconto", "reserva"],
+    "erroSaldo", ["mirror", "cambio"], { desconto: 100 });
+  const p = saldos && patrimonio(saldos);
+  for (const id of ["bruto", "estoqueLiquido", "total", "caixa"]) mostrar(id, p?.[id]);
+  for (const grupo of ["Total", "Caixa"]) {
+    const pct = p?.["pct" + grupo];
+    escrever("pct" + grupo, p ? fmt(pct) + "%" : "—");
+    porId("barra" + grupo).style.width = (p ? Math.min(100, pct) : 0) + "%";
+  }
+  for (const id of ["faltaTotal", "faltaCompra"]) {
+    escrever(id, !p ? "Confira os campos de saldo e cotação." : p[id] > 0 ?
+      "Faltam " + fmt(p[id]) + " div" : id === "faltaCompra" ? "Compra coberta em div" : "Patrimônio de 1 Mirror atingido");
+  }
+  escrever("obsReserva", p?.faltaReserva > 0 ? "A diferença inclui " + fmt(p.faltaReserva) +
+    " div para completar a reserva." : "Preserva a reserva, o equipamento e o estoque incerto.");
+
+  const ritmo = ler(["horas", "taxa", "prazo"], "erroPrazo", ["prazo"], { horas: 168 });
+  const tempo = p && ritmo && projecao({ ...ritmo, faltaCompra: p.faltaCompra });
+  mostrar("horasRestantes", tempo?.horasRestantes, "h");
+  mostrar("metaHora", tempo?.metaHora, "div/h");
+  escrever("semanas", !tempo ? "—" : tempo.semanas == null ? "Sem previsão" :
+    tempo.semanas === 0 ? "Meta alcançada" : fmt(tempo.semanas) + (tempo.semanas === 1 ? " semana" : " semanas"));
+  if (tempo && tempo.semanas == null) escrever("erroPrazo", "Para projetar a compra, informe horas e lucro por hora acima de zero.");
+
+  const roteiro = ler(["vezes", "janela", "ativo", "mapas"], "erroAgenda",
+    ["vezes", "janela", "ativo", "mapas"], { janela: 24, ativo: 100 });
+  let estimativa = null;
+  if (roteiro && roteiro.janela * roteiro.vezes > 168) {
+    invalido("vezes", "erroAgenda", "A agenda excede 168 horas na semana.");
+  } else if (roteiro && roteiro.janela * roteiro.vezes * roteiro.ativo / 100 < 0.000001) {
+    invalido("ativo", "erroAgenda", "Aumente o tempo ativo para simular esta agenda.");
+  } else if (roteiro && p && ritmo) {
+    estimativa = agenda({ ...roteiro, faltaCompra: p.faltaCompra, cambio: saldos.cambio, prazo: ritmo.prazo });
+  } else if (roteiro) {
+    escrever("erroAgenda", "Corrija a cotação, os saldos ou o prazo acima.");
+  }
+  mostrar("ativas", estimativa?.ativas, "h");
+  mostrar("porSessao", estimativa?.porSessao);
+  mostrar("porMapa", estimativa?.porMapa, "ex/mapa");
+  mostrar("alvoAtivo", estimativa?.alvoAtivo, "div/h");
+  porId("aplicar").disabled = !estimativa;
+  porId("aplicar").dataset.horas = estimativa ? Number(estimativa.ativas.toFixed(6)).toString().replace(".", ",") : "";
+
+  const taxas = [];
+  for (const i of exemplos.keys()) {
+    const aviso = "erroLote" + i;
+    const d = ler(chaves.map(k => k + i), aviso, ["minutos" + i]);
+    let r = null;
+    if (d && d["premio" + i] > d["receita" + i]) {
+      invalido("premio" + i, aviso, "O prêmio precisa estar incluído na receita e não pode ultrapassá-la.");
+    } else if (d) {
+      r = lote(Object.fromEntries(chaves.map(k => [k, d[k + i]])));
+      taxas.push({ nome: porId("nome" + i).value.trim() || "Lote " + (i + 1), taxa: r.porHoraSemPremio });
+    }
+    mostrar("lucro" + i, r?.lucro, "div", true);
+    mostrar("porHora" + i, r?.porHora, "div/h", true);
+    mostrar("semPremio" + i, r?.porHoraSemPremio, "div/h", true);
+    const botao = porId("usar" + i);
+    botao.disabled = !r || r.porHoraSemPremio < 0.000001 || r.porHoraSemPremio > 1e12;
+    botao.dataset.taxa = botao.disabled ? "" : Number(r.porHoraSemPremio.toFixed(6)).toString().replace(".", ",");
+  }
+  taxas.sort((a, b) => b.taxa - a.taxa);
+  escrever("comparacao", taxas.length < 2 ? "Preencha pelo menos dois lotes para comparar." :
+    "Lucro por hora sem prêmio, do maior para o menor — " +
+    taxas.map(t => t.nome + " (" + fmt(t.taxa) + " div/h)").join(" · "));
+
+  const c = ler(["custoCraft", "acerto", "erro", "chance"], "erroCraft", [], { chance: 100 });
+  if (c && c.acerto < c.erro) invalido("acerto", "erroCraft", "A venda no acerto deve ser igual ou superior à revenda no erro.");
+  const r = c && c.acerto >= c.erro && craft({ ...c, custo: c.custoCraft });
+  mostrar("ev", r?.ev, "div", true);
+  escrever("equilibrio", !r ? "—" : c.custoCraft <= c.erro ? "0%" :
+    c.custoCraft > c.acerto ? "Impossível" : fmt(r.equilibrio) + "%");
+  escrever("sinal", !r ? "" : r.ev < 0 ? "Pelos valores informados, o craft dá prejuízo em média." :
+    r.ev > 0 ? "Compare o ganho médio com o tempo de craft, o risco e o prazo de venda." :
+    "A média cobre apenas os custos. O tempo investido ainda precisa ser remunerado.");
+}
+
+// file:// pode impedir armazenamento local. A calculadora continua funcionando em memória.
+function salvar() {
+  try {
+    const dados = Object.fromEntries(campos.map(c => [c.id, c.value]));
+    localStorage.setItem(chaveLocal, JSON.stringify(dados));
+    escrever("estado", "Dados salvos neste navegador");
+  } catch {
+    escrever("estado", "Sem armazenamento local. Dados só nesta sessão.");
+  }
+}
+function iniciar() {
+  try {
+    const dados = JSON.parse(localStorage.getItem(chaveLocal));
+    if (dados && typeof dados === "object") {
+      for (const c of campos) if (typeof dados[c.id] === "string") c.value = dados[c.id];
+      escrever("estado", "Dados recuperados deste navegador");
+    } else escrever("estado", "Exemplo · Edite os valores para começar");
+  } catch {
+    escrever("estado", "Exemplo · Sem dados locais disponíveis");
+  }
+  atualizar();
+}
+document.addEventListener("input", () => { atualizar(); salvar(); });
+porId("aplicar").addEventListener("click", () => {
+  porId("horas").value = porId("aplicar").dataset.horas;
+  atualizar();
+  salvar();
+  porId("horas").focus();
+});
+porId("restaurar").addEventListener("click", () => {
+  if (!confirm("Substituir os dados atuais pelos valores do exemplo?")) return;
+  for (const c of campos) c.value = c.defaultValue;
+  atualizar();
+  salvar();
+  escrever("estado", "Exemplo restaurado. " + porId("estado").textContent);
+});
+porId("limpar").addEventListener("click", () => {
+  if (!confirm("Apagar os dados locais e zerar saldos, lotes e craft? As cotações voltarão ao exemplo.")) return;
+  for (const c of campos) {
+    if (["mirror", "cambio", "prazo", "vezes", "janela", "ativo", "mapas"].includes(c.id)) c.value = c.defaultValue;
+    else if (c.id.startsWith("nome")) c.value = "";
+    else if (c.id.startsWith("minutos")) c.value = "";
+    else c.value = "0";
+  }
+  atualizar();
+  try {
+    localStorage.removeItem(chaveLocal);
+    escrever("estado", "Dados apagados. Ao reabrir, você verá o exemplo.");
+  } catch {
+    escrever("estado", "Campos limpos. Armazenamento local indisponível.");
+  }
+});
+iniciar();
+</script>
+</body>
+</html>

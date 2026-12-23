@@ -7,3 +7,4 @@ Repositório pessoal para consultas, scripts e utilitários sem outro projeto as
 - [Cosméticos compartilhados entre Path of Exile 1 e 2](poe/lista/README.md) — nomes em português e inglês, histórico por item e fichas dos dois jogos. [Como reproduzir a consulta](poe/README.md).
 - [Busca de equipamentos no Trade do PoE 2](poe/trade2/README.md) — prepara links por atributos e preço sem acessar a rede e inclui consulta pontual para uso autorizado.
 - [Guia do Monge para o Build Planner do PoE 2](poe/buildplanner/README.md) — confere a árvore da troca para Whirling Assault e cria um arquivo local com dicas em português.
+- [Do primeiro Divine ao primeiro Mirror no PoE 2](poe/mirror/README.md) — rotas de farm, avaliação de loot, crafting e painel offline para medir patrimônio e lucro por hora.
