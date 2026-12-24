@@ -1,0 +1,41 @@
+{
+  "nome": "Encontro do bairro",
+  "pasta": "D:/Evento/Fotos",
+  "video": "D:/Evento/Mensagem.mp4",
+  "trilha": "D:/Evento/Instrumental.wav",
+  "artefato": "Encontro",
+  "edicao": "Caderno do encontro",
+  "inicio_video": 5.5,
+  "duracao_trilha": 24,
+  "trecho_inicial": 2,
+  "artes": {
+    "capa": {"arquivo": "D:/Evento/Arte.jpg"},
+    "fecho": {"arquivo": "D:/Evento/Referencia.mp4", "segundo": 3.2, "janela": [0, 0, 500, 500]}
+  },
+  "abertura": {
+    "arte": "capa",
+    "chamada": "Encontro do bairro",
+    "titulo": ["Que bom", "estar juntos!"],
+    "local": "Centro comunitário",
+    "periodo": "Primeiro sábado de maio"
+  },
+  "final": {
+    "arte": "fecho",
+    "chamada": "Encontro do bairro",
+    "titulo": "Até a próxima!",
+    "assinatura": "Com carinho, a equipe"
+  },
+  "legendas": [
+    [0.3, 2.4, "Bom dia, pessoal!"],
+    [2.6, 5.8, "Obrigado por estarem aqui."],
+    [6.0, 7.8, "[Aplausos]"]
+  ],
+  "musica": ["[Música instrumental]", "[Violão]"],
+  "cenas": [
+    {"inicio": 0, "tipo": "texto", "fotos": ["F01.jpeg"], "chamada": "Boas-vindas", "trecho": "Nossa manhã\nem família", "referencia": "Página 1", "escuro": true},
+    {"inicio": 5, "tipo": "fotos", "fotos": ["F02.jpeg", "F03.jpeg"]},
+    {"inicio": 9, "tipo": "fotos", "fotos": ["F04.jpeg"]},
+    {"inicio": 14, "tipo": "texto", "arte": "capa", "chamada": "Agradecimento", "trecho": "Cada visita\nfez diferença.", "referencia": "Página 2"},
+    {"inicio": 19, "tipo": "final"}
+  ]
+}

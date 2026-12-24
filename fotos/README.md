@@ -1,5 +1,7 @@
 # Seleção local de fotos para vídeo
 
+Depois da seleção, a pasta de fotos pode ser usada na [montagem opcional de um vídeo com legendas](video/README.md).
+
 O utilitário organiza uma coleção sem editar os originais. Ele compara as dimensões, detecta cópias exatas e sugere associações entre rostos. A pessoa que faz a seleção revê as imagens, indica as fotos a manter e registra os motivos. O programa confere se cada grupo de rostos tem pelo menos uma foto escolhida antes de copiar os arquivos.
 
 Os códigos são referências visuais para revisão. Uma mesma pessoa pode receber vários códigos e pessoas diferentes podem ser agrupadas por engano. Perfis, reflexos, cartazes, grupos distantes e pessoas de costas exigem inspeção direta. Examine também as fotos sem detecções. O vídeo recebe apenas uma folha de amostras visuais e pode ser copiado inteiro à parte.

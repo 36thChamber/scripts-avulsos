@@ -5,3 +5,5 @@
 !requirements.txt
 !*.py
 !*.cjs
+!video/
+!video/exemplo.json

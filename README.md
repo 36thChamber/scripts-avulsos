@@ -3,6 +3,7 @@
 Repositório pessoal para consultas, scripts e utilitários sem outro projeto associado.
 
 - [Seleção de fotos para vídeo](fotos/README.md) — compara resoluções, ajuda a conferir rostos e cria uma galeria local com cópias das fotos escolhidas.
+- [Montagem de vídeo com legendas](fotos/video/README.md) — reúne fotos inteiras, clipe falado e música em Full HD e confere o enquadramento de cada foto.
 - [Revisão de índices e resumos Markdown](memoria/README.md) — dois utilitários Python com planos JSON de exemplo.
 - [Publicação e conferência no GitHub](github/README.md) — distribui uma diretriz e verifica os arquivos publicados.
 - [Cosméticos compartilhados entre Path of Exile 1 e 2](poe/lista/README.md) — nomes em português e inglês, histórico por item e fichas dos dois jogos. [Como reproduzir a consulta](poe/README.md).
