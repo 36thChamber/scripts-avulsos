@@ -56,3 +56,22 @@ $compacto = Join-Path $destino 'Encontro - 720p.mp4'
 & $ff -v error -n -i "$destino\Encontro.mp4" -vf "scale=1280:720:flags=lanczos" -c:v libx264 -crf 21 -preset fast -threads 8 -pix_fmt yuv420p -profile:v high -g 60 -c:a copy -movflags +faststart $compacto
 & $ff -hide_banner -nostats -v error -xerror -i $compacto -f null -
 ```
+
+## Retirar uma sequência de fotos de uma edição
+
+Use `revisar.py` para preparar uma segunda montagem com as mesmas falas e legendas. Ele cria uma pasta nova com `plano.json`, `Fotos` e `instrumental.wav`. O clipe e as artes continuam nos caminhos originais. A revisão usa o plano e as fontes para evitar que restem pedaços de fotos nas dissolvências.
+
+No plano de exemplo, a cena 2 contém duas fotos e dura quatro segundos. Os comandos abaixo retiram essa cena e encurtam a trilha em 120 quadros. O ponto de emenda da música é independente da troca de fotos. Escolha dois momentos com ritmo e harmonia compatíveis e ouça o ensaio antes de exportar.
+
+```powershell
+$rev = 'D:\Evento\Revisao'
+& $py -B .\revisar.py $plano $rev --primeira 2 --ultima 2 --quadros 120 --fim-a 16.5 --fusao 0.3
+& $py -B .\montar.py "$rev\plano.json" $rev "$rev\Entrega" --ensaio
+& $py -B .\montar.py "$rev\plano.json" $rev "$rev\Entrega"
+& $py -B .\validar_video.py "$rev\Entrega\Encontro - v2.mp4" "$rev\roteiro.json" "$rev\Fotos"
+```
+
+- `--primeira` e `--ultima` contam as entradas de `cenas` a partir de 1, inclusive. Só podem sair cenas consecutivas do tipo `fotos`. A primeira e a última entrada do plano são preservadas.
+- `--quadros` indica quanto encurtar o filme a 30 quadros por segundo. A cena anterior absorve uma eventual diferença entre esse valor e a duração retirada. Mantenha ao menos um segundo em cada cena.
+- `--fim-a` é o instante em segundos na trilha em que termina a primeira parte da emenda. A segunda parte começa nesse instante mais a redução em segundos, menos a duração de `--fusao` (padrão de 0,3 segundo). As duas partes se sobrepõem durante a fusão. A emenda deve ficar fora do trecho reaproveitado na abertura e na fala.
+- `--sufixo` distingue o nome do filme revisado. O padrão é `v2`. Use uma pasta de revisão que ainda não exista.
