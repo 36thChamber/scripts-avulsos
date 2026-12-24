@@ -71,6 +71,23 @@ def fala(p, c):
     return y[:, None]
 
 
+def trecho_marcado(musica, duracao, marca):
+    """Selecione uma frase da gravação na velocidade original, sem invadir falas."""
+    inicio = round(marca["de"] * SR)
+    entrada = round(marca["entrada"] * SR)
+    saida = round(marca["saida"] * SR)
+    if inicio < 0 or inicio + duracao > len(musica):
+        raise ValueError("O trecho selecionado ultrapassa os limites da gravação.")
+    if min(entrada, saida) < 2 or entrada + saida > duracao:
+        raise ValueError("As transições precisam caber no intervalo sem fala.")
+    trecho = musica[inicio:inicio+duracao].copy()
+    # Suavize os dois extremos, inclusive quando o corte ocorrer fora do silêncio.
+    for extremo, n in ((trecho, entrada), (trecho[::-1], saida)):
+        t = np.linspace(0, 1, n, dtype=np.float32)
+        extremo[:n] *= (t*t*(3-2*t))[:, None]
+    return trecho
+
+
 def misturar(p, cenas, manifesto, arquivo):
     """Cada intervalo musical avança na gravação. As falas não consomem trilha."""
     if SR % FPS:
@@ -86,8 +103,15 @@ def misturar(p, cenas, manifesto, arquivo):
     tamanho = manifesto["frames"]*PASSO
     mix = np.zeros((tamanho, 2), np.float32)
     musica = ler(p["trilha"], 2, "loudnorm=I=-19.5:TP=-4:LRA=8,aresample=48000")
+    marcas = p.get("trechos_trilha")
+    if marcas is not None and len(marcas) != len(faixas):
+        raise ValueError(f"Informe um trecho musical por intervalo sem fala ({len(faixas)}).")
     pos = 0
-    for a, b in faixas:
+    for indice, (a, b) in enumerate(faixas):
+        if marcas is not None:
+            mix[a:b] = trecho_marcado(musica, b-a, marcas[indice])
+            pos += b-a
+            continue
         # Deixe a cauda recolher suavemente sob o primeiro instante de fala e
         # a próxima frase instrumental surgir durante a respiração final.
         ini = min(a, pos, round(.55*SR))

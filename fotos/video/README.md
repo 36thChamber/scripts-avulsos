@@ -119,7 +119,7 @@ A nova pasta de trabalho guarda a mistura estéreo PCM de 48 kHz, o roteiro e, q
 
 ## Reportagem com várias entrevistas
 
-`reportagem.py` alterna depoimentos, cenas de bastidores, fotos e cartões. Produz um MP4 Full HD a 30 fps, uma cópia das legendas em SRT, um WAV da montagem e um manifesto para conferir as fotos. Usa o mesmo ambiente, as fontes e os cartões descritos acima. `som_reportagem.py` prepara o áudio. A entrada de cada fala é um WAV sincronizado com o clipe original. O som dos bastidores é substituído pela trilha instrumental. O programa não gera música nem transcreve as falas.
+`reportagem.py` alterna depoimentos, cenas de bastidores, fotos e cartões. Produz um MP4 Full HD a 30 fps, uma cópia das legendas em SRT, um WAV da montagem e um manifesto para conferir as fotos. Usa o mesmo ambiente, as fontes e os cartões descritos acima. `som_reportagem.py` prepara o áudio. A entrada de cada fala é um WAV sincronizado com o clipe original. A trilha escolhida substitui o som dos bastidores. O programa não gera música nem transcreve as falas.
 
 1. Para catalogar os originais, execute `& $py -B ..\inventario.py 'D:\Evento\Originais' 'D:\Evento\Catalogo'`. Compare os códigos SHA-256 do arquivo `inventario.json` para detectar cópias idênticas. Examine as folhas de contato e compare as fotos de enquadramento semelhante em tamanho natural. Copie uma seleção sem repetições para uma pasta separada, mantendo rostos e ângulos que não apareçam nas outras tomadas.
 2. Escute os vídeos e escolha os trechos. Prepare um WAV mono de 48 kHz por vídeo falado. Use a gravação desde o início, incluindo as pausas, pois os cortes são feitos depois. O [guia de isolamento de voz](isolar.md) explica como usar o modelo ONNX para realçar quem fala em primeiro plano. Verifique em especial se ainda se ouve quem estava mais distante do microfone.
@@ -166,7 +166,22 @@ Este exemplo fictício exige três fotos e dois clipes verticais. Para este plan
 - `duracao` e `de` usam segundos. Cada cena tem no mínimo um segundo. Os tempos de legenda são relativos ao vídeo original. O programa corta as legendas com o trecho e verifica sobreposições. Use até duas linhas por fala. Confira à mão a velocidade de leitura e o texto.
 - Em `fala`, a faixa de legenda fica abaixo do vídeo vertical. Em `bastidor`, duas fotos ficam ao lado do vídeo. Todos os clipes passam por uma área de 9:16, com preenchimento se necessário. A pasta de seleção deve conter somente as fotos do plano, uma ocorrência de cada. Os cartões `texto`, `abertura` e `final` usam as chaves de conteúdo de [exemplo.json](exemplo.json), aqui com duração explícita em vez de início absoluto. O aviso opcional de música cabe nos cartões de texto e nas cenas de foto única.
 - A opção `apoio` usa um WAV sincronizado e o `peso` de 0 a 1. Os trios em `mescla` indicam início, fim e peso temporário, com transições suaves. Para usar só a voz principal, retire esses três campos. Os pontos opcionais de `ganhos` controlam o volume antes da compressão em pares de tempo no original e dB. Para ajustar o volume de um corte já normalizado, use `nivel_db` na cena.
-- A trilha deve cobrir a soma das cenas sem fala. O áudio avança onde há música, com pequenas transições sob as extremidades das falas. Confira o resultado em fones e em alto-falantes. A separação de voz pode introduzir artefatos.
+- Por padrão, a trilha deve cobrir a soma das cenas sem fala. O áudio avança onde há música, com pequenas transições sob as extremidades das falas. Confira o resultado em fones e em alto-falantes. A separação de voz pode introduzir artefatos.
+
+### Trechos musicais entre depoimentos
+
+Para selecionar frases inteiras de uma canção, inclua a chave opcional `trechos_trilha` no mesmo nível de `cenas`. Informe um item por intervalo contínuo de cenas sem fala, na ordem do filme. Por exemplo, para os dois intervalos de cinco segundos do plano acima, esta configuração usa os segundos 3 a 8 e 16 a 21 de uma gravação com pelo menos 21 segundos.
+
+```json
+{
+  "trechos_trilha": [
+    {"de": 3, "entrada": 0.3, "saida": 0.6},
+    {"de": 16, "entrada": 0.4, "saida": 1.0}
+  ]
+}
+```
+
+`de` indica onde começar na gravação. `entrada` e `saida` são as durações positivas das transições de volume, em segundos. Elas devem caber dentro do intervalo. A música conserva a velocidade original e fica em silêncio durante as falas. O programa rejeita trechos que ultrapassem a duração da gravação. Atualize os textos de `aviso` para identificar a nova trilha e faça uma exportação completa quando mudar esses textos, pois ficam impressos na imagem.
 
 ### Ensaio, exportação e conferência
 
