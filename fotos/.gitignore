@@ -1,0 +1,7 @@
+# Aceite somente os arquivos do utilitário, sem álbuns ou dados de revisão.
+*
+!.gitignore
+!README.md
+!requirements.txt
+!*.py
+!*.cjs
