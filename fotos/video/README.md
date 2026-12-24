@@ -48,6 +48,32 @@ Use uma pasta de trabalho por edição. O programa reutiliza essa pasta e pode s
 
 `validar_video.py` verifica formato, número de quadros, tempos das legendas e presença única das fotos. Compara a imagem decodificada no meio de cada cena com o original, incluindo as quatro bordas. Sinaliza diferenças médias maiores que 10 em 255 no conjunto ou 16 em 255 em qualquer borda. A verificação por amostra deve ser acompanhada de uma revisão visual das transições e de uma escuta das falas.
 
+### Legendar somente as falas
+
+Use `--so-falas` em `montar.py` ou `reportagem.py` para omitir os avisos musicais da imagem e do SRT. Os programas retiram as indicações entre colchetes de cada fala e descartam as entradas que ficarem vazias. Assim, `[Em coro] Sim!` vira `Sim!`, mantendo os tempos originais. No roteiro de reportagem, o cartaz de abertura conserva o enquadramento que tinha com o aviso.
+
+Os diálogos devem estar transcritos em `legendas`. Marque sons e indicações de locutor entre colchetes. Reserve `musica` e `aviso` para descrições musicais. Uma frase sem marcação em `legendas` é tratada como fala. Confira o texto antes de exportar. Os títulos, as fotos e os cartões continuam no filme.
+
+Use pastas novas para preservar as versões anteriores. Os dois exemplos usam os respectivos planos descritos neste guia.
+
+```powershell
+& $py -B .\montar.py 'D:\Evento\plano.json' 'D:\Evento\TrabalhoFalas' 'D:\Evento\EntregaFalas' --so-falas
+& $py -B .\reportagem.py 'D:\Evento\reportagem.json' 'D:\Evento\ReportagemFalas' --so-falas
+```
+
+Quando o filme já tiver uma mixagem final separada, mantenha a mesma duração e os mesmos cortes. O comando abaixo combina a imagem recém-gerada com o áudio da edição anterior, sem copiar uma possível faixa de letra. Confira se as duas somas de verificação do áudio coincidem. Guarde o novo SRT ao lado do MP4.
+
+```powershell
+$ff = & $py -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"
+$imagem = 'D:\Evento\ReportagemFalas\filme.mp4'
+$anterior = 'D:\Evento\ComMusica.mp4'
+$final = 'D:\Evento\ReportagemFalas\Final.mp4'
+& $ff -v error -n -i $imagem -i $anterior -map 0:v:0 -map 1:a:0 -c copy -sn -movflags +faststart $final
+foreach ($caminho in $anterior, $final) {
+    & $ff -v error -i $caminho -map 0:a:0 -c copy -f hash -hash sha256 -
+}
+```
+
 ### Cópia opcional em 720p
 
 O comando preserva o áudio e as legendas já gravadas. A última linha decodifica o arquivo inteiro para detectar erros de leitura.

@@ -11,12 +11,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
 from montar import (FF, FPS, animar, escrever_legendas, exportar, preparar, q,
-                    suave, tempo)
+                    sem_indicacoes, suave, tempo)
 from quadros import (H, OURO, W, brilho, faixa, foto, fundo_foto, moldura, texto)
 from som_reportagem import misturar
 
 
-def organizar(p):
+def organizar(p, so_falas=False):
     """Passe os tempos locais para o filme só depois de quantizar os cortes."""
     usadas = [nome for c in p["cenas"] for nome in c.get("fotos", [])]
     fotos = [i.name for i in Path(p["pasta"]).iterdir()
@@ -39,6 +39,10 @@ def organizar(p):
                 raise ValueError("Tempo de origem negativo.")
         if tipo == "fala":
             for ini, end, frase in p["legendas"][c["id"]]:
+                if so_falas:
+                    frase = sem_indicacoes(frase)
+                    if not frase:
+                        continue
                 i = max(a, a + q(ini) - c["origem"])
                 f = min(b, a + q(end) - c["origem"])
                 if f <= i:
@@ -46,7 +50,7 @@ def organizar(p):
                 if len(frase.splitlines()) > 2 or not frase.strip():
                     raise ValueError("Use uma ou duas linhas de legenda.")
                 legendas.append(dict(inicio=i, fim=f, texto=frase))
-        if "aviso" in c:
+        if "aviso" in c and not so_falas:
             if tipo != "texto" and not (tipo == "fotos" and len(c["fotos"]) == 1):
                 raise ValueError("Aviso de música requer um cartão ou uma única foto.")
             legendas.append(dict(inicio=a+q(.25), fim=min(a+q(2.95), b-3), texto=c["aviso"]))
@@ -54,7 +58,7 @@ def organizar(p):
         fim = b
     if any(x["fim"] > y["inicio"] for x, y in zip(legendas, legendas[1:])):
         raise ValueError("Legendas sobrepostas.")
-    return cenas, dict(fps=FPS, frames=fim, fotos=[], legendas=legendas)
+    return cenas, dict(fps=FPS, frames=fim, fotos=[], legendas=legendas, so_falas=so_falas)
 
 
 def registrar(m, nome, caixa, c):
@@ -86,11 +90,13 @@ def indicacao(frase):
 
 def fixos(p, c, m, i, amostra):
     poster = "aviso" in c and c["tipo"] == "fotos"
+    # Preserve o tamanho original do cartaz mesmo ao omitir o aviso de música.
+    mostrar_aviso = "aviso" in c and not m.get("so_falas")
     # As posições 0 e 2 do gerador de foto original têm avisos próprios.
     img = cartaz(p, c, m) if poster else preparar(p, c, i+4, m)
     for n in ([(c["a"]+c["b"])//2] if amostra else range(c["a"], c["b"])):
         frame = img.copy() if poster else animar(img, c, i+4, n, m)
-        if "aviso" in c and q(.25) <= n-c["a"] < min(q(2.95), c["b"]-c["a"]-3):
+        if mostrar_aviso and q(.25) <= n-c["a"] < min(q(2.95), c["b"]-c["a"]-3):
             x, y = (680, 966) if poster else (1090, 885)
             frame[y:y+68, x:x+560] = indicacao(c["aviso"])
         yield frame
@@ -194,13 +200,14 @@ def main():
     cli.add_argument("plano", type=Path)
     cli.add_argument("trabalho", type=Path)
     cli.add_argument("--gpu", action="store_true")
+    cli.add_argument("--so-falas", action="store_true", help="Omitir avisos e sons entre colchetes.")
     modo = cli.add_mutually_exclusive_group()
     modo.add_argument("--ensaio", action="store_true")
     modo.add_argument("--som", action="store_true")
     args = cli.parse_args()
     cv.setNumThreads(6)
     p = json.loads(args.plano.read_text(encoding="utf-8-sig"))
-    cenas, m = organizar(p)
+    cenas, m = organizar(p, args.so_falas)
     pasta = args.trabalho
     pasta.mkdir(parents=True, exist_ok=True)
     mix = pasta/"mix.wav"

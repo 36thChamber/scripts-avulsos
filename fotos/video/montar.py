@@ -1,6 +1,7 @@
 """Monta o vídeo, a legenda SRT e um manifesto de conferência quadro a quadro."""
 import argparse
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -35,7 +36,13 @@ def ler_config(arquivo):
     return config
 
 
-def linha_do_tempo(plano):
+def sem_indicacoes(linha):
+    """Os colchetes do roteiro marcam sons ou indicações de quem fala."""
+    linhas = (re.sub(r"\[[^\]]*\]", "", parte).strip() for parte in linha.splitlines())
+    return "\n".join(parte for parte in linhas if parte)
+
+
+def linha_do_tempo(plano, so_falas=False):
     cap = cv.VideoCapture(plano["video"])
     try:
         taxa = cap.get(cv.CAP_PROP_FPS)
@@ -54,15 +61,23 @@ def linha_do_tempo(plano):
         c["b"] = cenas[i+1]["a"] if i+1 < len(cenas) else fim
         if c["b"] - c["a"] < FPS:
             raise ValueError("Tome pelo menos um segundo por cena e confira a ordem dos tempos.")
-    legendas = [{"inicio": q(.32), "fim": min(fala-3, q(3.15)), "texto": plano["musica"][0]}]
+    legendas = []
+    if not so_falas:
+        legendas.append({"inicio": q(.32), "fim": min(fala-3, q(3.15)), "texto": plano["musica"][0]})
     for ini, end, linha in plano["legendas"]:
-        if q(ini) < 0 or q(end) > duracao or q(ini) + fala < legendas[-1]["fim"] or ini >= end:
+        if so_falas:
+            linha = sem_indicacoes(linha)
+            if not linha:
+                continue
+        if (q(ini) < 0 or q(end) > duracao or q(ini) >= q(end)
+                or (legendas and q(ini) + fala < legendas[-1]["fim"])):
             raise ValueError(f"Tempos inválidos na legenda: {linha}")
         legendas.append({"inicio": fala+q(ini), "fim": fala+q(end), "texto": linha})
-    legendas.append({"inicio": som+q(.24), "fim": min(cenas[2]["b"]-MEIA, som+q(3.43)),
-                     "texto": plano["musica"][1]})
+    if not so_falas:
+        legendas.append({"inicio": som+q(.24), "fim": min(cenas[2]["b"]-MEIA, som+q(3.43)),
+                         "texto": plano["musica"][1]})
     return cenas, {"fps": FPS, "frames": fim, "fotos": [], "legendas": legendas,
-                   "inicio_video": fala, "inicio_musica": som}
+                   "inicio_video": fala, "inicio_musica": som, "so_falas": so_falas}
 
 
 def tempo(n):
@@ -112,7 +127,7 @@ def animar(img, cena, i, n, manifesto):
     z = camera(cena, i, n)
     m = cv.getRotationMatrix2D((W/2, H/2), 0, z)
     quadro = cv.warpAffine(img, m, (W, H), flags=cv.INTER_CUBIC)
-    if i in (0, 2):
+    if i in (0, 2) and not manifesto.get("so_falas"):
         l = manifesto["legendas"][0 if i == 0 else -1]
         if l["inicio"] <= n < l["fim"]:
             x = 82 if i == 0 else 922
@@ -128,7 +143,9 @@ def clipe(plano, cena, manifesto, amostra=False):
     cmd = [FF, "-v", "error", "-i", plano["video"], "-an", "-vf", cfg,
            "-frames:v", str(min(100, total) if amostra else total), "-pix_fmt", "rgb24",
            "-f", "rawvideo", "pipe:1"]
-    faixas = {s: faixa(s) for s in [""]+[l["texto"] for l in manifesto["legendas"][1:-1]]}
+    # Filtrar pelo intervalo preserva a primeira e a última fala sem avisos musicais.
+    falas = [l for l in manifesto["legendas"] if cena["a"] <= l["inicio"] < cena["b"]]
+    faixas = {s: faixa(s) for s in [""]+[l["texto"] for l in falas]}
     base = np.empty((H, W, 3), dtype=np.uint8)
     base[:900] = [6, 31, 53]
     base[:900, 155:160] = base[:900, 1760:1765] = [31, 70, 91]
@@ -139,7 +156,7 @@ def clipe(plano, cena, manifesto, amostra=False):
                 if len(buf) != 1600*900*3:
                     raise RuntimeError("A leitura do clipe terminou antes do previsto.")
                 base[:900, 160:1760] = np.frombuffer(buf, np.uint8).reshape(900, 1600, 3)
-                leg = next((l["texto"] for l in manifesto["legendas"]
+                leg = next((l["texto"] for l in falas
                             if l["inicio"] <= n < l["fim"]), "")
                 base[900:] = faixas[leg]
                 yield base.copy()
@@ -261,10 +278,11 @@ def main():
     parser.add_argument("destino", type=Path)
     parser.add_argument("--ensaio", action="store_true")
     parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--so-falas", action="store_true", help="Omitir avisos e sons entre colchetes.")
     args = parser.parse_args()
     cv.setNumThreads(6)
     p = ler_config(args.config)
-    cenas, m = linha_do_tempo(p)
+    cenas, m = linha_do_tempo(p, args.so_falas)
     args.trabalho.mkdir(parents=True, exist_ok=True)
     mix = args.trabalho / "mix.wav"
     audio(p, m, mix)
