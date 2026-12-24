@@ -75,3 +75,42 @@ $rev = 'D:\Evento\Revisao'
 - `--quadros` indica quanto encurtar o filme a 30 quadros por segundo. A cena anterior absorve uma eventual diferença entre esse valor e a duração retirada. Mantenha ao menos um segundo em cada cena.
 - `--fim-a` é o instante em segundos na trilha em que termina a primeira parte da emenda. A segunda parte começa nesse instante mais a redução em segundos, menos a duração de `--fusao` (padrão de 0,3 segundo). As duas partes se sobrepõem durante a fusão. A emenda deve ficar fora do trecho reaproveitado na abertura e na fala.
 - `--sufixo` distingue o nome do filme revisado. O padrão é `v2`. Use uma pasta de revisão que ainda não exista.
+
+## Substituir a música depois do recado
+
+Use `sonorizar.py` para trocar a trilha da parte fotográfica sem recomprimir a imagem. A abertura e a fala vêm de `mix.wav` da montagem anterior. O programa usa o relógio de `roteiro.json` para manter a duração e as legendas. Os dois arquivos devem corresponder exatamente aos vídeos de entrada. Confira se os avisos de som já gravados nos quadros continuam válidos. Uma alteração desses avisos exige gerar os quadros novamente.
+
+Crie um JSON privado, por exemplo `D:\Evento\som.json`, seguindo este modelo ilustrativo. O diretório `origem` é a pasta de trabalho usada na exportação anterior. Os MP4 devem ser edições sincronizadas do mesmo filme. A cópia em 720p, os ajustes de volume e a letra são opcionais.
+
+```json
+{
+  "origem": "D:/Evento/Trabalho",
+  "video": "D:/Evento/Entrega/Encontro.mp4",
+  "compacto": "D:/Evento/Entrega/Encontro - 720p.mp4",
+  "musica": "D:/Evento/Nova faixa.mp3",
+  "nome": "Encontro com música",
+  "entrada": 17,
+  "fim_anterior": 17.2,
+  "fade_anterior": 1.5,
+  "ganho_db": -5,
+  "ajustes_anterior": [[10, 13.5, 2, 0.2, 0.3]],
+  "ajustes_musica": [[0, 5, 1, 0.2, 1]],
+  "letra": [[0.6, 3.7, "♪ O dia amanheceu ♪"]]
+}
+```
+
+- `entrada` marca o início do novo áudio em segundos desde o início do filme. Deve cair depois da fala. `fim_anterior` marca o fim da mistura anterior. O volume dela cai gradualmente durante os últimos `fade_anterior` segundos. Ouça a passagem para evitar coincidência de vozes ou um intervalo de silêncio.
+- `ganho_db` ajusta o volume da música em decibéis. Cada ajuste adicional contém início, fim, variação em decibéis, tempo de entrada e tempo de saída. Os quatro tempos são em segundos. Para `ajustes_anterior`, conte a partir do início do filme. Para `ajustes_musica` e `letra`, conte desde o começo da música.
+- Cada linha de `letra` contém início, fim e texto. Use os tempos da gravação original, inclusive o silêncio inicial. O vídeo mantém sua legenda fixa e ganha a letra em uma faixa de texto opcional, desativada por padrão. O SRT externo reúne a fala e a letra.
+- A música deve cobrir o tempo restante. O programa usa o andamento original, termina com uma saída gradual e descarta o áudio que ultrapassar o fim do vídeo. Ajuste a entrada depois de escutar o desfecho para preservar a última frase cantada.
+
+Com o mesmo ambiente Python, use uma pasta de trabalho nova e um destino que não contenha os nomes escolhidos.
+
+```powershell
+$novo = 'D:\Evento\NovoSom'
+$saida = 'D:\Evento\EntregaComMusica'
+& $py -B .\sonorizar.py 'D:\Evento\som.json' $novo $saida
+& $py -B .\validar_video.py "$saida\Encontro com música.mp4" "$novo\roteiro.json" 'D:\Evento\Fotos'
+```
+
+A nova pasta de trabalho guarda a mistura estéreo PCM de 48 kHz, o roteiro e, quando houver, a letra. O programa gera um MP4 com áudio AAC por resolução fornecida e compara a faixa de imagem de cada resultado com a do original. A marca de seleção automática da legenda é ajustada somente nos novos arquivos. Guarde gravações, letras, receitas preenchidas e resultados fora do repositório.
