@@ -1,0 +1,121 @@
+"""Misture falas tratadas com música nos intervalos, a 48 kHz e sem deriva."""
+import subprocess
+import wave
+
+import numpy as np
+
+from montar import FF, FPS
+
+SR = 48000
+PASSO = SR // FPS
+
+
+def ler(arquivo, canais, filtro="anull"):
+    """Converta sempre em ponto flutuante, evitando limitar antes da soma."""
+    cmd = [FF, "-v", "error", "-i", str(arquivo), "-vn", "-af", filtro,
+           "-ar", str(SR), "-ac", str(canais), "-f", "f32le", "pipe:1"]
+    return np.frombuffer(subprocess.check_output(cmd), "<f4").reshape(-1, canais)
+
+
+def preparar_voz(cfg):
+    # Os arquivos de reforço precisam estar em sincronia com a versão principal.
+    y = ler(cfg["voz"], 1).copy()
+    if "apoio" in cfg:
+        apoio = ler(cfg["apoio"], 1)
+        n = min(len(y), len(apoio))
+        peso = np.full(n, float(cfg["peso"]), dtype=np.float32)
+        for a, b, valor in cfg.get("mescla", []):
+            i, f = max(0, round(a*SR)), min(n, round(b*SR))
+            if f <= i:
+                raise ValueError("Intervalo de mistura inválido.")
+            rampa = min(int(.075*SR), (f-i)//2)
+            trecho = peso[i:f]
+            if rampa:
+                fade = np.linspace(0, 1, rampa)
+                trecho[:rampa] += (valor-trecho[:rampa])*fade
+                trecho[-rampa:] += (valor-trecho[-rampa:])*fade[::-1]
+            trecho[rampa:len(trecho)-rampa] = valor
+        if peso.min() < 0 or peso.max() > 1:
+            raise ValueError("Peso de apoio fora de 0 a 1.")
+        y[:n] += (apoio[:n]-y[:n])*peso[:, None]
+    if "ganhos" in cfg:
+        # Pontos de automação de ganho (tempo no original, dB).
+        x, db = np.array(cfg["ganhos"]).T
+        if np.any(np.diff(x) <= 0):
+            raise ValueError("Os pontos de ganho devem estar em ordem crescente.")
+        y *= np.power(10., np.interp(np.arange(len(y))/SR, x, db)/20.)[:, None]
+    return y
+
+
+def fala(p, c):
+    cfg = p["videos"][c["id"]]
+    inicio = c["origem"] * PASSO
+    n = (c["b"]-c["a"])*PASSO
+    trecho = preparar_voz(cfg)[inicio:inicio+n]
+    if len(trecho) != n:
+        raise ValueError(f"Áudio curto demais em {c['id']}.")
+    # Mono duplicado nos dois canais soma 3 LU à medição integrada.
+    filtro = ("highpass=f=84,acompressor=threshold=0.080:ratio=2.5:attack=6:release=170,"
+              "loudnorm=I=-19:TP=-3.5:LRA=7,aresample=48000")
+    cmd = [FF, "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i",
+           "pipe:0", "-af", filtro, "-f", "f32le", "pipe:1"]
+    dados = subprocess.check_output(cmd, input=trecho.astype("<f4").tobytes())
+    audio = np.frombuffer(dados, "<f4")
+    if abs(n-len(audio)) > PASSO:
+        raise ValueError("O filtro alterou a duração da fala.")
+    y = np.zeros(n, dtype=np.float32)
+    y[:len(audio)] = audio[:n]
+    y *= 10**(c.get("nivel_db", 0)/20)
+    y[:1200] *= np.linspace(0, 1, 1200)
+    y[-2160:] *= np.linspace(1, 0, 2160)
+    return y[:, None]
+
+
+def misturar(p, cenas, manifesto, arquivo):
+    """Cada intervalo musical avança na gravação. As falas não consomem trilha."""
+    if SR % FPS:
+        raise ValueError("A taxa de vídeo precisa dividir a taxa de áudio.")
+    faixas = []
+    for c in cenas:
+        if c["tipo"] != "fala":
+            a, b = c["a"]*PASSO, c["b"]*PASSO
+            if faixas and faixas[-1][1] == a:
+                faixas[-1][1] = b
+            else:
+                faixas.append([a, b])
+    tamanho = manifesto["frames"]*PASSO
+    mix = np.zeros((tamanho, 2), np.float32)
+    musica = ler(p["trilha"], 2, "loudnorm=I=-19.5:TP=-4:LRA=8,aresample=48000")
+    pos = 0
+    for a, b in faixas:
+        # Deixe a cauda recolher suavemente sob o primeiro instante de fala e
+        # a próxima frase instrumental surgir durante a respiração final.
+        ini = min(a, pos, round(.55*SR))
+        fim = min(tamanho-b, len(musica)-(pos+b-a), round(.48*SR))
+        if fim < 0:
+            raise ValueError("A trilha não cobre todos os blocos musicais.")
+        trecho = musica[pos-ini:pos+b-a+fim].copy()
+        for inicio, borda, segundos in [(True, ini, .85 if a else .10),
+                                         (False, fim, 1.12 if b < tamanho else 1.45)]:
+            k = min(len(trecho)//2, borda+round(segundos*SR))
+            t = np.linspace(0., 1., k, dtype=np.float32)
+            fator = (t*t*(3.-2.*t))[:, None]
+            if inicio:
+                trecho[:k] *= fator
+            else:
+                trecho[-k:] *= fator[::-1]
+        mix[a-ini:b+fim] += trecho
+        pos += b-a
+    print(f"Trilha utilizada: {pos/SR:.3f} s", flush=True)
+    for c in cenas:
+        if c["tipo"] == "fala":
+            mix[c["a"]*PASSO:c["b"]*PASSO] += fala(p, c)
+    pico = float(np.max(np.abs(mix)))
+    if not 0 < pico < float("inf"):
+        raise ValueError("Nível de áudio inválido.")
+    mix *= min(1., .84/pico)
+    with wave.open(str(arquivo), "wb") as wav:
+        wav.setparams((2, 2, SR, tamanho, "NONE", ""))
+        for bloco in range(0, tamanho, SR):
+            wav.writeframesraw(np.rint(mix[bloco:bloco+SR]*32767).astype("<i2").tobytes())
+    print(f"Pico antes do ajuste final: {pico:.3f}", flush=True)

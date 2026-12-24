@@ -1,5 +1,7 @@
 # Montagem de vídeo com legendas
 
+Para alternar vários vídeos, fotos e vozes tratadas, consulte [Reportagem com várias entrevistas](#reportagem-com-várias-entrevistas).
+
 `montar.py` combina uma abertura ilustrada, um clipe com som, uma sequência musical de fotos e cartões de texto e um encerramento. O resultado é um MP4 de 1920 × 1080 a 30 quadros por segundo, em H.264 com áudio AAC estéreo. As legendas ficam gravadas na imagem e também saem em SRT. Durante a fala, a música baixa e a legenda ocupa uma faixa abaixo do clipe.
 
 `quadros.py` desenha as cenas. Cada foto mantém as proporções e a orientação EXIF, com margem para a pequena aproximação da câmera. Só a cópia desfocada no fundo preenche a tela. Os originais ficam intactos.
@@ -114,3 +116,81 @@ $saida = 'D:\Evento\EntregaComMusica'
 ```
 
 A nova pasta de trabalho guarda a mistura estéreo PCM de 48 kHz, o roteiro e, quando houver, a letra. O programa gera um MP4 com áudio AAC por resolução fornecida e compara a faixa de imagem de cada resultado com a do original. A marca de seleção automática da legenda é ajustada somente nos novos arquivos. Guarde gravações, letras, receitas preenchidas e resultados fora do repositório.
+
+## Reportagem com várias entrevistas
+
+`reportagem.py` alterna depoimentos, cenas de bastidores, fotos e cartões. Produz um MP4 Full HD a 30 fps, uma cópia das legendas em SRT, um WAV da montagem e um manifesto para conferir as fotos. Usa o mesmo ambiente, as fontes e os cartões descritos acima. `som_reportagem.py` prepara o áudio. A entrada de cada fala é um WAV sincronizado com o clipe original. O som dos bastidores é substituído pela trilha instrumental. O programa não gera música nem transcreve as falas.
+
+1. Para catalogar os originais, execute `& $py -B ..\inventario.py 'D:\Evento\Originais' 'D:\Evento\Catalogo'`. Compare os códigos SHA-256 do arquivo `inventario.json` para detectar cópias idênticas. Examine as folhas de contato e compare as fotos de enquadramento semelhante em tamanho natural. Copie uma seleção sem repetições para uma pasta separada, mantendo rostos e ângulos que não apareçam nas outras tomadas.
+2. Escute os vídeos e escolha os trechos. Prepare um WAV mono de 48 kHz por vídeo falado. Use a gravação desde o início, incluindo as pausas, pois os cortes são feitos depois. O [guia de isolamento de voz](isolar.md) explica como usar o modelo ONNX para realçar quem fala em primeiro plano. Verifique em especial se ainda se ouve quem estava mais distante do microfone.
+3. Como alternativa de apoio, use o executável [DeepFilterNet 0.5.6](https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6), instalado à parte. No exemplo, `-D` compensa o atraso do filtro. O pequeno silêncio no fim da extração ajuda a preservar o fim da fala.
+
+```powershell
+$ff = & $py -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"
+& $ff -n -i 'D:\Evento\fala.mp4' -vn -af 'highpass=f=82,apad=pad_dur=0.25' -ar 48000 -ac 1 -c:a pcm_s16le 'D:\Evento\fala.wav'
+& $py -B .\isolar.py 'D:\Modelos\Voz' 'D:\Evento\Isolado' 'D:\Evento\fala.wav'
+& 'D:\Ferramentas\deep-filter.exe' -D -a 25 -o 'D:\Evento\Apoio' 'D:\Evento\fala.wav'
+```
+
+### Plano local
+
+Este exemplo fictício exige três fotos e dois clipes verticais. Para este plano, use pelo menos dez segundos de música, oito segundos do primeiro vídeo e onze segundos do segundo. Salve como JSON UTF-8 fora do repositório. Os caminhos de mídia não são relativos ao JSON. Use caminhos absolutos para evitar ambiguidades.
+
+```json
+{
+  "nome": "Encontro de primavera",
+  "pasta": "D:/Evento/Selecao",
+  "trilha": "D:/Evento/instrumental.wav",
+  "videos": {
+    "entrevista": {
+      "arquivo": "D:/Evento/fala.mp4",
+      "voz": "D:/Evento/Isolado/fala.wav",
+      "apoio": "D:/Evento/Apoio/fala.wav",
+      "peso": 0.08,
+      "mescla": [[3.2, 4.2, 0.2]],
+      "ganhos": [[0, 0], [3, 0], [3.2, 2], [4.2, 2], [4.4, 0]]
+    },
+    "oficina": {"arquivo": "D:/Evento/oficina.mp4"}
+  },
+  "legendas": {
+    "entrevista": [[2.2, 4.8, "Como foi o encontro?"], [5.0, 7.7, "Foi muito bom!"]]
+  },
+  "cenas": [
+    {"tipo": "fotos", "duracao": 5, "fotos": ["inicio.jpg"], "aviso": "[Música instrumental]"},
+    {"tipo": "fala", "id": "entrevista", "de": 2, "duracao": 6},
+    {"tipo": "bastidor", "id": "oficina", "de": 6, "duracao": 5, "fotos": ["antes.jpg", "depois.jpg"]}
+  ]
+}
+```
+
+- `duracao` e `de` usam segundos. Cada cena tem no mínimo um segundo. Os tempos de legenda são relativos ao vídeo original. O programa corta as legendas com o trecho e verifica sobreposições. Use até duas linhas por fala. Confira à mão a velocidade de leitura e o texto.
+- Em `fala`, a faixa de legenda fica abaixo do vídeo vertical. Em `bastidor`, duas fotos ficam ao lado do vídeo. Todos os clipes passam por uma área de 9:16, com preenchimento se necessário. A pasta de seleção deve conter somente as fotos do plano, uma ocorrência de cada. Os cartões `texto`, `abertura` e `final` usam as chaves de conteúdo de [exemplo.json](exemplo.json), aqui com duração explícita em vez de início absoluto. O aviso opcional de música cabe nos cartões de texto e nas cenas de foto única.
+- A opção `apoio` usa um WAV sincronizado e o `peso` de 0 a 1. Os trios em `mescla` indicam início, fim e peso temporário, com transições suaves. Para usar só a voz principal, retire esses três campos. Os pontos opcionais de `ganhos` controlam o volume antes da compressão em pares de tempo no original e dB. Para ajustar o volume de um corte já normalizado, use `nivel_db` na cena.
+- A trilha deve cobrir a soma das cenas sem fala. O áudio avança onde há música, com pequenas transições sob as extremidades das falas. Confira o resultado em fones e em alto-falantes. A separação de voz pode introduzir artefatos.
+
+### Ensaio, exportação e conferência
+
+```powershell
+$plano = 'D:\Evento\reportagem.json'
+$ensaio = 'D:\Evento\Ensaio'
+$edicao = 'D:\Evento\Edicao'
+& $py -B .\reportagem.py $plano $ensaio --ensaio
+& $py -B .\reportagem.py $plano $ensaio --som
+& $py -B .\reportagem.py $plano $edicao
+& $py -B .\validar_video.py "$edicao\filme.mp4" "$edicao\roteiro.json" 'D:\Evento\Selecao'
+```
+
+`--ensaio` grava as miniaturas em `provas`, o roteiro e o SRT. `--som` grava somente `mix.wav`. Esses arquivos de trabalho podem ser substituídos. A exportação completa recusa um `filme.mp4` já existente. Acrescente `--gpu` para usar o codificador NVENC em máquina compatível. Sem essa opção o codificador é x264.
+
+Se mudar apenas a limpeza ou o volume, mantendo exatamente as cenas, os tempos e as legendas, gere outra mixagem. O primeiro comando do FFmpeg abaixo copia a imagem sem perdas adicionais. O segundo produz uma cópia menor. Os dois recusam sobrescrever arquivos.
+
+```powershell
+$audio = 'D:\Evento\SomFinal'
+& $py -B .\reportagem.py $plano $audio --som
+& $ff -n -i "$edicao\filme.mp4" -i "$audio\mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 224k -metadata:s:a:0 language=por -movflags +faststart "$edicao\final.mp4"
+& $ff -n -i "$edicao\final.mp4" -vf scale=1280:720:flags=lanczos -c:v libx264 -preset fast -crf 22 -c:a aac -b:a 160k -movflags +faststart "$edicao\menor.mp4"
+& $py -B .\validar_video.py "$edicao\final.mp4" "$edicao\roteiro.json" 'D:\Evento\Selecao'
+& $ff -v error -xerror -i "$edicao\menor.mp4" -f null -
+```
+
+Mantenha as entradas, os planos preenchidos e os arquivos de trabalho fora do repositório. Só compartilhe as mídias e gravações que tiver autorização para distribuir.

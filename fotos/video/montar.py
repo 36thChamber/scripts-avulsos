@@ -211,7 +211,8 @@ def audio(plano, manifesto, arquivo):
         raise ValueError("O áudio não corresponde à duração do vídeo.")
 
 
-def exportar(plano, cenas, manifesto, arquivo, mix, gpu):
+def exportar(plano, cenas, manifesto, arquivo, mix, gpu, gerador=gerar):
+    """Permite outras sequências de cenas com as mesmas verificações de quadros."""
     video = ["-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-rc", "vbr",
              "-cq", "17", "-b:v", "0"] if gpu else ["-c:v", "libx264", "-preset", "fast", "-crf", "17"]
     cmd = [FF, "-hide_banner", "-loglevel", "error", "-n", "-f", "rawvideo", "-s:v", "1920x1080",
@@ -231,7 +232,7 @@ def exportar(plano, cenas, manifesto, arquivo, mix, gpu):
             enviados += 1
 
         try:
-            gerar(plano, cenas, manifesto, enviar)
+            gerador(plano, cenas, manifesto, enviar)
         finally:
             encoder.stdin.close()
         if encoder.wait() or enviados != manifesto["frames"]:
