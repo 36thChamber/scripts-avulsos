@@ -128,7 +128,7 @@ def mulher(publicadora):
     tecido = tinta("1b3956" if publicadora else "33567b", rug=0.69)
     torso = grupo("Tronco", (0, 0, 0.59), raiz)
     dados = rosto(torso, (0, -0.038, 0.687), "publicadora" if publicadora else "visitante")
-    h, _, _, _, _, pele = dados
+    h, _, _, _, pele = dados
     bola((0, 0.022, 0.577), (0.219, 0.18, 0.109), tecido, raiz)
     for lado in (-1, 1):
         perna(raiz, tecido, pele, lado, publicadora)

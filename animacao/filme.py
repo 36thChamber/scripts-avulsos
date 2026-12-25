@@ -22,6 +22,9 @@ p.add_argument("--salvar", action="store_true")
 p.add_argument("--so-projeto", action="store_true", help="Salva apenas a cena editável, sem renderizar")
 p.add_argument("--cpu", action="store_true")
 p.add_argument("--refazer", action="store_true")
+p.add_argument(
+    "--intervalo", type=int, nargs=2, action="append", help="Quadros inicial e final, inclusivos"
+)
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
 if args.fps < 2 or args.fps % 2 or args.amostras < 1 or args.largura < 16 or args.largura % 16:
     p.error("Use fps par e positivo, ao menos uma amostra e largura múltipla de 16.")
@@ -171,4 +174,9 @@ if args.teste:
         sc.render.filepath = str(pasta / f"teste-{t:g}.png")
         bpy.ops.render.render(write_still=True)
 else:
-    bpy.ops.render.render(animation=True)
+    primeiro, ultimo = sc.frame_start, sc.frame_end
+    for a, b in args.intervalo or [(primeiro, ultimo)]:
+        if not primeiro <= a <= b <= ultimo:
+            p.error(f"Use um intervalo entre os quadros {primeiro} e {ultimo}.")
+        sc.frame_start, sc.frame_end = a, b
+        bpy.ops.render.render(animation=True)

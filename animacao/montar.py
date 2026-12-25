@@ -45,7 +45,9 @@ def legendas():
             raise ValueError(f"Tempo inválido na legenda {i}")
         duracao = f"0:00:{inicio:05.2f},0:00:{fim:05.2f}"
         tamanho = 41 if len(texto) > 53 else 44 if len(texto) > 46 else 47
-        y = 611 if ref else 635
+        # No último plano, descemos o texto para deixar a Bíblia aberta à vista.
+        y = 630 if i == len(LEGENDAS) else (611 if ref else 635)
+        y_ref = 670 if i == len(LEGENDAS) else 658
         ass += (
             f"Dialogue: 0,{duracao},Texto,,0,0,0,,"
             rf"{{\pos(640,{y})\fs{tamanho}\fad(140,140)}}" + texto + "\n"
@@ -53,7 +55,7 @@ def legendas():
         if ref:
             ass += (
                 f"Dialogue: 1,{duracao},Fonte,,0,0,0,,"
-                r"{\pos(640,658)\fad(140,140)}" + ref.upper() + "\n"
+                rf"{{\pos(640,{y_ref})\fad(140,140)}}" + ref.upper() + "\n"
             )
         tempo = f"00:00:{inicio:06.3f} --> 00:00:{fim:06.3f}".replace(".", ",")
         srt += f"{i}\n{tempo}\n{texto}\n" + (ref + "\n" if ref else "") + "\n"

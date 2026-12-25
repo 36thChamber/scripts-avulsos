@@ -260,12 +260,11 @@ def rosto(pai, pos, tipo):
         )
         for ponto in boca.data.splines[0].bezier_points:
             ponto.handle_left_type = ponto.handle_right_type = "VECTOR"
-    fala = bola((0, -0.162, -0.113), (0.047, 0.005, 0.002), tinta("631f23"), h)
-    return h, olhos, sobrancelhas, boca, fala, pele
+    return h, olhos, sobrancelhas, boca, pele
 
 
 def expressao(dados, piscar, expressoes, fala=()):
-    _, olhos, sobrancelhas, boca, abertura, _ = dados
+    _, olhos, sobrancelhas, boca, _ = dados
     for t in piscar:
         for o in olhos:
             for dt, h in [(-0.09, 1), (0, 0.045), (0.11, 1)]:
@@ -281,6 +280,10 @@ def expressao(dados, piscar, expressoes, fala=()):
                 p.co.z = -0.111 + (0.023 * alegria - 0.001) * u * u
                 p.co.y = -0.160 + 0.010 * u * u - 0.14 * (p.co.z + 0.111)
             p.keyframe_insert(data_path="co", frame=1 + round(t * bpy.context.scene.render.fps))
-    chave(abertura, 0, escala=(0.0001,) * 3)
-    for t, v in fala:
-        chave(abertura, t, escala=(0.032 + 0.017 * v, 0.005 * v + 0.0001, 0.014 * v + 0.0001))
+    # A abertura acompanha o mesmo arco do sorriso. A ponta dos lábios
+    # permanece fixa enquanto o centro se move na pronúncia das sílabas.
+    for i, ponto in enumerate(boca.data.splines[0].bezier_points):
+        raio = ponto.radius
+        for t, v in fala:
+            ponto.radius = raio + 2.6 * v * (1 - ((i - 8) / 8) ** 2) ** 2
+            ponto.keyframe_insert(data_path="radius", frame=1 + round(t * bpy.context.scene.render.fps))

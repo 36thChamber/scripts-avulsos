@@ -197,7 +197,7 @@ def figura(tipo="rei", fase=0, gesticular=False):
             ciclo=True,
         )
     dados = rosto(rig, (0, -0.009, 0.675), tipo)
-    h, _, _, _, _, pele = dados
+    h, _, _, _, pele = dados
     bola((0, 0, 0.487), (0.092, 0.089, 0.148), pele, rig)
     if rei:
         coroa(h, ouro, claro)
