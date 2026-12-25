@@ -214,7 +214,7 @@
             <StackPanel DockPanel.Dock="Top">
               <CheckBox Name="Live" Content="Triagem no jogo"/>
               <TextBlock Style="{StaticResource Small}" LineHeight="19" Margin="0,10,0,0"
-                         Text="Ative e use Ctrl+C sobre o item no PoE 2. Cada comando lê uma cópia e mostra um aviso no jogo."/>
+                         Text="No PoE 2, Ctrl+C avalia um item. Use F6 para fixar preços no baú ou no Ritual e cotar por clique."/>
               <Button Name="Preview" Content="Testar aviso" HorizontalAlignment="Left" Padding="12,6" FontSize="13" Margin="0,14,0,0"/>
               <Border Height="1" Background="{StaticResource Line}" Margin="0,17,0,14"/>
               <DockPanel>
@@ -373,6 +373,9 @@
               <CheckBox Name="Pricing" Content="Cotação automática"/>
               <TextBlock Style="{StaticResource Small}" Margin="0,7,0,17" LineHeight="19"
                          Text="Consulta o catálogo da liga no PoE2Scout e baixa os dados de raros do StashSage. A cópia do item fica no computador."/>
+              <CheckBox Name="Gamepad" Content="Atalhos de controle no painel F6"/>
+              <TextBlock Style="{StaticResource Small}" Margin="0,7,0,17" LineHeight="19"
+                         Text="LB + ↑ abre ou fecha. Com LB, → copia sob o cursor do mouse, ← remove e ↓ limpa. O jogo também recebe os botões."/>
               <CheckBox Name="Gold" Content="Priorizar ouro"/>
               <TextBlock Style="{StaticResource Small}" Margin="0,7,0,17" LineHeight="19"
                          Text="Prefere vender ao NPC quando a peça renderia materiais. Vale também para equipamentos abaixo do piso de Trade."/>

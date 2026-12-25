@@ -63,6 +63,43 @@ namespace Triagem
                 png.Save(output);
         }
 
+        // Compor a barra e as etiquetas reais sobre uma grade fictícia. Nunca
+        // capturar o monitor ou exibir controles clicáveis durante os testes.
+        static void PreviaPainel(Painel painel, bool save)
+        {
+            const int largura = 922, altura = 258;
+            var barra = (FrameworkElement)painel.Barra.Content;
+            barra.Measure(new Size(painel.Barra.Width, Double.PositiveInfinity));
+            int h = (int)Math.Ceiling(barra.DesiredSize.Height);
+            Check(h > 100 && h < altura - 36, "Altura da barra");
+            Draw(painel.Barra, (int)painel.Barra.Width, h, "", false);
+            Draw(painel.Camada, largura, altura, "", false);
+            painel.Desenhar();
+            Draw(painel.Camada, largura, altura, "", false);
+            var tela = (Canvas)painel.Camada.Content;
+            Check(tela.Children.Count == 6 && Canvas.GetLeft(tela.Children[0]) > 0, "Posições de seis etiquetas");
+            if (!save) return;
+            var fundo = new DrawingVisual();
+            using (var d = fundo.RenderOpen())
+            {
+                d.DrawRectangle(new SolidColorBrush(Color.FromRgb(10, 15, 23)), null, new Rect(0,0,largura,altura));
+                var linhas = new Pen(new SolidColorBrush(Color.FromRgb(41, 55, 70)), 1);
+                var cor = new SolidColorBrush(Color.FromRgb(18, 26, 36));
+                for (int i = 0; i < 6; ++i)
+                    for (int j = 0; j < 3; ++j)
+                        d.DrawRoundedRectangle(cor, linhas, new Rect(24.5 + 64*i, 48.5 + 62*j, 60, 58), 5, 5);
+                d.DrawText(new FormattedText("SIMULAÇÃO    /    ITENS FICTÍCIOS", System.Globalization.CultureInfo.InvariantCulture,
+                    FlowDirection.LeftToRight, new Typeface("Segoe UI Semibold"), 12, Brushes.LightSteelBlue, 1.0), new Point(25, 20));
+                d.DrawRectangle(new VisualBrush(barra), null, new Rect(436, (altura-h)/2, painel.Barra.Width,h));
+            }
+            var alvo = new RenderTargetBitmap(largura, altura, 96, 96, PixelFormats.Pbgra32);
+            alvo.Render(fundo);
+            alvo.Render(tela);
+            var png = new PngBitmapEncoder();
+            png.Frames.Add(BitmapFrame.Create(alvo));
+            using (var output = File.Create(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "painel.png"))) png.Save(output);
+        }
+
         // Fechar antes do temporizador de gravação e conferir a primeira
         // decisão da sessão seguinte, sem usar o diretório do jogador.
         static void Reabrir()
@@ -89,6 +126,38 @@ namespace Triagem
             finally { File.Delete(caminho); }
         }
 
+        static void CicloPainel(Prisma ui)
+        {
+            var mapa = ui.Mapa;
+            var janela = new WindowInteropHelper(ui.MainWindow).Handle;
+            var area = new Rect(72, 90, 900, 520);
+            mapa.Camada.Opacity = mapa.Barra.Opacity = 0;
+            mapa.Camada.Topmost = mapa.Barra.Topmost = false;
+            var history = ui.View<ListBox>("History");
+            mapa.Exibir(janela, area);
+            Check(mapa.Aberto(janela) && mapa.Camada.IsVisible, "Exibir as duas janelas do painel");
+            var pos = mapa.Camada.PointToScreen(new Point(50,55));
+            ui.ReceberNoPonto(Prisma.Samples[0], janela, pos);
+            ui.ReceberNoPonto(Prisma.Samples[1], janela, mapa.Camada.PointToScreen(new Point(130,55)));
+            Check(history.Items.Count == 2 && mapa.Marcas.Quantidade == 2 && !ui.Notice.IsVisible,
+                "Fixar duas cópias sem exibir o aviso avulso");
+            mapa.Ocultar();
+            ui.ReceberNoPonto(Prisma.Samples[2], janela, pos);
+            Check(!mapa.Aberto(janela) && !mapa.Camada.IsVisible && history.Items.Count == 2,
+                "Ignorar cópia atrasada com o painel oculto");
+            area.Offset(20, 10);
+            mapa.Exibir(janela,area);
+            Check(mapa.Aberto(janela) && mapa.Marcas.Quantidade == 2, "Voltar à mesma janela após Alt+Tab");
+            ui.ReceberNoPonto("cópia incompleta",janela,mapa.Camada.PointToScreen(new Point(50,55)));
+            Check(mapa.Marcas.Quantidade == 1 && history.Items.Count == 2, "Remover só a cópia inválida após mover a janela");
+            area.Width += 30;
+            mapa.Exibir(janela,area);
+            Check(mapa.Marcas.Quantidade == 0, "Limpar ao redimensionar o jogo");
+            Click((Button)mapa.Barra.FindName("Exit"));
+            Check(!mapa.Aberto(janela) && !mapa.Camada.IsVisible && history.Items.Count == 2, "Fechar preserva o histórico");
+            Click(ui.View<Button>("Clear"));
+        }
+
         static void Interface(bool save)
         {
             TaskCompletionSource<Cotacao> atraso = null;
@@ -112,9 +181,15 @@ namespace Triagem
             });
             new WindowInteropHelper(ui.MainWindow).EnsureHandle();
             new WindowInteropHelper(ui.Notice).EnsureHandle();
+            var mapa = ui.Mapa;
+            new WindowInteropHelper(mapa.Barra).EnsureHandle();
+            new WindowInteropHelper(mapa.Camada).EnsureHandle();
+            Check(!mapa.Camada.IsHitTestVisible && !mapa.Barra.ShowActivated &&
+                !mapa.Barra.IsVisible && !mapa.Camada.IsVisible && !mapa.Aberto(IntPtr.Zero), "Painel passivo e oculto");
             Reabrir();
             Check(!ui.Notice.ShowActivated && !ui.Notice.IsHitTestVisible && ui.Notice.Topmost, "Janela de aviso");
             Check(!ui.View<CheckBox>("Live").IsChecked.Value, "Iniciar sem ler a área de transferência");
+            CicloPainel(ui);
             var history = ui.View<ListBox>("History");
             var samples = ui.View<Panel>("SampleButtons");
             var decision = ui.View<TextBlock>("Decision");
@@ -196,6 +271,16 @@ namespace Triagem
             ui.Receive(botas.Replace("Evasão: 248", "Qualidade: +10%\nEvasão: 248"), IntPtr.Zero);
             var qualidade = (Entrada)history.SelectedItem;
             int iniciais = consultas;
+            var marcas = mapa.Marcas;
+            marcas.Fixar(54,77,anterior);
+            marcas.Fixar(118,77,aberta);
+            marcas.Fixar(310,77,dispersa);
+            marcas.Fixar(182,139,encaixe);
+            marcas.Fixar(54,201,pilha);
+            var valiosa = new Entrada(botas, Motor.Avaliar(botas, false));
+            valiosa.Atualizar(new Cotacao("≈ 125 ex","Simulação",125),false,50);
+            mapa.Marcar(valiosa, new Point(246,201));
+            Check(marcas.TotalEx == 325 && marcas.Cotados == 5, "Piso inicial na sobreposição");
             Check(decision.Text == "Trade" && anterior.Destino == "Trade" && encaixe.Destino == "Trade",
                 "Trade no piso, mesmo com material recuperável");
             ui.Notice.Opacity = 0;
@@ -205,6 +290,10 @@ namespace Triagem
                 anterior.Destino == "NPC", "Subir um ex e separar material de ouro no histórico");
             Check(pilha.Destino == "Guardar" && dispersa.Destino == "Revisar", "Guardar a moeda e proteger preços dispersos");
             Check(aberta.Destino == "Craft", "O histórico preserva a base aberta abaixo do piso");
+            Check(marcas.TotalEx == 225 && marcas.Cotados == 3 &&
+                ((TextBlock)mapa.Barra.FindName("Profile")).Text == "Medium · 51 ex" &&
+                ((TextBlock)mapa.Barra.FindName("Sum")).Text.Contains("225 ex"), "Aplicar perfil às marcas existentes");
+            PreviaPainel(mapa, save);
             Check(((TextBlock)ui.Notice.FindName("Source")).Text.Contains("Medium · 51 ex") &&
                   ((TextBlock)ui.Notice.FindName("Route")).Text == "Salvage" &&
                   ((TextBlock)ui.Notice.FindName("Price")).Text.Contains("50 ex"), "Atualizar o aviso visível");
@@ -218,6 +307,7 @@ namespace Triagem
             Check(decision.Text == "Trade", "Personalizar Strict");
             Click((Button)presets.Children[3]);
             Check(slider.Value == 250 && decision.Text == "Salvage" && !ui.View<Button>("Plus").IsEnabled, "Uber Strict");
+            Check(marcas.TotalEx == 100 && valiosa.Destino == "NPC", "Recalcular a marca fora do histórico");
             Draw(ui.MainWindow, 942, 715, "uber", save);
             Click((Button)presets.Children[2]);
             Check(slider.Value == 49, "Lembrar Strict personalizado");
@@ -231,12 +321,17 @@ namespace Triagem
                 consultas == iniciais, "Reusar as cotações ao trocar de perfil");
             Click((Button)presets.Children[2]);
             Click(ui.View<Button>("Settings"));
+            Check(marcas.Quantidade == 0 && ui.View<CheckBox>("Gamepad").IsChecked == false,
+                "Ajustes encerram o painel e o controle é opcional");
+            ui.View<CheckBox>("Gamepad").IsChecked = true;
             ui.View<CheckBox>("Gold").IsChecked = true;
             Click(ui.View<Button>("Save"));
             Check(aberta.Destino == "Craft", "A preferência por ouro não desativa a proteção");
             Check(decision.Text == "NPC" && qualidade.Destino == "NPC" && encaixe.Destino == "NPC" &&
                 pilha.Destino == "Guardar" && dispersa.Destino == "Revisar", "Priorizar ouro apenas para equipamentos elegíveis");
             Click(ui.View<Button>("Settings"));
+            Check(ui.View<CheckBox>("Gamepad").IsChecked == true, "Manter atalhos durante a sessão");
+            ui.View<CheckBox>("Gamepad").IsChecked = false;
             ui.View<CheckBox>("Gold").IsChecked = false;
             Click(ui.View<Button>("Save"));
             Check(decision.Text == "Salvage" && encaixe.Destino == "Salvage", "Voltar à prioridade por materiais");
@@ -308,6 +403,8 @@ namespace Triagem
             atraso = new TaskCompletionSource<Cotacao>();
             ui.Receive(Prisma.Samples[0], IntPtr.Zero);
             var antiga = (Entrada)history.SelectedItem;
+            marcas.Fixar(100,100,antiga);
+            Check(marcas.Cotados == 0, "Aguardar cotação na marca");
             Check(antiga.Pendente && decision.Text == "Revisar", "Aguardar preço para indicar Trade");
             var tarefa = atraso;
             atraso = null;
@@ -327,6 +424,15 @@ namespace Triagem
             Click((Button)presets.Children[1]);
             Check(antiga.Destino == "Trade" && ui.View<TextBlock>("Quote").Text == atual,
                 "Reaplicar Medium ao histórico sem mostrar a cotação de outra peça");
+            Check(marcas.Cotados == 1 && marcas.TotalEx == 60, "Preço atrasado atualiza sua própria marca");
+            mapa.Marcar(null,new Point(100,100));
+            Check(marcas.Quantidade == 0 && marcas.TotalEx == 0, "Falha ao copiar remove a marca antiga");
+            mapa.Marcar(antiga,new Point(100,100));
+            Click((Button)mapa.Barra.FindName("Reset"));
+            Check(marcas.Quantidade == 0 && history.Items.Count == 2, "Limpar o painel preserva o histórico");
+            marcas.Fixar(100,100,antiga);
+            Click(ui.View<Button>("Clear"));
+            Check(marcas.Quantidade == 0 && history.Items.Count == 0, "Limpar histórico também remove marcas");
             ui.MainWindow.Close();
         }
 
@@ -348,6 +454,10 @@ namespace Triagem
                 CatalogoTests.Run();
                 MercadoTests.Run(Array.IndexOf(args, "--mercado") >= 0);
                 Console.WriteLine("Cotações OK");
+                MarcacoesTests.Run();
+                CliquesTests.Run();
+                ControleTests.Run();
+                Console.WriteLine("Marcações, cliques e atalhos de controle OK");
                 Check(Windows.IsClient("Path of Exile 2", "PathOfExileSteam"), "Steam");
                 Check(Windows.IsClient("Path of Exile 2", "PathOfExile"), "Cliente independente");
                 Check(!Windows.IsClient("Path of Exile", "PathOfExileSteam"), "Ignorar PoE 1");
@@ -360,6 +470,18 @@ namespace Triagem
                 Check(!gate.Accept(12, true, true, true), "Ignorar repetição com C pressionado");
                 gate.Released();
                 Check(!gate.Accept(11, true, true, true) && gate.Accept(13, true, true, true), "Exigir nova cópia");
+                var alvo = new IntPtr(1);
+                Func<Windows.Pedido> pedido = () => new Windows.Pedido { Jogo = alvo, Inicio = 10, Antes = 2 };
+                var unico = pedido();
+                var p = new Point();
+                Check(unico.Consumir(alvo,3,true,11,p) && !unico.Consumir(alvo,4,true,12,p), "Uma resposta por clique");
+                Check(!pedido().Consumir(alvo,2,true,11,p) && !pedido().Consumir(alvo,3,false,11,p) &&
+                    !pedido().Consumir(new IntPtr(2),3,true,11,p) && !pedido().Consumir(alvo,3,true,660,p),
+                    "Rejeitar cópia anterior, origem externa, troca de janela e tempo esgotado");
+                Check(!pedido().Consumir(alvo,3,true,11,new Point(20,0)), "Não atribuir a cópia de outro ponto");
+                var cancelado = pedido();
+                cancelado.Cancelar();
+                Check(!cancelado.Consumir(alvo,3,true,11,p), "Não aceitar respostas após sair do painel");
                 Console.WriteLine("Controle de cópias OK");
                 new Application();
                 Interface(args.Length > 0 && args[0] == "--previas");

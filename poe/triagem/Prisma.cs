@@ -20,7 +20,7 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.5.0.0")]
+[assembly: AssemblyVersion("0.6.0.0")]
 
 namespace Triagem
 {
@@ -31,10 +31,12 @@ namespace Triagem
         internal Cotacao Preco;
         internal bool Pendente;
         internal int Pedido;
+        internal int Piso;
         public event PropertyChangedEventHandler PropertyChanged;
         internal void Atualizar(Cotacao preco, bool esperando, int piso)
         {
             Preco = preco;
+            Piso = piso;
             Pendente = esperando;
             Item = Mercado.Exibir(Local, preco, esperando, piso);
             if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs(""));
@@ -86,16 +88,17 @@ namespace Triagem
         bool pricing = true, closed, noticeTest;
         Entrada noticeEntry;
         Windows.Copies copies;
+        internal Painel Mapa;
         Entrada current;
         int example;
-        bool gold, right;
+        bool gold, right, gamepad;
         int seconds = 5;
         string league = "Conquerors of Wraeclast";
         string tradeUrl;
         bool DialogOpen { get { return View<Grid>("Dialog").Visibility == Visibility.Visible; } }
         IntPtr Handle { get { return new WindowInteropHelper(MainWindow).Handle; } }
 
-        static Window Load(string name)
+        internal static Window Load(string name)
         {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name + ".xaml"))
                 return (Window)XamlReader.Load(stream);
@@ -144,10 +147,15 @@ namespace Triagem
             MainWindow.SourceInitialized += delegate {
                 Windows.DarkTitle(Handle);
                 copies = new Windows.Copies(Handle, Receive);
+                Mapa = new Painel(copies, ReceberNoPonto, delegate {
+                    return pricing ? Perfis.Nomes[perfis.Selecionado] + " · " + perfis.Piso + " ex" : "Sem cotação";
+                });
+                Mapa.AoAbrir = delegate { Notice.Hide(); };
             };
             MainWindow.Closing += delegate {
                 closed = true;
                 if (saveTimer.IsEnabled) SaveProfiles();
+                if (Mapa != null) Mapa.Dispose();
                 if (copies != null) copies.Enable(false);
                 timer.Stop();
                 Notice.Close();
@@ -161,6 +169,7 @@ namespace Triagem
                     MessageBox.Show(MainWindow, "Não foi possível ativar a triagem. Use Ctrl+V no Prisma.", "Prisma");
                 }
                 if (live.IsChecked != true) Notice.Hide();
+                Mapa.Habilitar(live.IsChecked == true, gamepad);
                 Status();
             };
             MainWindow.PreviewKeyDown += delegate(object sender, KeyEventArgs e) {
@@ -178,6 +187,7 @@ namespace Triagem
             View<Button>("Paste").Click += delegate { Paste(); };
             View<Button>("Preview").Click += delegate { ShowNotice(current, Handle, true); };
             View<Button>("Clear").Click += delegate {
+                if (Mapa != null) Mapa.Limpar();
                 history.Items.Clear();
                 View<TextBox>("Raw").Clear();
                 Notice.Hide();
@@ -269,7 +279,14 @@ namespace Triagem
             ProfileControls();
             // Reaplicar só a regra de preço. Mantém a amostra original, inclusive
             // no histórico, sem refazer requisições enquanto o jogador arrasta.
-            foreach (Entrada entry in history.Items) entry.Atualizar(entry.Preco, entry.Pendente, perfis.Piso);
+            foreach (Entrada entry in history.Items)
+                if (Mapa == null || !Mapa.Marcas.Contem(entry))
+                    entry.Atualizar(entry.Preco, entry.Pendente, perfis.Piso);
+            if (Mapa != null)
+            {
+                if (Mapa.Marcas.Quantidade == 0) Mapa.Desenhar();
+                else Mapa.Marcas.Recalcular(perfis.Piso);
+            }
             if (current != null && example >= 0) current.Atualizar(current.Preco, current.Pendente, perfis.Piso);
             Render(current, example);
             if (Notice.IsVisible && noticeEntry == current) PrepareNotice(current, noticeTest);
@@ -292,7 +309,7 @@ namespace Triagem
                 "Ative a cotação em Ajustes para aplicar o piso.";
             Label("FloorHint").Text = saveFailed ? "Perfil não salvo" : pricing ? "5 a 250 ex" : "Piso pausado";
             View<System.Windows.Shapes.Ellipse>("Dot").Fill = Paint(on ? "#70E5BE" : "#8593A8");
-            Label("Status").Text = (on ? "Ctrl+C ativo no PoE 2" : "Modo manual") +
+            Label("Status").Text = (on ? "Ctrl+C e F6 ativos no PoE 2" : "Modo manual") +
                 (gold ? "   ·   Prioridade para ouro" : "") + (pricing ? "   ·   Cotação automática" : "   ·   Cotação desativada");
         }
 
@@ -305,6 +322,20 @@ namespace Triagem
         void Paste() { Receive(Windows.ReadOnce(Handle, null), IntPtr.Zero); }
 
         internal void Receive(string text, IntPtr game)
+        {
+            // Ctrl+C físico também marca itens, sem precisar ativar cliques.
+            Point cursor;
+            if (Mapa != null && Mapa.Aberto(game) && Windows.Cursor(out cursor))
+                ReceberNoPonto(text, game, cursor);
+            else Analisar(text, game, null);
+        }
+
+        internal void ReceberNoPonto(string text, IntPtr game, Point posicao)
+        {
+            if (Mapa != null && Mapa.Aberto(game)) Analisar(text, game, posicao);
+        }
+
+        void Analisar(string text, IntPtr game, Point? ponto)
         {
             if (DialogOpen) return;
             var result = Motor.Avaliar(text, gold);
@@ -325,7 +356,8 @@ namespace Triagem
                 history.ScrollIntoView(entry);
                 UpdateCount();
             }
-            if (game != IntPtr.Zero) ShowNotice(current, game, false);
+            if (ponto.HasValue) Mapa.Fixar(current, ponto.Value);
+            else if (game != IntPtr.Zero) ShowNotice(current, game, false);
             else Notice.Hide();
         }
 
@@ -498,6 +530,7 @@ namespace Triagem
 
         void OpenDialog(bool settings)
         {
+            if (Mapa != null) Mapa.Habilitar(false, false);
             if (copies != null) copies.Enable(false);
             Notice.Hide();
             View<Grid>("Page").IsEnabled = false;
@@ -519,6 +552,7 @@ namespace Triagem
             View<Slider>("Duration").Value = seconds;
             View<CheckBox>("Gold").IsChecked = gold;
             View<CheckBox>("Pricing").IsChecked = pricing;
+            View<CheckBox>("Gamepad").IsChecked = gamepad;
             View<CheckBox>("Right").IsChecked = right;
             View<CheckBox>("Gold").Focus();
         }
@@ -529,6 +563,7 @@ namespace Triagem
             View<Grid>("Page").IsEnabled = true;
             View<TextBox>("Raw").Clear();
             if (copies != null && !copies.Enable(live.IsChecked == true)) live.IsChecked = false;
+            if (Mapa != null) Mapa.Habilitar(live.IsChecked == true, gamepad);
             Status();
             View<Button>("Paste").Focus();
         }
@@ -547,6 +582,7 @@ namespace Triagem
             seconds = (int)View<Slider>("Duration").Value;
             gold = View<CheckBox>("Gold").IsChecked == true;
             pricing = View<CheckBox>("Pricing").IsChecked == true;
+            gamepad = View<CheckBox>("Gamepad").IsChecked == true;
             right = View<CheckBox>("Right").IsChecked == true;
             // Recalcular a sessão inteira evita recomendar dois destinos para a
             // mesma peça depois que a prioridade do jogador muda.

@@ -1,6 +1,6 @@
 # Prisma · Triagem de itens do Path of Exile 2
 
-O Prisma é um aplicativo portátil para Windows. A versão 0.5 considera os prefixos e sufixos livres de equipamentos de **nível do item 83 ou superior** antes de indicar Salvage ou NPC. O piso inicial de Trade é **50 ex**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
+O Prisma é um aplicativo portátil para Windows. Na versão **0.6**, pressione **F6** no PoE 2 para fixar cotações sobre os itens consultados no baú e no Ritual. O piso inicial de Trade é **50 ex**. Antes de recomendar Salvage ou NPC, o Prisma considera prefixos e sufixos livres em equipamentos de **nível do item 83 ou superior**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
 
 ![Prisma com a mediana de anúncios para um exemplo fictício de botas raras](prisma.png)
 
@@ -15,6 +15,38 @@ O Prisma é um aplicativo portátil para Windows. A versão 0.5 considera os pre
 **Modo manual.** Copie o item no jogo, volte ao Prisma e pressione **Ctrl+V** ou clique em **Colar item**. Esse modo funciona mesmo com a triagem no jogo desligada. A análise aceita uma peça por vez.
 
 **Se o aviso não aparecer**, confira se a triagem está ativa, se os painéis de texto e ajustes estão fechados e se o jogo tem o foco. Uma cópia muito rápida pode chegar ao Windows depois que as teclas já foram soltas. Também pode haver disputa pela área de transferência com outro programa ou limitação do modo de tela cheia. Nesse caso, confira o nome da peça com Ctrl+V no Prisma. O aviso anterior pode se referir a outro item.
+
+## Painel F6 para baú e Ritual
+
+O painel segue o fluxo de cotação por clique [demonstrado no Kalandra](https://www.reddit.com/r/PathOfExile2/comments/1ytcoc5/kalandra_ee2_fork_update_101_data_click_to_price/). Pode ser usado em abas privadas. Cada item precisa aceitar a cópia do jogo. A [documentação da GGG](https://www.pathofexile.com/developer/docs/reference) restringe as APIs de baús públicos e da conta ao PoE 1. O Prisma não importa uma aba inteira nem identifica automaticamente as recompensas de Expedição.
+
+1. Ative **Triagem no jogo**. Com o PoE 2 em foco, abra o baú ou o Ritual e pressione **F6**. Arraste a barra pelo título se ela estiver sobre os itens.
+2. Aponte para o centro de um item e use **Ctrl+C**. Cada consulta fixa uma etiqueta. Mantenha o cursor parado até receber a cópia. O preço pode chegar depois.
+3. Para usar o mouse, selecione **Cotar por clique** e confira a indicação **CLIQUE ATIVO**. O botão esquerdo pede uma cópia com Ctrl+C. O direito remove a etiqueta apontada. A captura vale para **toda a área do jogo** enquanto o modo estiver ativo. Pressione **Pausar cliques** para voltar a manipular itens.
+4. Use **Limpar** na barra ao mudar de aba, rolar ou reorganizar peças. **F6**, **Esc** ou **Fechar** encerram o painel e removem as etiquetas. O histórico continua na janela principal. As teclas F6 e Esc também chegam ao jogo.
+
+**Comece com Ctrl+C no Ritual.** O modo de clique é experimental. Confira primeiro em um lugar sem risco de compra ou de movimentação de itens. Outros programas, diferenças de privilégio ou a forma como o cliente recebe os botões podem interferir na captura. Se o jogo receber um clique, saia do modo com F6 e volte a usar o teclado.
+
+![Prévia do painel com seis marcações sobre uma grade fictícia](painel.png)
+
+Na simulação, o perfil Medium foi ajustado para 51 ex. O parcial de 225 ex soma uma peça de Trade de 125 ex, uma pilha de 50 ex e o preço atual de 50 ex de uma base para Craft. O valor futuro de craft, os materiais, o ouro e as peças em revisão ficam fora da soma. As etiquetas mostram o valor aproximado para Trade e Guardar, o destino para as demais peças e **…** durante a consulta. A barra detalha a última cópia. Uma cotação vencida deixa o total e passa a Revisar na próxima atualização do painel.
+
+As posições são relativas à janela. [Marcacoes.cs](Marcacoes.cs) substitui uma etiqueta a até 12 unidades de tela do ponto consultado. Marcar outra parte da mesma peça pode duplicar o valor. A grade não acompanha o conteúdo dos espaços. Ao chegar a 576 marcas, cada marca adicional substitui a mais antiga. Mudar de perfil recalcula também as peças que já saíram do histórico.
+
+[Painel.cs](Painel.cs) oculta a barra e suspende os cliques ao sair do jogo com Alt+Tab. Ao voltar à mesma janela, as marcas reaparecem e o modo de clique precisa ser reativado. Redimensionar o jogo, abrir Ajustes ou Ver texto, limpar o histórico ou desligar a triagem remove as marcas.
+
+### Controle opcional
+
+Ative **Ajustes → Atalhos de controle no painel F6** e aplique. [Controle.cs](Controle.cs) usa XInput do Windows e reconhece até quatro controles. Segure LB e toque uma direção de cada vez.
+
+| Combinação | Ação |
+| --- | --- |
+| LB + ↑ | Abrir ou fechar o painel |
+| LB + → | Pedir Ctrl+C sobre o ponto do cursor |
+| LB + ← | Remover a etiqueta nesse ponto |
+| LB + ↓ | Limpar as etiquetas |
+
+Os atalhos são fixos. O jogo também recebe os botões. O Prisma usa o cursor do Windows, que pode estar em posição diferente da seleção do controle. As três últimas ações exigem o painel aberto. Se o cursor não acompanhar a seleção, use o mouse.
 
 ## Piso de Trade
 
@@ -107,9 +139,11 @@ A janela e o aviso exibem a estimativa, a fonte e a data. **Ex** significa Exalt
 
 ## Privacidade e funcionamento
 
-A triagem no jogo começa desativada. Ao ativá-la, [Windows.cs](Windows.cs) recebe notificações de cópia do Windows. A leitura automática exige o PoE 2 em primeiro plano, uma sequência nova de cópia e Ctrl+C pressionado. Se o Windows informar outra aplicação como dona da cópia, o evento é descartado. Cada comando lê o texto uma única vez. Não há captura de tela, envio de teclas, acesso à memória ou aos arquivos do jogo. O aplicativo não precisa de senha, cookie ou chave de API.
+A triagem no jogo começa desativada. Ao ativá-la, [Windows.cs](Windows.cs) recebe notificações de cópia do Windows. A leitura exige o PoE 2 em primeiro plano, uma sequência nova de cópia e Ctrl+C pressionado ou uma solicitação manual pendente do painel. Se o Windows informar outra aplicação como dona da cópia, o evento é descartado. Cada comando permite no máximo uma leitura. Não há captura de tela, acesso à memória ou aos arquivos do jogo. O aplicativo não precisa de senha, cookie ou chave de API.
 
-O histórico contém até 30 cópias reconhecidas em memória. A repetição imediata da mesma peça atualiza sua entrada. Nenhum arquivo de histórico é salvo. A área de transferência do próprio Windows permanece inalterada pelo Prisma. Só o botão do Trade abre o navegador, com a liga e os critérios aplicáveis. O link não inclui a cópia completa nem notas do item.
+[Cliques.cs](Cliques.cs) instala um gancho temporário do mouse apenas ao ativar **Cotar por clique**. O filtro verifica o foco, a janela e a área do cliente. Quando o jogador solicita uma cópia por clique ou controle, o Prisma envia um único Ctrl+C, sem repetir. O jogo pode substituir o conteúdo da área de transferência, que não é restaurado. O pedido expira em 650 ms. Sem resposta válida, o Prisma descarta a marca anterior nesse ponto. Os temporizadores acompanham atalhos, foco, geometria e validade dos preços, sem varrer itens.
+
+O histórico contém até 30 cópias reconhecidas em memória. A repetição imediata da mesma peça atualiza sua entrada. As etiquetas mantêm suas próprias referências enquanto o painel estiver aberto. Nenhum arquivo de histórico ou de marcas é salvo. Só o botão do Trade abre o navegador, com a liga e os critérios aplicáveis. O link não inclui a cópia completa nem notas do item.
 
 Com a cotação ligada, [Mercado.cs](Mercado.cs) e [Fontes.cs](Fontes.cs) usam tabelas públicas. A cotação pode começar com o exemplo inicial. As requisições automáticas não incluem o texto, nome, atributos ou notas do item.
 
@@ -126,7 +160,7 @@ Requer Windows 10 ou 11 de 64 bits com .NET Framework 4.8, WPF e PowerShell. O [
 .\poe\triagem\bin\Prisma.exe
 ```
 
-O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml) e [o aviso](Aviso.xaml) embutidos. Apenas esse executável é necessário para uso local. Os binários são gerados localmente e ficam fora do Git. Feche o executável da pasta de saída antes de recompilar.
+O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml), [o aviso](Aviso.xaml) e [o painel F6](Painel.xaml) embutidos. Apenas esse executável é necessário para uso local. Os binários são gerados localmente e ficam fora do Git. Feche o executável da pasta de saída antes de recompilar. O modo de clique requer Windows 10 versão 1607 ou mais recente para lidar com a escala de monitores.
 
 - Sem parâmetros, o script compila apenas o aplicativo.
 - `-Testar` também compila e executa `bin\PrismaTests.exe`. [MotorTests.cs](MotorTests.cs) valida exemplos sintéticos e proteção de itens. [TradeTests.cs](TradeTests.cs) decodifica as consultas sem acesso à rede. [Testes.cs](Testes.cs) verifica a repetição de cópias, a interface, os avisos, os ajustes e o histórico. Os testes não leem a área de transferência e não simulam teclas no cliente.
@@ -135,6 +169,7 @@ O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml) e [o aviso]
 - `-Mercado` acrescenta consultas reais ao PoE2Scout, ao manifesto do StashSage e ao pacote de raros, que pode ser baixado para o cache local. Usa itens fictícios de Conquerors of Wraeclast. Uma mudança de liga ou de cobertura das fontes pode exigir atualizar os testes.
 - [AfixosTests.cs](AfixosTests.cs) e [CraftTests.cs](CraftTests.cs) verificam a leitura em português e inglês, implícitos, híbridos, limites alterados, níveis 82 e 83, encaixes, prioridade por ouro e simulações com dados sintéticos.
 - `-Previas` desenha as janelas em PNG na pasta `bin`. As imagens deste guia vêm de `bin\Trade.png`, `bin\abaixo.png` e `bin\craft.png` com `-Mercado -Previas`. A segunda prévia exige uma cotação confiável das botas abaixo de 250 ex. A suíte online compara o destino das botas com e sem encaixe nos pisos de 50 e 250 ex. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C e Ctrl+Alt+C com o cliente real precisa ser conferida em jogo.
+- [MarcacoesTests.cs](MarcacoesTests.cs) cobre sobreposição de pontos, limites, preços atrasados e total parcial. [CliquesTests.cs](CliquesTests.cs) e [ControleTests.cs](ControleTests.cs) simulam entradas, sem instalar o gancho ou exigir um controle. [Testes.cs](Testes.cs) exercita abertura e retorno do painel em janelas invisíveis. Com `-Previas`, gera também `bin\painel.png` com a barra real e itens fictícios. O teste não valida cliques no PoE 2, controle físico ou monitores com escalas diferentes.
 
 ## Referências
 
