@@ -2,6 +2,8 @@
 // independente da janela principal para funcionar mesmo com ela minimizada.
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -18,14 +20,23 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 
 namespace Triagem
 {
-    sealed class Entrada
+    sealed class Entrada : INotifyPropertyChanged
     {
         internal string Texto;
-        internal Resultado Item;
+        internal Resultado Item, Local;
+        internal Cotacao Preco;
+        internal int Pedido;
+        public event PropertyChangedEventHandler PropertyChanged;
+        internal void Atualizar(Cotacao preco, bool esperando)
+        {
+            Preco = preco;
+            Item = Mercado.Exibir(Local, preco, esperando && Mercado.Raro(Local));
+            if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs(""));
+        }
         public string Titulo { get { return Item.Nome; } }
         public string Destino { get { return Item.Destino; } }
         public Brush Cor { get { return Prisma.ColorFor(Destino); } }
@@ -33,7 +44,7 @@ namespace Triagem
         internal Entrada(string text, Resultado result)
         {
             Texto = text;
-            Item = result;
+            Item = Local = result;
             Hora = DateTime.Now.ToString("HH:mm:ss");
         }
     }
@@ -42,13 +53,16 @@ namespace Triagem
     {
         // Exemplos sintéticos das quatro rotas. O mesmo motor avalia as cópias reais.
         internal static readonly string[] Samples = {
-            "Classe do Item: Botas\nRaridade: Mágico\nBotas Céleres da Brasa\n--------\nEvasão: 146\n--------\n" +
-                "Nível do Item: 72\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo",
+            "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\n" +
+                "Nível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n" +
+                "+102 de vida máxima\n+27% à resistência a dano de frio",
             "Item Class: Body Armours\nRarity: Normal\nSuperior Iron Cuirass\n--------\nQuality: +10% (augmented)\n" +
                 "Armour: 126 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 32",
             "Classe do Item: Luvas\nRaridade: Raro\nGarras de Cinza\nLuvas de Couro\n--------\nEvasão: 32\n--------\n" +
                 "Nível do Item: 24\n--------\n+12 de vida máxima\n+8 de destreza\n+6% à resistência a dano de frio",
-            "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)"
+            "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)",
+            "Classe do Item: Moedas Acumuláveis\nRaridade: Moeda\nOrbe Divino\n--------\nTamanho da Pilha: 3/10",
+            "Item Class: Belts\nRarity: Unique\nHeadhunter\nHeavy Belt\n--------\nItem Level: 81"
         };
 
         internal readonly Window MainWindow = Load("Prisma");
@@ -56,6 +70,9 @@ namespace Triagem
         readonly DispatcherTimer timer = new DispatcherTimer();
         readonly ListBox history;
         readonly CheckBox live;
+        readonly Func<Resultado,string,string,Task<Cotacao>> consultar;
+        bool pricing = true, closed, noticeTest;
+        Entrada noticeEntry;
         Windows.Copies copies;
         Entrada current;
         int example;
@@ -98,8 +115,10 @@ namespace Triagem
             }
         }
 
-        internal Prisma()
+        internal Prisma() : this(new Mercado().Consultar) { }
+        internal Prisma(Func<Resultado,string,string,Task<Cotacao>> quotes)
         {
+            consultar = quotes;
             history = View<ListBox>("History");
             live = View<CheckBox>("Live");
             MainWindow.SourceInitialized += delegate {
@@ -107,6 +126,7 @@ namespace Triagem
                 copies = new Windows.Copies(Handle, Receive);
             };
             MainWindow.Closing += delegate {
+                closed = true;
                 if (copies != null) copies.Enable(false);
                 timer.Stop();
                 Notice.Close();
@@ -140,6 +160,8 @@ namespace Triagem
                 history.Items.Clear();
                 View<TextBox>("Raw").Clear();
                 Notice.Hide();
+                noticeEntry = null;
+                PrepareNotice(null, false);
                 ShowSample(0);
                 UpdateCount();
             };
@@ -175,7 +197,7 @@ namespace Triagem
             bool on = live.IsChecked == true;
             View<System.Windows.Shapes.Ellipse>("Dot").Fill = Paint(on ? "#70E5BE" : "#8593A8");
             Label("Status").Text = (on ? "Ctrl+C ativo no PoE 2" : "Modo manual") +
-                (gold ? "   ·   Prioridade para ouro" : "") + "   ·   Sem cotação ao vivo";
+                (gold ? "   ·   Prioridade para ouro" : "") + (pricing ? "   ·   Cotação automática" : "   ·   Cotação desativada");
         }
 
         void ShowSample(int n)
@@ -223,6 +245,38 @@ namespace Triagem
         {
             current = entry;
             example = sample;
+            View<ScrollViewer>("DetailScroll").ScrollToTop();
+            if (entry == null || !pricing)
+            {
+                if (entry != null) entry.Atualizar(null, false);
+                Render(entry, sample);
+                return;
+            }
+            // O usuário pode copiar outra peça, trocar a liga ou desativar
+            // preços durante o pedido. A resposta só vale para esta versão.
+            int pedido = ++entry.Pedido;
+            var task = consultar(entry.Local, entry.Texto, league);
+            Action concluir = delegate {
+                Cotacao value;
+                // A tarefa já terminou. Não expor detalhes internos de rede ao jogador.
+                try { value = task.GetAwaiter().GetResult(); }
+                catch (Exception) { value = new Cotacao("Sem cotação", "A consulta falhou. A triagem local continua disponível."); }
+                if (closed || pedido != entry.Pedido || !pricing) return;
+                entry.Atualizar(value, false);
+                if (entry != current) return;
+                Render(entry, sample);
+                if (entry == noticeEntry && Notice.IsVisible) PrepareNotice(entry, noticeTest);
+            };
+            if (task.IsCompleted) { concluir(); return; }
+            entry.Atualizar(new Cotacao("Consultando…", "O item é analisado neste computador."), true);
+            Render(entry, sample);
+            task.ContinueWith(delegate {
+                if (!MainWindow.Dispatcher.HasShutdownStarted) MainWindow.Dispatcher.BeginInvoke(concluir);
+            });
+        }
+
+        void Render(Entrada entry, int sample)
+        {
             Status();
             var item = entry == null ? new Resultado {
                 Destino = "Revisar", Nome = "Nenhum item reconhecido",
@@ -252,6 +306,12 @@ namespace Triagem
             Label("Decision").Text = item.Destino;
             Label("Decision").Foreground = accent;
             Label("Summary").Text = item.Resumo;
+            var quote = entry == null ? null : entry.Preco;
+            View<Border>("QuotePanel").Visibility = quote == null ? Visibility.Collapsed : Visibility.Visible;
+            Label("Quote").Text = quote == null ? "" : quote.Titulo;
+            Label("Quote").Foreground = quote == null || quote.Fonte == null ? Paint("#B6C3D2") : accent;
+            Label("QuoteSource").Text = quote == null ? "" : quote.Fonte;
+            Label("QuoteInfo").Text = quote == null ? "" : quote.Detalhe;
             Label("ItemName").Text = item.Nome;
             Label("ItemName").ToolTip = item.Nome;
             var fields = new List<string> { item.Raridade, item.Base, item.Classe };
@@ -276,7 +336,6 @@ namespace Triagem
             Label("LeagueName").Text = entry == null ? "" : league;
             View<Button>("OpenTrade").ToolTip = filters ? "Abre uma busca parcial. Confira e ajuste os filtros no site." :
                                                          "Abre o site da liga sem filtros para esta peça.";
-            View<ScrollViewer>("DetailScroll").ScrollToTop();
         }
 
         void Reason(string text, Brush brush)
@@ -309,11 +368,20 @@ namespace Triagem
             ((TextBlock)Notice.FindName("Source")).Text = test ? "PRISMA   /   TESTE" : "PRISMA";
             ((TextBlock)Notice.FindName("Name")).Text = item == null ? "Cópia incompleta" : item.Nome;
             ((TextBlock)Notice.FindName("Detail")).Text = item == null ? "Copie um item inteiro com Ctrl+C." : item.Resumo;
+            var price = entry == null ? null : entry.Preco;
+            ((StackPanel)Notice.FindName("Values")).Visibility = price == null ? Visibility.Collapsed : Visibility.Visible;
+            ((TextBlock)Notice.FindName("Price")).Foreground = brush;
+            ((TextBlock)Notice.FindName("Price")).Text = price == null ? "" :
+                price.Titulo + (price.AltaDispersao ? " · alta dispersão" : "");
+            ((TextBlock)Notice.FindName("Origin")).Text = price == null ? "" :
+                (price.EstimativaRaro ? "Mediana de 10 anúncios · " : "") + price.Fonte;
         }
 
         internal void ShowNotice(Entrada entry, IntPtr reference, bool test)
         {
             timer.Stop();
+            noticeEntry = entry;
+            noticeTest = test;
             PrepareNotice(entry, test);
             new WindowInteropHelper(Notice).EnsureHandle();
             Windows.Position(Notice, reference, right);
@@ -344,6 +412,7 @@ namespace Triagem
             Label("Validation").Text = "Use o nome em inglês, como Standard.";
             View<Slider>("Duration").Value = seconds;
             View<CheckBox>("Gold").IsChecked = gold;
+            View<CheckBox>("Pricing").IsChecked = pricing;
             View<CheckBox>("Right").IsChecked = right;
             View<CheckBox>("Gold").Focus();
         }
@@ -370,11 +439,16 @@ namespace Triagem
             league = name;
             seconds = (int)View<Slider>("Duration").Value;
             gold = View<CheckBox>("Gold").IsChecked == true;
+            pricing = View<CheckBox>("Pricing").IsChecked == true;
             right = View<CheckBox>("Right").IsChecked == true;
             // Recalcular a sessão inteira evita recomendar dois destinos para a
             // mesma peça depois que a prioridade do jogador muda.
-            foreach (Entrada entry in history.Items) entry.Item = Motor.Avaliar(entry.Texto, gold);
-            history.Items.Refresh();
+            foreach (Entrada entry in history.Items)
+            {
+                entry.Pedido++;
+                entry.Local = Motor.Avaliar(entry.Texto, gold);
+                entry.Atualizar(null, false);
+            }
             if (example >= 0) ShowSample(example); else Display(current, -1);
             CloseDialog();
         }

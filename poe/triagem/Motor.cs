@@ -15,6 +15,7 @@ namespace Triagem
         public string Destino, Nome, Base, Classe, Raridade, Resumo, Acao;
         public List<string> Motivos = new List<string>();
         public int Nivel, Qualidade, Encaixes;
+        internal string MaterialQualidade;
 
         internal Resultado Concluir(string destino, string resumo, string acao, params string[] motivos)
         {
@@ -429,6 +430,7 @@ namespace Triagem
                 string unidade = tipo == Tipo.Arma1 || tipo == Tipo.Arma2 ? "Blacksmith’s Whetstone" :
                     tipo == Tipo.Magia || tipo == Tipo.Cajado ? "Arcanist’s Etcher" :
                     tipo == Tipo.Frasco ? "Glassblower’s Bauble" : "Armourer’s Scrap";
+                r.MaterialQualidade = unidade;
                 if (r.Qualidade > 0)
                 {
                     int q = r.Qualidade / 5;

@@ -13,6 +13,10 @@
       </DockPanel>
       <TextBlock Name="Name" FontSize="15" Foreground="#F2F5FC" FontWeight="SemiBold" Margin="0,6,0,4" TextTrimming="CharacterEllipsis"/>
       <TextBlock Name="Detail" FontSize="14" Foreground="#D1DCEB" LineHeight="20" TextWrapping="Wrap"/>
+      <StackPanel Name="Values" Margin="0,9,0,0">
+        <TextBlock Name="Price" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Name="Origin" Foreground="#B6C3D1" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
     </StackPanel>
   </Border>
 </Window>

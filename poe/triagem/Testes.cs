@@ -2,6 +2,8 @@
 // a árvore visual do próprio app em memória, sem capturar a tela do Windows.
 using System;
 using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
@@ -63,7 +65,15 @@ namespace Triagem
 
         static void Interface(bool save)
         {
-            var ui = new Prisma();
+            TaskCompletionSource<Cotacao> atraso = null;
+            var ui = new Prisma((item, original, liga) => {
+                if (atraso != null) return atraso.Task;
+                int index = Array.IndexOf(Prisma.Samples, original);
+                Cotacao valor = index < 0 || liga != "Conquerors of Wraeclast" ? null : MercadoTests.AoVivo[index];
+                if (valor == null && (index == 2 || index == 3))
+                    valor = new Mercado().Obter(item, original, liga);
+                return Task.FromResult(valor ?? new Cotacao("≈ 7 ex", "Exemplo de teste sem rede.") { Fonte = "Simulação" });
+            });
             new WindowInteropHelper(ui.MainWindow).EnsureHandle();
             new WindowInteropHelper(ui.Notice).EnsureHandle();
             Check(!ui.Notice.ShowActivated && !ui.Notice.IsHitTestVisible && ui.Notice.Topmost, "Janela de aviso");
@@ -71,16 +81,16 @@ namespace Triagem
             var history = ui.View<ListBox>("History");
             var samples = ui.View<Panel>("SampleButtons");
             var decision = ui.View<TextBlock>("Decision");
-            string[] routes = { "Trade", "Salvage", "NPC", "Revisar" };
+            string[] routes = { "Trade", "Salvage", "NPC", "Revisar", "Trade", "Trade" };
             for (int i = 0; i < routes.Length; i++)
             {
                 Click((Button)samples.Children[i]);
                 Check(decision.Text == routes[i], "Exemplo " + i + " deu " + decision.Text);
-                Draw(ui.MainWindow, 906, 649, routes[i], save);
+                Draw(ui.MainWindow, 942, 715, i < 4 ? routes[i] : i == 4 ? "pilha" : "unico", save);
             }
             Check(history.Items.Count == 0, "Exemplos fora do histórico");
             if (save) Icon(ui);
-            foreach (var sample in Prisma.Samples) ui.Receive(sample, IntPtr.Zero);
+            for (int i = 0; i < 4; i++) ui.Receive(Prisma.Samples[i], IntPtr.Zero);
             ui.Receive(Prisma.Samples[3], IntPtr.Zero);
             Check(history.Items.Count == 4 && history.SelectedIndex == 0, "Repetição consecutiva");
             history.SelectedIndex = 2;
@@ -94,20 +104,23 @@ namespace Triagem
             ui.Notice.Hide();
             ui.Notice.Opacity = 1;
             Check(((TextBlock)ui.Notice.FindName("Route")).Text == "Salvage", "Exibir destino no aviso");
-            Draw(ui.Notice, 364, 144, "aviso", save);
-            Draw(ui.MainWindow, 906, 649, "historico", save);
+            Check(!String.IsNullOrWhiteSpace(((TextBlock)ui.Notice.FindName("Price")).Text), "Preço no aviso");
+            Draw(ui.Notice, 364, 198, "aviso", save);
+            Draw(ui.MainWindow, 942, 715, "historico", save);
             Click(ui.View<Button>("Original"));
             Check(ui.View<TextBox>("Raw").Text.Replace("\r", "") == Prisma.Samples[1], "Abrir original");
             Draw(ui.MainWindow, 906, 649, "texto", save);
             Click(ui.View<Button>("Dismiss"));
             Click(ui.View<Button>("Settings"));
             ui.View<CheckBox>("Gold").IsChecked = true;
-            Draw(ui.MainWindow, 906, 649, "ajustes", save);
+            Draw(ui.MainWindow, 942, 715, "ajustes", save);
             ui.View<TextBox>("League").Text = "/teste";
             Click(ui.View<Button>("Save"));
             Check(ui.View<Grid>("Dialog").Visibility == Visibility.Visible, "Rejeitar nome de liga inválido");
             ui.View<TextBox>("League").Text = "Standard";
+            ui.View<CheckBox>("Pricing").IsChecked = false;
             Click(ui.View<Button>("Save"));
+            Check(ui.View<Border>("QuotePanel").Visibility == Visibility.Collapsed, "Desligar cotação");
             Check(decision.Text == "NPC" && ui.View<TextBlock>("LeagueName").Text == "Standard",
                 "Recalcular uma peça visível ao mudar a prioridade");
             Check(history.SelectedIndex == 2 && ((Entrada)history.SelectedItem).Destino == "NPC",
@@ -121,7 +134,27 @@ namespace Triagem
             for (int n = 0; n < 35; n++) ui.Receive(Prisma.Samples[n % 4], IntPtr.Zero);
             Check(history.Items.Count == 30, "Limite do histórico");
             Click(ui.View<Button>("Clear"));
-            Check(history.Items.Count == 0 && ui.View<TextBox>("Raw").Text == "", "Limpar histórico");
+            Check(history.Items.Count == 0 && ui.View<TextBox>("Raw").Text == "" &&
+                ((TextBlock)ui.Notice.FindName("Price")).Text == "", "Limpar histórico e aviso");
+            Click(ui.View<Button>("Settings"));
+            ui.View<CheckBox>("Pricing").IsChecked = true;
+            Click(ui.View<Button>("Save"));
+            atraso = new TaskCompletionSource<Cotacao>();
+            ui.Receive(Prisma.Samples[0], IntPtr.Zero);
+            var antiga = (Entrada)history.SelectedItem;
+            var tarefa = atraso;
+            atraso = null;
+            ui.Receive(Prisma.Samples[4], IntPtr.Zero);
+            string atual = ui.View<TextBlock>("Quote").Text;
+            tarefa.SetResult(new Cotacao("antiga", "resposta fora de ordem"));
+            var limite = DateTime.UtcNow.AddSeconds(3);
+            while (antiga.Preco.Titulo != "antiga" && DateTime.UtcNow < limite)
+            {
+                System.Threading.Thread.Sleep(5);
+                Dispatcher.CurrentDispatcher.Invoke(DispatcherPriority.Background, new Action(delegate {}));
+            }
+            Check(antiga.Preco.Titulo == "antiga" && ui.View<TextBlock>("Quote").Text == atual,
+                "Não mudar o preço de outra peça quando uma resposta atrasada chega");
             ui.MainWindow.Close();
         }
 
@@ -134,6 +167,10 @@ namespace Triagem
                 Console.WriteLine("Motor OK");
                 TradeTests.Run();
                 Console.WriteLine("Links do Trade OK");
+                AtributosTests.Run();
+                CatalogoTests.Run();
+                MercadoTests.Run(Array.IndexOf(args, "--mercado") >= 0);
+                Console.WriteLine("Cotações OK");
                 Check(Windows.IsClient("Path of Exile 2", "PathOfExileSteam"), "Steam");
                 Check(Windows.IsClient("Path of Exile 2", "PathOfExile"), "Cliente independente");
                 Check(!Windows.IsClient("Path of Exile", "PathOfExileSteam"), "Ignorar PoE 1");

@@ -49,10 +49,11 @@ namespace Triagem
             js = Consulta(magico, pt);
             Exigir(js.Contains("armour.boots") && js.Contains("magic") && js.Contains("explicit.stat_3372524247") &&
                 js.Contains("\"min\":31") && !js.Contains("4220027924"), "valor real do sufixo sem o implícito");
-            js = Consulta(magico, Prisma.Samples[0]);
+            var bota = Motor.Avaliar(Prisma.Samples[0], false);
+            js = Consulta(bota, Prisma.Samples[0]);
             Exigir(js.Contains("explicit.stat_2250533757") && js.Contains("\"min\":30") &&
                 js.Contains("explicit.stat_3372524247") && js.Contains("\"min\":31"), "movimento e fogo da bota de exemplo");
-            js = Consulta(magico, Prisma.Samples[0].Replace("30%", "30(25-35)%"));
+            js = Consulta(bota, Prisma.Samples[0].Replace("30%", "30(25-35)%"));
             Exigir(js.Contains("2250533757") && js.Contains("\"min\":30"), "movimento em cópia avançada");
             js = Consulta(magico, pt + "\n30% increased Movement Speed\n+26% to Lightning Resistance\n+30 to Intelligence");
             Exigir(js.Contains("2250533757") && js.Contains("1671376347") &&

@@ -1,16 +1,16 @@
 # Prisma · Triagem de itens do Path of Exile 2
 
-O Prisma é um aplicativo portátil para Windows. Ao copiar um item, você recebe uma indicação de **Trade**, **Salvage**, **NPC** ou **Revisar**, acompanhada dos motivos. A análise é local e funciona em português e inglês. Os critérios seguem o [guia de loot](../mirror/loot.md) e servem para selecionar o que merece uma pesquisa de preço. O aplicativo não vende, recicla nem altera itens.
+O Prisma é um aplicativo portátil para Windows. Ao copiar um item, você recebe uma indicação de **Trade**, **Salvage**, **NPC** ou **Revisar**. A versão 0.2 mostra também uma cotação automática quando há dados suficientes. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
 
-![Prisma com um exemplo fictício de botas mágicas para consultar no Trade](prisma.png)
+![Prisma com a mediana de anúncios para um exemplo fictício de botas raras](prisma.png)
 
 ## Como usar
 
-1. Abra `Prisma.exe`. Para testar sem o jogo, alterne entre **Botas**, **Peitoral**, **Luvas** e **Anel**. Clique em **Testar aviso** para ver como a sugestão aparece durante a partida.
+1. Abra `Prisma.exe`. A cotação começa ligada. Para testar sem o jogo, alterne entre **Botas**, **Peitoral**, **Luvas**, **Anel**, **Moeda** e **Único**. Clique em **Testar aviso** para ver a recomendação e o preço sobre as outras janelas.
 2. Ative **Triagem no jogo**. Deixe o Prisma aberto, mesmo minimizado. Use o PoE 2 em janela ou janela sem bordas.
 3. Com o cursor sobre um item no inventário, pressione **Ctrl+C**. O aviso aparece por cinco segundos no canto superior esquerdo, sem tomar o foco ou interceptar cliques. Solte C antes da próxima cópia.
 4. Na janela principal, selecione uma peça no **Histórico** para rever a decisão. **Ver texto** exibe a cópia original. **Limpar** remove as peças da sessão.
-5. Em **Ajustes**, altere a duração e o canto do aviso, a liga do Trade e a opção **Priorizar ouro**. Esta opção recalcula também o histórico. Quando a alternativa for reciclar uma peça fraca, o aplicativo passa a sugerir NPC. A configuração inicial usa Conquerors of Wraeclast. As preferências duram até fechar a janela.
+5. Em **Ajustes**, escolha a liga do Trade e das cotações, altere o aviso ou desligue **Cotação automática**. A opção **Priorizar ouro** sugere NPC para peças fracas que também renderiam materiais. A configuração inicial usa Conquerors of Wraeclast. As preferências duram até fechar a janela.
 
 **Modo manual.** Copie o item no jogo, volte ao Prisma e pressione **Ctrl+V** ou clique em **Colar item**. Esse modo funciona mesmo com a triagem no jogo desligada. A análise aceita uma peça por vez.
 
@@ -30,12 +30,32 @@ Alguns critérios em [Motor.cs](Motor.cs) são deliberadamente conservadores.
 - Exemplos de sinais moderados incluem 25% de movimento nas botas, +70 de vida, 25% de resistência a um elemento ou 15% de resistência a caos. Um sinal isolado já protege a peça de uma recomendação de descarte.
 - Entre os sinais fortes estão 35% de movimento, +2 em níveis de habilidades e +35 de Espírito em peitoral ou acessório. Para armas marciais, o motor soma as médias dos danos exibidos e multiplica pelos ataques por segundo. Os pisos de pesquisa direta são 300 DPS para armas de uma mão e 500 para as de duas mãos.
 - Bases normais e mágicas a partir do nível de item 75 ficam protegidas. A partir de 82, a recomendação tende a ser Trade. Os limites são ajustáveis no código e não representam preços ou garantias de venda.
-- A leitura reconhece alguns modificadores avançados e intervalos de rolagem. Uma linha desconhecida impede indicar NPC ou Salvage. Acessórios sem sinais suficientes vão para revisão. O Prisma não conhece seu personagem, o inventário, as necessidades da sua build ou os preços atuais.
+- A leitura reconhece alguns modificadores avançados e intervalos de rolagem. Uma linha desconhecida impede indicar NPC ou Salvage. Acessórios sem sinais suficientes vão para revisão. O Prisma não conhece seu personagem, inventário ou as necessidades da sua build.
 - A estimativa soma um fragmento de Artífice por encaixe e uma unidade do material correspondente a cada 5% de qualidade normal. Uma sobra pode render outra unidade. **Reciclar destrói a peça e pode destruir os encaixáveis.** Confira a prévia antes de confirmar qualquer ação.
 
-## Consulta de preços
+## Cotação automática
 
-**Comparar no Trade** abre o site oficial no navegador, com filtros parciais gerados por [Trade.cs](Trade.cs). Confirme a liga, os filtros, a corrupção, a qualidade, a base e o nível do item. O site pode pedir login. O Prisma não consulta anúncios em segundo plano nem calcula um preço de venda.
+A janela e o aviso exibem a estimativa, a fonte e a data. **Ex** significa Exalted Orb e **div** significa Divine Orb. Os valores servem para comparar ofertas. Preços anunciados podem divergir dos preços de venda.
+
+### Raros identificados
+
+[Atributos.cs](Atributos.cs) extrai os modificadores e os totais de defesa ou dano. [Vizinhos.cs](Vizinhos.cs) procura os dez anúncios mais próximos no conjunto da mesma liga e categoria, usando as matrizes publicadas pelo [StashSage](https://rheinze08.github.io/StashSage/). As armaduras são separadas pelo tipo de defesa. O cálculo considera os pesos, as médias e as escalas de cada coluna e aplica a janela de preços indicada no pacote.
+
+- **Preço** é a mediana dos dez anúncios em ex, conforme o câmbio da amostra. A faixa central vai do terceiro ao oitavo preço em ordem crescente. O aviso de alta dispersão aparece quando o oitavo supera cinco vezes o terceiro. Abra o Trade para comparar as ofertas atuais.
+- **Data do modelo** indica o treino do conjunto. Os anúncios podem ser anteriores. O algoritmo é uma implementação própria de vizinhos próximos e dispensa o serviço de previsão, a chave e o aplicativo do StashSage.
+- **Cobertura** inclui armas, armaduras, escudos, focos, anéis, amuletos, cintos e aljavas compatíveis. O Prisma exige nível do item 65 ou superior, pelo menos dois atributos válidos além dos totais e no máximo um atributo ignorado. Nesse último caso, exige pelo menos três reconhecidos. A distância quadrática ponderada do décimo vizinho deve ser de até 0,64. São critérios de triagem do Prisma.
+- **Proteção** suspende uma recomendação de NPC ou Salvage enquanto a cotação de um raro elegível está em andamento. Uma mediana de pelo menos 5 ex muda essa recomendação para **Revisar**. O piso conservador segue o exemplo de progressão do guia. Uma cotação baixa nunca autoriza descartar uma peça protegida.
+- **Limites** incluem bases normais, mágicos, joias, estados especiais, runas inseridas e atributos não traduzidos. A comparação pode deixar de fora diferenças importantes, como a base exata e o espaço livre para crafting. Os dados de anúncios favorecem peças que alguém já considerou vendáveis. A estimativa pode supervalorizar itens comuns.
+
+### Únicos, moedas e materiais
+
+[Catalogo.cs](Catalogo.cs) usa a [API pública do PoE2Scout](https://github.com/poe2scout/poe2scout#api). A unidade de referência é verificada no catálogo da própria liga. O valor de uma pilha usa a quantidade atual. Para um único compatível, o nome e a base devem coincidir. A cotação geral não diferencia todos os valores de atributos. Há traduções para moedas, materiais e alguns únicos em português. Se um nome não for reconhecido, tente a cópia em inglês.
+
+**Materiais** indica o valor estimado dos produtos da bancada. A indicação continua disponível com prioridade para ouro. Se houver sobra de qualidade, a faixa inclui a possibilidade de outra unidade. O Prisma não estima a quantia em ouro que o NPC vai pagar. Ausência de preço, liga incorreta, variante ambígua e falha de conexão nunca são interpretadas como preço zero.
+
+### Conferência no jogo
+
+**Comparar no Trade** abre o site oficial no navegador, com filtros parciais gerados por [Trade.cs](Trade.cs). Confirme a liga, os filtros, a corrupção, a qualidade, a base e o nível do item. O site pode pedir login. O Prisma não consulta os endpoints internos do Trade.
 
 - Para únicos identificados e bases normais, a consulta por nome exige a cópia do jogo em inglês.
 - Para botas, luvas, elmos, peitorais, cintos, anéis e amuletos mágicos ou raros, a busca considera a classe, a raridade e até três modificadores explícitos reconhecidos. Usa o movimento integral e 90% dos outros valores selecionados, arredondados para baixo. Entre os filtros estão vida, Espírito, resistências e atributos.
@@ -46,6 +66,12 @@ Alguns critérios em [Motor.cs](Motor.cs) são deliberadamente conservadores.
 A triagem no jogo começa desativada. Ao ativá-la, [Windows.cs](Windows.cs) recebe notificações de cópia do Windows. A leitura automática exige o PoE 2 em primeiro plano, uma sequência nova de cópia e Ctrl+C pressionado. Se o Windows informar outra aplicação como dona da cópia, o evento é descartado. Cada comando lê o texto uma única vez. Não há captura de tela, envio de teclas, acesso à memória ou aos arquivos do jogo. O aplicativo não precisa de senha, cookie ou chave de API.
 
 O histórico contém até 30 cópias reconhecidas em memória. A repetição imediata da mesma peça atualiza sua entrada. Nenhum arquivo de histórico é salvo. A área de transferência do próprio Windows permanece inalterada pelo Prisma. Só o botão do Trade abre o navegador, com a liga e os critérios aplicáveis. O link não inclui a cópia completa nem notas do item.
+
+Com a cotação ligada, [Mercado.cs](Mercado.cs) e [Fontes.cs](Fontes.cs) usam tabelas públicas. A cotação pode começar com o exemplo inicial. As requisições automáticas não incluem o texto, nome, atributos ou notas do item.
+
+- O PoE2Scout recebe pedidos da lista de ligas e do catálogo da liga pública correspondente. O catálogo fica em memória por 15 minutos e é renovado sob demanda. Se a rede falhar, o Prisma identifica a leitura antiga com **Cache** por até seis horas. Ao fechar, o catálogo é descartado.
+- O pacote de raros fica em `%LOCALAPPDATA%\PrismaPoE2`. A [edição 1.0.4](https://github.com/rheinze08/StashSage/releases/tag/v1.0.4) tem aproximadamente 55 MB e corresponde a Conquerors of Wraeclast. A primeira execução pode baixar o pacote. A consulta ao manifesto público de atualizações é diária, sob demanda, com espera de 30 minutos após falha. Cada edição é conferida pelo tamanho, pelo SHA-256 e pelo formato. O programa lê dados numéricos do ZIP sem extrair ou executar programas. Arquivos de versões anteriores podem ser removidos com o Prisma fechado. O limite de idade do modelo é de 14 dias e a liga precisa coincidir.
+- O pacote é obtido do autor. Seus dados e os programas de terceiros ficam fora deste repositório. Consulte o [aviso de licença do projeto StashSage](StashSage-LICENSE.txt).
 
 ## Compilar e testar
 
@@ -60,7 +86,9 @@ O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml) e [o aviso]
 
 - Sem parâmetros, o script compila apenas o aplicativo.
 - `-Testar` também compila e executa `bin\PrismaTests.exe`. [MotorTests.cs](MotorTests.cs) valida exemplos sintéticos e proteção de itens. [TradeTests.cs](TradeTests.cs) decodifica as consultas sem acesso à rede. [Testes.cs](Testes.cs) verifica a repetição de cópias, a interface, os avisos, os ajustes e o histórico. Os testes não leem a área de transferência e não simulam teclas no cliente.
-- `-Previas` executa os testes e desenha as janelas em PNG na pasta `bin` com dados fictícios. A imagem deste guia vem de `bin\Trade.png`. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C com o cliente real precisa ser conferida em jogo.
+- [AtributosTests.cs](AtributosTests.cs), [CatalogoTests.cs](CatalogoTests.cs) e [MercadoTests.cs](MercadoTests.cs) testam interpretação, preços, vizinhos, falha de rede, validade do cache e isolamento por liga. Os testes padrão são offline.
+- `-Mercado` acrescenta consultas reais ao PoE2Scout, ao manifesto do StashSage e ao pacote de raros, que pode ser baixado para o cache local. Usa itens fictícios de Conquerors of Wraeclast. Uma mudança de liga ou de cobertura das fontes pode exigir atualizar os testes.
+- `-Previas` desenha as janelas em PNG na pasta `bin`. A imagem deste guia vem de `bin\Trade.png` com `-Mercado -Previas`. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C com o cliente real precisa ser conferida em jogo.
 
 ## Referências
 

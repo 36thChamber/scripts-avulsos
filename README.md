@@ -10,4 +10,4 @@ Repositório pessoal para consultas, scripts e utilitários sem outro projeto as
 - [Busca de equipamentos no Trade do PoE 2](poe/trade2/README.md) — prepara links por atributos e preço sem acessar a rede e inclui consulta pontual para uso autorizado.
 - [Guia do Monge para o Build Planner do PoE 2](poe/buildplanner/README.md) — confere a árvore da troca para Whirling Assault e cria um arquivo local com dicas em português.
 - [Do primeiro Divine ao primeiro Mirror no PoE 2](poe/mirror/README.md) — rotas de farm, avaliação de loot, crafting e painel offline para medir patrimônio e lucro por hora.
-- [Prisma · Triagem de itens do PoE 2](poe/triagem/README.md) — aplicativo para Windows que lê a cópia de uma peça e recomenda Trade, Salvage, NPC ou revisão.
+- [Prisma · Triagem de itens do PoE 2](poe/triagem/README.md) — aplicativo para Windows com cotação automática de raros, únicos, moedas e materiais e indicação de Trade, Salvage, NPC ou revisão.
