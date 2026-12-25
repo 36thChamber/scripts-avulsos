@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.blend*
+*.wav
+*.dat
+*.mp4
+quadro-*.png
+teste-*.png

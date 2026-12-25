@@ -2,6 +2,7 @@
 
 Repositório pessoal para consultas, scripts e utilitários sem outro projeto associado.
 
+- [Não estamos sozinhos na pregação](animacao/README.md) — cria um curta em 3D no Blender e monta o vídeo com trilha instrumental e legendas em português.
 - [Seleção de fotos para vídeo](fotos/README.md) — compara resoluções, ajuda a conferir rostos e cria uma galeria local com cópias das fotos escolhidas.
 - [Montagem de vídeo com legendas](fotos/video/README.md) — reúne fotos inteiras, clipe falado e música em Full HD e confere o enquadramento de cada foto.
 - [Revisão de índices e resumos Markdown](memoria/README.md) — dois utilitários Python com planos JSON de exemplo.
