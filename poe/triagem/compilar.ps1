@@ -20,11 +20,11 @@ try {
         "/reference:$framework\WPF\PresentationCore.dll", "/reference:$framework\WPF\PresentationFramework.dll",
         "/reference:$framework\WPF\WindowsBase.dll",
         '/resource:Prisma.xaml,Prisma.xaml', '/resource:Aviso.xaml,Aviso.xaml',
-        'Prisma.cs', 'Windows.cs', 'Motor.cs', 'Trade.cs',
+        'Prisma.cs', 'Windows.cs', 'Motor.cs', 'Trade.cs', 'Perfis.cs',
         'Atributos.cs', 'Catalogo.cs', 'Vizinhos.cs', 'Fontes.cs', 'Mercado.cs'
     )
     if ($Testar -or $Previas -or $Mercado) {
-        & $compiler /target:exe /main:Triagem.Testes /out:bin\PrismaTests.exe @common MotorTests.cs TradeTests.cs Testes.cs CatalogoTests.cs AtributosTests.cs MercadoTests.cs
+        & $compiler /target:exe /main:Triagem.Testes /out:bin\PrismaTests.exe @common MotorTests.cs TradeTests.cs Testes.cs CatalogoTests.cs AtributosTests.cs MercadoTests.cs PerfisTests.cs
         if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar os testes.' }
         $options = @()
         if ($Previas) { $options += '--previas' }

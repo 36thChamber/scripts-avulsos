@@ -52,8 +52,40 @@ namespace Triagem
             var cotacao = Vizinhos.Comparar(m, alvo, now);
             Check(cotacao != null && cotacao.EstimativaRaro && cotacao.ValorEx == 5.5, "Mediana dos dez vizinhos");
             var fraco = Motor.Avaliar(Prisma.Samples[2], false);
-            Check(Mercado.Exibir(fraco, cotacao, false).Destino == "Revisar" && fraco.Destino == "NPC", "Suspender o descarte");
-            Check(Mercado.Exibir(item, cotacao, false).Destino == "Trade", "Não desvalorizar uma peça");
+            Check(Mercado.Exibir(fraco, cotacao, false, 5).Destino == "Revisar" && fraco.Destino == "NPC", "Suspender o descarte");
+            Check(Mercado.Exibir(fraco, cotacao, false, 50).Destino == "NPC", "Aplicar o novo piso de revisão");
+            var incerta = new Cotacao("≈ 50 ex", "", 49.99) { EstimativaRaro = true, AltaDispersao = true };
+            Check(Mercado.Exibir(fraco, incerta, false, 250).Destino == "Revisar", "Proteger amostras dispersas");
+            Check(incerta.TituloPara(50) == "≈ 49,99 ex" && incerta.TituloPara(250) == incerta.Titulo,
+                "Evitar arredondar a estimativa até o piso");
+            Check(new Cotacao("≈ 50 ex", "", 49.999).TituloPara(50) == "< 50 ex", "Precisão além dos centésimos");
+            var botas = Motor.Avaliar(Prisma.Samples[0], false);
+            var bancada = Motor.Avaliar(Prisma.Samples[1], false);
+            var protegido = Motor.Avaliar(Prisma.Samples[3], false);
+            var unico = Motor.Avaliar(Prisma.Samples[5], false);
+            var materiais = new Cotacao("Materiais ≈ 600 ex", "Apenas produtos");
+            Check(Mercado.Exibir(bancada, materiais, false, 5).Destino == "Salvage", "Separar o valor dos materiais");
+            Check(Mercado.Exibir(botas, null, false, 250) == botas, "Sem filtro no modo local");
+            Check(Mercado.Exibir(botas, null, true, 50).Destino == "Revisar", "Aguardar preço");
+            foreach (double? valor in new double?[] { null, 0, Double.NaN, Double.PositiveInfinity })
+                Check(Mercado.Exibir(botas, new Cotacao("Sem preço", "", valor), false, 50).Destino == "Revisar",
+                    "Proteger candidato a Trade sem preço válido");
+            foreach (int piso in new[] { 5, 50, 73, 100, 250 })
+            {
+                var abaixo = new Cotacao("Arredondado", "", piso - .01) { EstimativaRaro = true };
+                var exato = new Cotacao("Exato", "", piso) { EstimativaRaro = true };
+                var acima = new Cotacao("Acima", "", piso + .01);
+                foreach (var candidato in new[] { botas, item, unico })
+                {
+                    Check(Mercado.Exibir(candidato, abaixo, false, piso).Destino == "Revisar", "Piso sem arredondar");
+                    Check(Mercado.Exibir(candidato, exato, false, piso).Destino == "Trade", "Incluir o piso");
+                    Check(Mercado.Exibir(candidato, acima, false, piso).Destino == "Trade", "Incluir acima do piso");
+                }
+                Check(Mercado.Exibir(protegido, exato, false, piso).Destino == "Revisar", "Manter proteção");
+                Check(Mercado.Exibir(fraco, exato, false, piso).Destino == "Revisar", "Rever NPC no piso");
+                Check(Mercado.Exibir(bancada, exato, false, piso).Destino == "Revisar", "Rever Salvage no piso");
+                Check(Mercado.Exibir(item, abaixo, false, piso).Resumo.Contains("pilha"), "Considerar a pilha");
+            }
             alvo.Valores["vida"] = 200;
             Check(Vizinhos.Comparar(m, alvo, now) == null, "Não extrapolar");
             if (!live) return;

@@ -63,19 +63,47 @@ namespace Triagem
                 png.Save(output);
         }
 
+        // Fechar antes do temporizador de gravação e conferir a primeira
+        // decisão da sessão seguinte, sem usar o diretório do jogador.
+        static void Reabrir()
+        {
+            string caminho = Path.GetTempFileName();
+            Func<Prisma> abrir = () => new Prisma((item, texto, liga) =>
+                Task.FromResult(new Cotacao("≈ 75 ex", "Simulação", 75)), caminho);
+            try
+            {
+                var primeira = abrir();
+                Click((Button)primeira.View<Panel>("Presets").Children[2]);
+                primeira.View<Slider>("Minimum").Value = 76;
+                primeira.MainWindow.Close();
+                var segunda = abrir();
+                Check(segunda.View<Slider>("Minimum").Value == 76 && segunda.View<TextBlock>("Decision").Text == "Revisar",
+                    "Reabrir com o piso personalizado");
+                Click(segunda.View<Button>("ResetProfile"));
+                Check(segunda.View<Slider>("Minimum").Value == 100, "Lembrar a seleção de Strict");
+                segunda.MainWindow.Close();
+            }
+            finally { File.Delete(caminho); }
+        }
+
         static void Interface(bool save)
         {
             TaskCompletionSource<Cotacao> atraso = null;
+            int consultas = 0;
             var ui = new Prisma((item, original, liga) => {
+                consultas++;
                 if (atraso != null) return atraso.Task;
                 int index = Array.IndexOf(Prisma.Samples, original);
-                Cotacao valor = index < 0 || liga != "Conquerors of Wraeclast" ? null : MercadoTests.AoVivo[index];
+                if (index < 0) return Task.FromResult(new Cotacao("≈ 50 ex", "Teste do piso.", 50) { EstimativaRaro = true });
+                Cotacao valor = liga != "Conquerors of Wraeclast" ? null : MercadoTests.AoVivo[index];
                 if (valor == null && (index == 2 || index == 3))
                     valor = new Mercado().Obter(item, original, liga);
-                return Task.FromResult(valor ?? new Cotacao("≈ 7 ex", "Exemplo de teste sem rede.") { Fonte = "Simulação" });
+                return Task.FromResult(valor ?? new Cotacao(index == 1 ? "Materiais" : "≈ 110 ex",
+                    "Exemplo de teste sem rede.", index == 1 ? (double?)null : 110) { Fonte = "Simulação", EstimativaRaro = index == 0 });
             });
             new WindowInteropHelper(ui.MainWindow).EnsureHandle();
             new WindowInteropHelper(ui.Notice).EnsureHandle();
+            Reabrir();
             Check(!ui.Notice.ShowActivated && !ui.Notice.IsHitTestVisible && ui.Notice.Topmost, "Janela de aviso");
             Check(!ui.View<CheckBox>("Live").IsChecked.Value, "Iniciar sem ler a área de transferência");
             var history = ui.View<ListBox>("History");
@@ -85,11 +113,51 @@ namespace Triagem
             for (int i = 0; i < routes.Length; i++)
             {
                 Click((Button)samples.Children[i]);
-                Check(decision.Text == routes[i], "Exemplo " + i + " deu " + decision.Text);
+                string esperado = routes[i];
+                if (esperado == "Trade" && MercadoTests.AoVivo[i] != null && MercadoTests.AoVivo[i].ValorEx < 50)
+                    esperado = "Revisar";
+                Check(decision.Text == esperado, "Exemplo " + i + " deu " + decision.Text);
                 Draw(ui.MainWindow, 942, 715, i < 4 ? routes[i] : i == 4 ? "pilha" : "unico", save);
             }
             Check(history.Items.Count == 0, "Exemplos fora do histórico");
             if (save) Icon(ui);
+            // Fixar o preço em 50 ex mesmo na suíte online. O mesmo resultado
+            // deve acompanhar a seleção, o histórico e o aviso sem nova consulta.
+            var presets = ui.View<Panel>("Presets");
+            var slider = ui.View<Slider>("Minimum");
+            Check(slider.Value == 50 && ui.View<TextBlock>("Floor").Text == "50 ex", "Medium inicial");
+            ui.Receive(Prisma.Samples[0].Replace("Passos da Brasa", "Teste A"), IntPtr.Zero);
+            var anterior = (Entrada)history.SelectedItem;
+            ui.Receive(Prisma.Samples[0].Replace("Passos da Brasa", "Teste B"), IntPtr.Zero);
+            int iniciais = consultas;
+            Check(decision.Text == "Trade", "Trade a partir de 50 ex");
+            ui.Notice.Opacity = 0;
+            ui.ShowNotice((Entrada)history.SelectedItem, new WindowInteropHelper(ui.MainWindow).Handle, true);
+            Click(ui.View<Button>("Plus"));
+            Check(slider.Value == 51 && decision.Text == "Revisar" && anterior.Destino == "Revisar", "Subir um ex e recalcular");
+            Check(((TextBlock)ui.Notice.FindName("Source")).Text.Contains("Medium · 51 ex") &&
+                  ((TextBlock)ui.Notice.FindName("Route")).Text == "Revisar", "Atualizar o aviso visível");
+            ui.Notice.Hide();
+            ui.Notice.Opacity = 1;
+            Click((Button)presets.Children[0]);
+            Check(slider.Value == 5 && decision.Text == "Trade" && !ui.View<Button>("Minus").IsEnabled, "Soft");
+            Click((Button)presets.Children[2]);
+            Check(slider.Value == 100 && decision.Text == "Revisar", "Strict");
+            slider.Value = 49;
+            Check(decision.Text == "Trade", "Personalizar Strict");
+            Click((Button)presets.Children[3]);
+            Check(slider.Value == 250 && decision.Text == "Revisar" && !ui.View<Button>("Plus").IsEnabled, "Uber Strict");
+            Draw(ui.MainWindow, 942, 715, "uber", save);
+            Click((Button)presets.Children[2]);
+            Check(slider.Value == 49, "Lembrar Strict personalizado");
+            Click(ui.View<Button>("ResetProfile"));
+            Check(slider.Value == 100, "Restaurar apenas Strict");
+            Click((Button)presets.Children[1]);
+            Check(slider.Value == 51, "Preservar o ajuste de Medium");
+            Click(ui.View<Button>("Minus"));
+            Check(slider.Value == 50 && anterior.Destino == "Trade" && decision.Text == "Trade" &&
+                consultas == iniciais, "Reusar as cotações ao trocar de perfil");
+            Click(ui.View<Button>("Clear"));
             for (int i = 0; i < 4; i++) ui.Receive(Prisma.Samples[i], IntPtr.Zero);
             ui.Receive(Prisma.Samples[3], IntPtr.Zero);
             Check(history.Items.Count == 4 && history.SelectedIndex == 0, "Repetição consecutiva");
@@ -121,6 +189,7 @@ namespace Triagem
             ui.View<CheckBox>("Pricing").IsChecked = false;
             Click(ui.View<Button>("Save"));
             Check(ui.View<Border>("QuotePanel").Visibility == Visibility.Collapsed, "Desligar cotação");
+            Check(ui.View<TextBlock>("FloorHint").Text == "Piso pausado", "Pausar piso sem preços");
             Check(decision.Text == "NPC" && ui.View<TextBlock>("LeagueName").Text == "Standard",
                 "Recalcular uma peça visível ao mudar a prioridade");
             Check(history.SelectedIndex == 2 && ((Entrada)history.SelectedItem).Destino == "NPC",
@@ -142,11 +211,13 @@ namespace Triagem
             atraso = new TaskCompletionSource<Cotacao>();
             ui.Receive(Prisma.Samples[0], IntPtr.Zero);
             var antiga = (Entrada)history.SelectedItem;
+            Check(antiga.Pendente && decision.Text == "Revisar", "Aguardar preço para indicar Trade");
             var tarefa = atraso;
             atraso = null;
             ui.Receive(Prisma.Samples[4], IntPtr.Zero);
+            Click((Button)presets.Children[2]);
             string atual = ui.View<TextBlock>("Quote").Text;
-            tarefa.SetResult(new Cotacao("antiga", "resposta fora de ordem"));
+            tarefa.SetResult(new Cotacao("antiga", "resposta fora de ordem", 60) { EstimativaRaro = true });
             var limite = DateTime.UtcNow.AddSeconds(3);
             while (antiga.Preco.Titulo != "antiga" && DateTime.UtcNow < limite)
             {
@@ -155,6 +226,7 @@ namespace Triagem
             }
             Check(antiga.Preco.Titulo == "antiga" && ui.View<TextBlock>("Quote").Text == atual,
                 "Não mudar o preço de outra peça quando uma resposta atrasada chega");
+            Check(!antiga.Pendente && antiga.Destino == "Revisar", "Aplicar o novo piso à resposta atrasada");
             ui.MainWindow.Close();
         }
 
@@ -167,6 +239,8 @@ namespace Triagem
                 Console.WriteLine("Motor OK");
                 TradeTests.Run();
                 Console.WriteLine("Links do Trade OK");
+                PerfisTests.Run();
+                Console.WriteLine("Perfis, limites e persistência OK");
                 AtributosTests.Run();
                 CatalogoTests.Run();
                 MercadoTests.Run(Array.IndexOf(args, "--mercado") >= 0);

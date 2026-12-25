@@ -1,6 +1,7 @@
 // Duas fontes com semânticas diferentes. A amostra de raros é uma referência
 // de anúncios. A cotação dos materiais nunca representa o preço da peça inteira.
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
 
 namespace Triagem
@@ -15,6 +16,16 @@ namespace Triagem
             Titulo = titulo;
             Detalhe = detalhe;
             ValorEx = valorEx;
+        }
+
+        // O resumo usual dos raros usa uma casa decimal. Evitar que 49,99
+        // apareça como 50 ao lado de uma recomendação abaixo desse piso.
+        internal string TituloPara(int piso)
+        {
+            if (!(ValorEx < piso && ValorEx >= piso - .05)) return Titulo;
+            double valor = Math.Round(ValorEx.Value, 2, MidpointRounding.AwayFromZero);
+            return valor >= piso ? "< " + piso + " ex" :
+                "≈ " + valor.ToString("0.00", CultureInfo.GetCultureInfo("pt-BR")) + " ex";
         }
     }
 
@@ -67,20 +78,41 @@ namespace Triagem
             return new Cotacao("Sem cotação", motivo);
         }
 
-        // Uma estimativa pode suspender um descarte. Um preço baixo ou ausente
-        // nunca derruba uma recomendação de Trade nem libera uma peça protegida.
-        internal static Resultado Exibir(Resultado baseLocal, Cotacao preco, bool pendente)
+        // Comparar o preço da peça (ou a pilha inteira) sem arredondar. Um
+        // piso de anúncio mais alto não autoriza destruir uma peça protegida.
+        internal static Resultado Exibir(Resultado baseLocal, Cotacao preco, bool pendente, int piso)
         {
-            if (baseLocal.Destino != "NPC" && baseLocal.Destino != "Salvage") return baseLocal;
-            if (!pendente && (preco == null || !preco.EstimativaRaro || !(preco.ValorEx >= 5))) return baseLocal;
+            if (baseLocal.Destino == "Revisar" || (preco == null && !pendente)) return baseLocal;
+            bool candidato = baseLocal.Destino == "Trade";
+            bool temPreco = preco != null && preco.ValorEx > 0 && !Double.IsInfinity(preco.ValorEx.Value);
+            bool atinge = temPreco && preco.ValorEx >= piso;
+            if (candidato && !pendente && atinge) return baseLocal;
+            // A estimativa dos materiais não tem ValorEx. Ela nunca suspende
+            // a sugestão da bancada ou do NPC por superar o piso de venda.
+            bool incerto = preco != null && preco.EstimativaRaro && preco.AltaDispersao;
+            if (!candidato && !(pendente && Raro(baseLocal)) && !incerto &&
+                !(atinge && preco.EstimativaRaro)) return baseLocal;
             var aviso = new Resultado {
                 Nome = baseLocal.Nome, Base = baseLocal.Base, Classe = baseLocal.Classe,
                 Nivel = baseLocal.Nivel, Raridade = baseLocal.Raridade, Qualidade = baseLocal.Qualidade,
                 Encaixes = baseLocal.Encaixes
             };
-            return aviso.Revisar(pendente ? "Aguarde a comparação com anúncios de raros." :
-                "Confira o preço antes de descartar esta peça.",
-                pendente ? "A análise de preço está em andamento." : "A mediana dos anúncios atingiu o piso de revisão de 5 ex.");
+            if (pendente)
+                return aviso.Revisar("Consultando o preço da peça.", "Aguarde antes de vender ou reciclar.");
+            if (!candidato && incerto)
+                return aviso.Revisar("Os preços dos anúncios variam muito.",
+                    "Confira peças parecidas antes de vender ou reciclar.");
+            if (!candidato)
+                return aviso.Revisar("Confira o preço antes de descartar esta peça.",
+                    "A mediana dos anúncios atingiu o piso de " + piso + " ex.");
+            if (!temPreco)
+                return aviso.Revisar("Sem preço confirmado para o piso de " + piso + " ex.",
+                    baseLocal.Resumo);
+            if (baseLocal.Raridade == "Moeda")
+                return aviso.Concluir("Revisar", "A pilha está abaixo do piso de " + piso + " ex.",
+                    "Junte mais unidades antes de anunciar.", "O piso considera o valor da pilha completa.");
+            return aviso.Concluir("Revisar", "Abaixo do piso de " + piso + " ex para anunciar.",
+                "Confira o uso na sua build e os modificadores antes de descartar.", baseLocal.Resumo);
         }
     }
 }

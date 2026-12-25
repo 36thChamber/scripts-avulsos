@@ -20,7 +20,7 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 
 namespace Triagem
 {
@@ -29,12 +29,14 @@ namespace Triagem
         internal string Texto;
         internal Resultado Item, Local;
         internal Cotacao Preco;
+        internal bool Pendente;
         internal int Pedido;
         public event PropertyChangedEventHandler PropertyChanged;
-        internal void Atualizar(Cotacao preco, bool esperando)
+        internal void Atualizar(Cotacao preco, bool esperando, int piso)
         {
             Preco = preco;
-            Item = Mercado.Exibir(Local, preco, esperando && Mercado.Raro(Local));
+            Pendente = esperando;
+            Item = Mercado.Exibir(Local, preco, esperando, piso);
             if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs(""));
         }
         public string Titulo { get { return Item.Nome; } }
@@ -68,6 +70,10 @@ namespace Triagem
         internal readonly Window MainWindow = Load("Prisma");
         internal readonly Window Notice = Load("Aviso");
         readonly DispatcherTimer timer = new DispatcherTimer();
+        readonly DispatcherTimer saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
+        readonly Perfis perfis;
+        readonly string profilePath;
+        bool saveFailed;
         readonly ListBox history;
         readonly CheckBox live;
         readonly Func<Resultado,string,string,Task<Cotacao>> consultar;
@@ -115,18 +121,23 @@ namespace Triagem
             }
         }
 
-        internal Prisma() : this(new Mercado().Consultar) { }
-        internal Prisma(Func<Resultado,string,string,Task<Cotacao>> quotes)
+        internal Prisma() : this(new Mercado().Consultar, System.IO.Path.Combine(Pacotes.Pasta, "perfis.json")) { }
+        // Os testes usam um perfil isolado e nunca gravam nos ajustes do jogador.
+        internal Prisma(Func<Resultado,string,string,Task<Cotacao>> quotes, string caminho = null)
         {
             consultar = quotes;
+            profilePath = caminho;
+            perfis = Perfis.Carregar(caminho);
             history = View<ListBox>("History");
             live = View<CheckBox>("Live");
+            SetupProfiles();
             MainWindow.SourceInitialized += delegate {
                 Windows.DarkTitle(Handle);
                 copies = new Windows.Copies(Handle, Receive);
             };
             MainWindow.Closing += delegate {
                 closed = true;
+                if (saveTimer.IsEnabled) SaveProfiles();
                 if (copies != null) copies.Enable(false);
                 timer.Stop();
                 Notice.Close();
@@ -192,9 +203,84 @@ namespace Triagem
             MainWindow.Icon = icon;
         }
 
+        void SetupProfiles()
+        {
+            saveTimer.Tick += delegate { SaveProfiles(); };
+            var panel = View<Panel>("Presets");
+            for (int i = 0; i < panel.Children.Count; i++)
+            {
+                int idx = i;
+                var button = (Button)panel.Children[i];
+                var content = new StackPanel();
+                content.Children.Add(new TextBlock { Text = Perfis.Nomes[i], TextAlignment = TextAlignment.Center });
+                content.Children.Add(new TextBlock { FontSize = 12, TextAlignment = TextAlignment.Center });
+                button.Content = content;
+                button.Click += delegate {
+                    perfis.Selecionar(idx);
+                    ProfileChanged();
+                };
+            }
+            var slider = View<Slider>("Minimum");
+            slider.ValueChanged += delegate {
+                int novo = (int)Math.Round(slider.Value);
+                if (novo == perfis.Piso) return;
+                perfis.Ajustar(novo);
+                ProfileChanged();
+            };
+            View<Button>("Minus").Click += delegate { slider.Value--; };
+            View<Button>("Plus").Click += delegate { slider.Value++; };
+            View<Button>("ResetProfile").Click += delegate { perfis.Restaurar(); ProfileChanged(); };
+            ProfileControls();
+        }
+
+        void ProfileControls()
+        {
+            int i = 0;
+            foreach (Button button in View<Panel>("Presets").Children)
+            {
+                bool ativo = i == perfis.Selecionado;
+                button.Background = ativo ? Paint("#70E5BE") : Paint("#222D3A");
+                button.Foreground = ativo ? Paint("#0C2D26") : Paint("#D9E4F2");
+                var valor = (TextBlock)((StackPanel)button.Content).Children[1];
+                valor.Text = perfis.Valor(i) + " ex";
+                valor.Foreground = ativo ? Paint("#184F42") : Paint("#AAB9C9");
+                System.Windows.Automation.AutomationProperties.SetName(button,
+                    Perfis.Nomes[i] + " · " + valor.Text + (ativo ? " · selecionado" : ""));
+                i++;
+            }
+            View<Slider>("Minimum").Value = perfis.Piso;
+            Label("Floor").Text = perfis.Piso + " ex";
+            View<Button>("Minus").IsEnabled = perfis.Piso > 5;
+            View<Button>("Plus").IsEnabled = perfis.Piso < 250;
+        }
+
+        void ProfileChanged()
+        {
+            ProfileControls();
+            // Reaplicar só a regra de preço. Mantém a amostra original, inclusive
+            // no histórico, sem refazer requisições enquanto o jogador arrasta.
+            foreach (Entrada entry in history.Items) entry.Atualizar(entry.Preco, entry.Pendente, perfis.Piso);
+            if (current != null && example >= 0) current.Atualizar(current.Preco, current.Pendente, perfis.Piso);
+            Render(current, example);
+            if (Notice.IsVisible && noticeEntry == current) PrepareNotice(current, noticeTest);
+            else if (Notice.IsVisible) Notice.Hide();
+            saveTimer.Stop();
+            saveTimer.Start();
+        }
+
+        void SaveProfiles()
+        {
+            saveTimer.Stop();
+            saveFailed = !perfis.Salvar(profilePath);
+            Status();
+        }
+
         void Status()
         {
             bool on = live.IsChecked == true;
+            Label("FloorHint").ToolTip = pricing ? "O piso inclui o valor selecionado." :
+                "Ative a cotação em Ajustes para aplicar o piso.";
+            Label("FloorHint").Text = saveFailed ? "Perfil não salvo" : pricing ? "5 a 250 ex" : "Piso pausado";
             View<System.Windows.Shapes.Ellipse>("Dot").Fill = Paint(on ? "#70E5BE" : "#8593A8");
             Label("Status").Text = (on ? "Ctrl+C ativo no PoE 2" : "Modo manual") +
                 (gold ? "   ·   Prioridade para ouro" : "") + (pricing ? "   ·   Cotação automática" : "   ·   Cotação desativada");
@@ -248,7 +334,7 @@ namespace Triagem
             View<ScrollViewer>("DetailScroll").ScrollToTop();
             if (entry == null || !pricing)
             {
-                if (entry != null) entry.Atualizar(null, false);
+                if (entry != null) entry.Atualizar(null, false, perfis.Piso);
                 Render(entry, sample);
                 return;
             }
@@ -262,13 +348,13 @@ namespace Triagem
                 try { value = task.GetAwaiter().GetResult(); }
                 catch (Exception) { value = new Cotacao("Sem cotação", "A consulta falhou. A triagem local continua disponível."); }
                 if (closed || pedido != entry.Pedido || !pricing) return;
-                entry.Atualizar(value, false);
+                entry.Atualizar(value, false, perfis.Piso);
                 if (entry != current) return;
                 Render(entry, sample);
                 if (entry == noticeEntry && Notice.IsVisible) PrepareNotice(entry, noticeTest);
             };
             if (task.IsCompleted) { concluir(); return; }
-            entry.Atualizar(new Cotacao("Consultando…", "O item é analisado neste computador."), true);
+            entry.Atualizar(new Cotacao("Consultando…", "O item é analisado neste computador."), true, perfis.Piso);
             Render(entry, sample);
             task.ContinueWith(delegate {
                 if (!MainWindow.Dispatcher.HasShutdownStarted) MainWindow.Dispatcher.BeginInvoke(concluir);
@@ -308,7 +394,7 @@ namespace Triagem
             Label("Summary").Text = item.Resumo;
             var quote = entry == null ? null : entry.Preco;
             View<Border>("QuotePanel").Visibility = quote == null ? Visibility.Collapsed : Visibility.Visible;
-            Label("Quote").Text = quote == null ? "" : quote.Titulo;
+            Label("Quote").Text = quote == null ? "" : quote.TituloPara(perfis.Piso);
             Label("Quote").Foreground = quote == null || quote.Fonte == null ? Paint("#B6C3D2") : accent;
             Label("QuoteSource").Text = quote == null ? "" : quote.Fonte;
             Label("QuoteInfo").Text = quote == null ? "" : quote.Detalhe;
@@ -365,14 +451,15 @@ namespace Triagem
             ((Border)Notice.FindName("Card")).BorderBrush = brush;
             ((TextBlock)Notice.FindName("Route")).Foreground = brush;
             ((TextBlock)Notice.FindName("Route")).Text = title;
-            ((TextBlock)Notice.FindName("Source")).Text = test ? "PRISMA   /   TESTE" : "PRISMA";
+            string perfil = pricing ? Perfis.Nomes[perfis.Selecionado] + " · " + perfis.Piso + " ex" : "Sem cotação";
+            ((TextBlock)Notice.FindName("Source")).Text = (test ? "TESTE   /   " : "") + perfil;
             ((TextBlock)Notice.FindName("Name")).Text = item == null ? "Cópia incompleta" : item.Nome;
             ((TextBlock)Notice.FindName("Detail")).Text = item == null ? "Copie um item inteiro com Ctrl+C." : item.Resumo;
             var price = entry == null ? null : entry.Preco;
             ((StackPanel)Notice.FindName("Values")).Visibility = price == null ? Visibility.Collapsed : Visibility.Visible;
             ((TextBlock)Notice.FindName("Price")).Foreground = brush;
             ((TextBlock)Notice.FindName("Price")).Text = price == null ? "" :
-                price.Titulo + (price.AltaDispersao ? " · alta dispersão" : "");
+                price.TituloPara(perfis.Piso) + (price.AltaDispersao ? " · alta dispersão" : "");
             ((TextBlock)Notice.FindName("Origin")).Text = price == null ? "" :
                 (price.EstimativaRaro ? "Mediana de 10 anúncios · " : "") + price.Fonte;
         }
@@ -436,6 +523,7 @@ namespace Triagem
                 View<TextBox>("League").Focus();
                 return;
             }
+            bool mesmoMercado = league == name && pricing && View<CheckBox>("Pricing").IsChecked == true;
             league = name;
             seconds = (int)View<Slider>("Duration").Value;
             gold = View<CheckBox>("Gold").IsChecked == true;
@@ -445,9 +533,13 @@ namespace Triagem
             // mesma peça depois que a prioridade do jogador muda.
             foreach (Entrada entry in history.Items)
             {
-                entry.Pedido++;
+                if (!mesmoMercado) entry.Pedido++;
                 entry.Local = Motor.Avaliar(entry.Texto, gold);
-                entry.Atualizar(null, false);
+                // Ao trocar de liga, o histórico aguarda a seleção para consultar
+                // os novos preços. Não aplicar o piso a valores da liga anterior.
+                var preco = mesmoMercado ? entry.Preco : pricing ?
+                    new Cotacao("Sem cotação", "Selecione a peça para consultar a liga atual.") : null;
+                entry.Atualizar(preco, mesmoMercado && entry.Pendente, perfis.Piso);
             }
             if (example >= 0) ShowSample(example); else Display(current, -1);
             CloseDialog();

@@ -50,6 +50,42 @@
       <Setter Property="Padding" Value="9,6"/>
       <Setter Property="FontSize" Value="13"/>
     </Style>
+    <Style x:Key="Preset" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Margin" Value="3"/>
+      <Setter Property="Padding" Value="3,5"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <!-- Usar a faixa nativa do Slider para preservar arraste, foco e teclado. -->
+    <ControlTemplate x:Key="FloorSlider" TargetType="Slider">
+      <Grid Height="24" Background="Transparent">
+        <Border CornerRadius="2" Height="4" Background="#425064" Margin="4,0"/>
+        <Track Name="PART_Track">
+          <Track.DecreaseRepeatButton>
+            <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+              <RepeatButton.Template>
+                <ControlTemplate TargetType="RepeatButton">
+                  <Border Height="4" CornerRadius="2" Margin="4,0,-7,0" Background="{StaticResource Mint}"/>
+                </ControlTemplate>
+              </RepeatButton.Template>
+            </RepeatButton>
+          </Track.DecreaseRepeatButton>
+          <Track.Thumb>
+            <Thumb Width="14">
+              <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                  <Grid Background="Transparent">
+                    <Ellipse Height="14" Fill="{StaticResource Mint}" Stroke="#17232D" StrokeThickness="1"/>
+                  </Grid>
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+          </Track.Thumb>
+          <Track.IncreaseRepeatButton>
+            <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0"/>
+          </Track.IncreaseRepeatButton>
+        </Track>
+      </Grid>
+    </ControlTemplate>
     <Style TargetType="CheckBox">
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="#EDF4FA"/>
@@ -168,14 +204,43 @@
 
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions><ColumnDefinition Width="263"/><ColumnDefinition/></Grid.ColumnDefinitions>
-        <Border Background="#141B24" BorderThickness="0,0,1,0" BorderBrush="{StaticResource Line}" Padding="22,25,21,16">
-          <DockPanel>
+        <Border Background="#141B24" BorderThickness="0,0,1,0" BorderBrush="{StaticResource Line}">
+          <ScrollViewer Name="Sidebar" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+          <DockPanel Height="{Binding ViewportHeight, ElementName=Sidebar}" MinHeight="535" LastChildFill="True">
+            <Border DockPanel.Dock="Top" Height="20"/>
+            <Border DockPanel.Dock="Left" Width="21"/>
+            <Border DockPanel.Dock="Right" Width="21"/>
+            <Border DockPanel.Dock="Bottom" Height="12"/>
             <StackPanel DockPanel.Dock="Top">
               <CheckBox Name="Live" Content="Triagem no jogo"/>
               <TextBlock Style="{StaticResource Small}" LineHeight="19" Margin="0,10,0,0"
                          Text="Ative e use Ctrl+C sobre o item no PoE 2. Cada comando lê uma cópia e mostra um aviso no jogo."/>
               <Button Name="Preview" Content="Testar aviso" HorizontalAlignment="Left" Padding="12,6" FontSize="13" Margin="0,14,0,0"/>
-              <Border Height="1" Background="{StaticResource Line}" Margin="0,22,0,15"/>
+              <Border Height="1" Background="{StaticResource Line}" Margin="0,17,0,14"/>
+              <DockPanel>
+                <TextBlock Name="Floor" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource Mint}" DockPanel.Dock="Right"/>
+                <TextBlock FontSize="15" FontWeight="SemiBold">Piso de Trade</TextBlock>
+              </DockPanel>
+              <UniformGrid Rows="2" Columns="2" Name="Presets" Margin="-3,8,-3,6">
+                <Button Style="{StaticResource Preset}"/>
+                <Button Style="{StaticResource Preset}"/>
+                <Button Style="{StaticResource Preset}"/>
+                <Button Style="{StaticResource Preset}"/>
+              </UniformGrid>
+              <DockPanel>
+                <Button Name="Minus" Content="−" DockPanel.Dock="Left" Width="27" Padding="2,3" ToolTip="Diminuir 1 ex"/>
+                <Button Name="Plus" Content="+" DockPanel.Dock="Right" Width="27" Padding="2,3" ToolTip="Aumentar 1 ex"/>
+                <Slider Name="Minimum" Minimum="5" Maximum="250" TickFrequency="1" SmallChange="1" LargeChange="10"
+                        Template="{StaticResource FloorSlider}" Cursor="Hand"
+                        IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" VerticalAlignment="Center" Margin="8,0"
+                        AutomationProperties.Name="Piso de Trade em Exalted Orbs" ToolTip="Ajustar de 5 a 250 ex"/>
+              </DockPanel>
+              <DockPanel Margin="0,5,0,0">
+                <Button Name="ResetProfile" Style="{StaticResource Flat}" Padding="5,3,0,3" DockPanel.Dock="Right"
+                        Content="Restaurar" ToolTip="Restaurar o valor original deste perfil"/>
+                <TextBlock Name="FloorHint" Style="{StaticResource Small}" FontSize="12" Text="5 a 250 ex"/>
+              </DockPanel>
+              <Border Height="1" Background="{StaticResource Line}" Margin="0,13,0,10"/>
               <DockPanel Margin="0,0,0,11">
                 <Button Name="Clear" DockPanel.Dock="Right" Content="Limpar" Padding="5,6,0,6" Style="{StaticResource Flat}" IsEnabled="False"/>
                 <TextBlock Name="Count" FontSize="15" FontWeight="SemiBold">Histórico</TextBlock>
@@ -206,6 +271,7 @@
                          Text="Seus últimos 30 itens ficam aqui até você fechar o app."/>
             </Grid>
           </DockPanel>
+          </ScrollViewer>
         </Border>
 
         <ScrollViewer Name="DetailScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
@@ -310,7 +376,7 @@
               <Slider Name="Duration" Minimum="2" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,10,0,18"/>
               <CheckBox Name="Right" Content="Exibir no canto superior direito"/>
               <TextBlock Style="{StaticResource Small}" Margin="0,12,0,0" LineHeight="19"
-                         Text="As preferências valem até fechar o Prisma. Com o painel aberto, a triagem no jogo fica pausada."/>
+                         Text="O Prisma salva os perfis por usuário. Os demais ajustes valem para esta sessão. A triagem fica pausada com este painel aberto."/>
             </StackPanel>
           </ScrollViewer>
           </Grid>
