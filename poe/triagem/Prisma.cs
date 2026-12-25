@@ -20,7 +20,7 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.4.0.0")]
 
 namespace Triagem
 {
@@ -105,6 +105,7 @@ namespace Triagem
                 case "Trade": return Paint("#70E5BE");
                 case "Salvage": return Paint("#89C5FF");
                 case "NPC": return Paint("#FFC979");
+                case "Guardar": return Paint("#90DDE3");
                 default: return Paint("#DCB0FF");
             }
         }
@@ -115,6 +116,7 @@ namespace Triagem
             switch (route)
             {
                 case "Trade": return "M56,60 H96 L85,49 M96,76 H56 L67,87";
+                case "Guardar": return "M54,53 H98 V62 H54 Z M57,62 V86 H95 V62 M70,70 H82";
                 case "Salvage": return "M56,77 L80,53 M71,51 L80,45 99,64 91,72 74,55 Z M60,74 L65,79 54,90 49,85 Z M75,90 H99 M87,81 V76 M94,84 L99,79";
                 case "NPC": return "M58,57 A18,7 0 1 0 94,57 A18,7 0 1 0 58,57 M58,57 V77 A18,7 0 0 0 94,77 V57 M58,67 A18,7 0 0 0 94,67";
                 default: return "M49,68 Q76,35 103,68 Q76,101 49,68 Z M68,68 A8,8 0 1 1 84,68 A8,8 0 1 1 68,68";

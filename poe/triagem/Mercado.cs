@@ -10,7 +10,18 @@ namespace Triagem
     {
         internal string Titulo, Detalhe, Fonte;
         internal double? ValorEx;
-        internal bool EstimativaRaro, AltaDispersao;
+        internal bool EstimativaRaro, AltaDispersao, AtributoIgnorado;
+        internal DateTime? ValidaAte;
+        internal Func<DateTime> Agora = () => DateTime.UtcNow;
+
+        // Uma estimativa pode ser útil para consulta e insuficiente para decidir
+        // o destino. Conferir a validade também ao reaplicar perfis no histórico.
+        internal bool Vencida { get { return ValidaAte.HasValue && Agora() >= ValidaAte.Value; } }
+        internal bool Confiavel
+        {
+            get { return ValorEx > 0 && !Double.IsInfinity(ValorEx.Value) &&
+                !AltaDispersao && !AtributoIgnorado && !Vencida; }
+        }
         internal Cotacao(string titulo, string detalhe, double? valorEx = null)
         {
             Titulo = titulo;
@@ -22,7 +33,7 @@ namespace Triagem
         // apareça como 50 ao lado de uma recomendação abaixo desse piso.
         internal string TituloPara(int piso)
         {
-            if (!(ValorEx < piso && ValorEx >= piso - .05)) return Titulo;
+            if (Vencida || !(ValorEx < piso && ValorEx >= piso - .05)) return Titulo;
             double valor = Math.Round(ValorEx.Value, 2, MidpointRounding.AwayFromZero);
             return valor >= piso ? "< " + piso + " ex" :
                 "≈ " + valor.ToString("0.00", CultureInfo.GetCultureInfo("pt-BR")) + " ex";
@@ -38,7 +49,8 @@ namespace Triagem
         {
             // O conjunto de anúncios é de equipamentos de fim de jogo. Evitar
             // avaliar uma peça da campanha por comparação com peças de mapas.
-            return item.Raridade == "Raro" && item.Nivel >= 65 && !String.IsNullOrEmpty(item.Base);
+            return item.Categoria == Categoria.Equipamento && item.Raridade == "Raro" &&
+                item.Nivel >= 65 && !String.IsNullOrEmpty(item.Base);
         }
 
         internal Task<Cotacao> Consultar(Resultado item, string texto, string liga)
@@ -48,6 +60,8 @@ namespace Triagem
 
         internal Cotacao Obter(Resultado item, string texto, string liga)
         {
+            if (item.Categoria == Categoria.Outra)
+                return new Cotacao("Sem cotação", "A cópia não permite uma comparação confiável com os anúncios disponíveis.");
             string motivo = "Não há referência confiável para esta peça. Confira itens semelhantes no Trade.";
             if (Raro(item))
             {
@@ -78,41 +92,56 @@ namespace Triagem
             return new Cotacao("Sem cotação", motivo);
         }
 
-        // Comparar o preço da peça (ou a pilha inteira) sem arredondar. Um
-        // piso de anúncio mais alto não autoriza destruir uma peça protegida.
+        // Só o preço da peça inteira ou da pilha decide o piso. Os materiais da
+        // bancada não têm ValorEx. A triagem local continua com preços desligados.
         internal static Resultado Exibir(Resultado baseLocal, Cotacao preco, bool pendente, int piso)
         {
-            if (baseLocal.Destino == "Revisar" || (preco == null && !pendente)) return baseLocal;
-            bool candidato = baseLocal.Destino == "Trade";
-            bool temPreco = preco != null && preco.ValorEx > 0 && !Double.IsInfinity(preco.ValorEx.Value);
-            bool atinge = temPreco && preco.ValorEx >= piso;
-            if (candidato && !pendente && atinge) return baseLocal;
-            // A estimativa dos materiais não tem ValorEx. Ela nunca suspende
-            // a sugestão da bancada ou do NPC por superar o piso de venda.
-            bool incerto = preco != null && preco.EstimativaRaro && preco.AltaDispersao;
-            if (!candidato && !(pendente && Raro(baseLocal)) && !incerto &&
-                !(atinge && preco.EstimativaRaro)) return baseLocal;
-            var aviso = new Resultado {
-                Nome = baseLocal.Nome, Base = baseLocal.Base, Classe = baseLocal.Classe,
-                Nivel = baseLocal.Nivel, Raridade = baseLocal.Raridade, Qualidade = baseLocal.Qualidade,
-                Encaixes = baseLocal.Encaixes
-            };
+            if (preco == null && !pendente) return baseLocal;
+            if (baseLocal.Categoria == Categoria.Outra)
+            {
+                if (baseLocal.Destino == "Revisar") return baseLocal;
+                return baseLocal.Copia().Revisar("Sem cotação comparável para esta base.", baseLocal.Resumo);
+            }
+            bool descarteLocal = baseLocal.Destino == "NPC" || baseLocal.Destino == "Salvage";
+            // Equipamentos comuns sem modelo de revenda continuam com a decisão
+            // local. Para raros elegíveis, esperar a análise antes de descartar.
+            if (descarteLocal && !Raro(baseLocal) && (preco == null || !preco.ValorEx.HasValue))
+                return baseLocal;
+            var resultado = baseLocal.Copia();
             if (pendente)
-                return aviso.Revisar("Consultando o preço da peça.", "Aguarde antes de vender ou reciclar.");
-            if (!candidato && incerto)
-                return aviso.Revisar("Os preços dos anúncios variam muito.",
-                    "Confira peças parecidas antes de vender ou reciclar.");
-            if (!candidato)
-                return aviso.Revisar("Confira o preço antes de descartar esta peça.",
-                    "A mediana dos anúncios atingiu o piso de " + piso + " ex.");
-            if (!temPreco)
-                return aviso.Revisar("Sem preço confirmado para o piso de " + piso + " ex.",
-                    baseLocal.Resumo);
-            if (baseLocal.Raridade == "Moeda")
-                return aviso.Concluir("Revisar", "A pilha está abaixo do piso de " + piso + " ex.",
-                    "Junte mais unidades antes de anunciar.", "O piso considera o valor da pilha completa.");
-            return aviso.Concluir("Revisar", "Abaixo do piso de " + piso + " ex para anunciar.",
-                "Confira o uso na sua build e os modificadores antes de descartar.", baseLocal.Resumo);
+                return resultado.Revisar("Consultando o preço da peça.", "Aguarde antes de vender ou reciclar.");
+            if (!preco.Confiavel)
+            {
+                if (preco.Vencida)
+                    return resultado.Revisar("Cotação desatualizada.", "Consulte o preço outra vez antes de decidir.");
+                if (preco.AltaDispersao)
+                    return resultado.Revisar("Os preços dos anúncios variam muito.",
+                        "Confira peças parecidas antes de vender ou reciclar.");
+                if (preco.AtributoIgnorado)
+                    return resultado.Revisar("Um atributo ficou fora da cotação.", "Compare o modificador no Trade.");
+                if (baseLocal.Destino == "Revisar") return baseLocal;
+                return resultado.Revisar("Sem preço confiável para o piso de " + piso + " ex.",
+                    "Confira a peça inteira no Trade antes de decidir.");
+            }
+
+            // A indicação local de valor é provisória. A cotação confiável
+            // substitui inclusive uma dúvida sobre a combinação de atributos.
+            if (preco.ValorEx >= piso)
+            {
+                if (baseLocal.Destino == "Trade") return baseLocal;
+                return resultado.Concluir("Trade", "A cotação atingiu o piso de " + piso + " ex.",
+                    "Compare as ofertas na sua liga antes de anunciar.",
+                    "O valor anunciado pode ser diferente do preço final de venda.");
+            }
+            if (baseLocal.Categoria == Categoria.BemDeTroca)
+            {
+                bool moeda = baseLocal.Raridade == "Moeda";
+                return resultado.Concluir("Guardar", (moeda ? "A pilha está" : "O item está") +
+                    " abaixo do piso de " + piso + " ex.",
+                    moeda ? "Junte mais unidades antes de anunciar." : "Guarde para uso ou negociação futura.",
+                    "A regra de Salvage ou venda ao NPC vale para equipamentos.");
+            }
+            return Motor.Descarte(resultado, piso);
         }
     }
 }

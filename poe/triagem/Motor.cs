@@ -10,12 +10,26 @@ using System.Text.RegularExpressions;
 
 namespace Triagem
 {
+    // Somente a leitura de uma cópia compatível libera a decisão por preço.
+    // Um item sem identificação ou com uma runa não é comparável à peça comum.
+    internal enum Categoria { Outra, Equipamento, BemDeTroca }
+
     public sealed class Resultado
     {
         public string Destino, Nome, Base, Classe, Raridade, Resumo, Acao;
         public List<string> Motivos = new List<string>();
         public int Nivel, Qualidade, Encaixes;
         internal string MaterialQualidade;
+        internal Categoria Categoria;
+        internal bool PriorizarOuro;
+
+        // Trocar o perfil deve ser reversível, inclusive no histórico.
+        internal Resultado Copia()
+        {
+            var copia = (Resultado)MemberwiseClone();
+            copia.Motivos = new List<string>(Motivos);
+            return copia;
+        }
 
         internal Resultado Concluir(string destino, string resumo, string acao, params string[] motivos)
         {
@@ -130,11 +144,11 @@ namespace Triagem
                     Nome = linhas[i+1], Base = nomes == 2 ? linhas[i+2] : "",
                     Classe = temClasse ? linhas[0].Substring(linhas[0].IndexOf(':')+1).Trim() :
                         classeFinal ? linhas[fim-1] : "",
-                    Raridade = grau
+                    Raridade = grau, PriorizarOuro = priorizarOuro
                 };
                 var leitura = new Leitura(r, Classificar(Limpar(r.Classe)));
                 foreach (string linha in l.Skip(fim+1)) leitura.Ler(linha);
-                return leitura.Decidir(String.Join("\n", l), priorizarOuro);
+                return leitura.Decidir(String.Join("\n", l));
             }
             // Uma cópia com Unicode inválido, por exemplo, pode falhar ao normalizar.
             catch (ArgumentException) { return null; }
@@ -347,7 +361,7 @@ namespace Triagem
                 if (armadura >= (peito ? 1000 : 500)) Sinal(armadura + " de armadura", armadura >= (peito ? 2000 : 900));
             }
 
-            internal Resultado Decidir(string texto, bool ouro)
+            internal Resultado Decidir(string texto)
             {
                 const string pesquisa = "Use Shift + Alt + clique e compare peças semelhantes na sua liga.";
                 if (r.Classe == "" || r.Raridade == "Outra")
@@ -359,24 +373,42 @@ namespace Triagem
                 if (Regex.IsMatch(texto, @"\((?:rune|runa|soul core|nucleo de alma|idol|idolo|augment|aprimoramento)\)|socket[- ]bound"))
                     return r.Revisar("Há um encaixável na peça. Salvage pode destruí-lo.", "Compare a peça intacta e o custo de recuperar o encaixável.");
                 if (r.Raridade == "Moeda")
+                {
+                    r.Categoria = Categoria.BemDeTroca;
                     return r.Concluir("Trade", "Moeda ou material para cotar em lote.", "Confira as ordens no Currency Exchange ou no Trade.",
                         "Reserve o necessário para jogar e compare o valor do excedente.");
+                }
                 if (Regex.IsMatch(texto, @"\b(corrupt(ed|ion)|corrompid[oa]|corrupcao|mirrored|espelhad[oa]|fractured|fraturad[oa]|rompid[oa]|desecrated|profanad[oa]|sanctified|santificad[oa]|unmodifiable|nao modificavel|forgemark|bloodmark(ed)?|synthesi[sz]ed|sintetizad[oa]|marca de (forja|sangue)|catalyst|catalisador|enchanted)\b") ||
                     Regex.IsMatch(texto, @"(?:^|\n)(?:quality|qualidade) \("))
                     return r.Revisar("Estado especial ou qualidade alternativa.", "Compare itens com a mesma condição e os mesmos modificadores.");
-                if (r.Raridade == "Único")
-                    return r.Concluir("Trade", "Confira o preço do único e suas rolagens.", pesquisa,
-                        "Busque pelo nome e confira a versão.", "Compare os valores das linhas decisivas e os encaixes.");
                 if (tipo == Tipo.Outro)
+                {
+                    // Gemas e runas podem ter preço próprio no catálogo sem
+                    // serem equipamentos que se vendem ao mercador.
+                    if (r.Raridade == "Gema" || r.Raridade == "Normal") r.Categoria = Categoria.BemDeTroca;
                     return r.Revisar("Classe sem regra de descarte.", "Confira o uso na build, a base e o valor no mercado.");
+                }
                 Totalizar();
-                if (r.Nivel == 0 || incompleto || aguardaMod || (r.Raridade == "Raro" && r.Base == ""))
+                if (r.Nivel == 0 || incompleto || aguardaMod ||
+                    ((r.Raridade == "Raro" || r.Raridade == "Único") && r.Base == ""))
                     return r.Revisar("Dados ausentes ou fora do formato esperado.", "Confira nível do item, nome, atributos e encaixes na cópia.");
+                if ((tipo == Tipo.Acessorio && (r.Qualidade > 0 || r.Encaixes > 0)) ||
+                    (tipo == Tipo.Frasco && r.Encaixes > 0))
+                    return r.Revisar("Qualidade ou encaixes fora da comparação padrão.", "Confira o retorno na bancada.");
                 int max = tipo == Tipo.Peito || tipo == Tipo.Arma2 || tipo == Tipo.Cajado ? 2 : 1;
                 if (r.Qualidade > 20 || r.Encaixes > max || Regex.IsMatch(texto, @"\b(exceptional|excepcional|excepcionais)\b"))
                     return r.Concluir("Trade", "Base com característica excepcional.", pesquisa,
                         "Compare a mesma base, nível do item, qualidade e quantidade de encaixes.");
 
+                // O cálculo da bancada também serve se um item promissor
+                // receber uma cotação abaixo do piso depois da leitura local.
+                r.Categoria = Categoria.Equipamento;
+                r.MaterialQualidade = tipo == Tipo.Arma1 || tipo == Tipo.Arma2 ? "Blacksmith’s Whetstone" :
+                    tipo == Tipo.Magia || tipo == Tipo.Cajado ? "Arcanist’s Etcher" :
+                    tipo == Tipo.Frasco ? "Glassblower’s Bauble" : "Armourer’s Scrap";
+                if (r.Raridade == "Único")
+                    return r.Concluir("Trade", "Confira o preço do único e suas rolagens.", pesquisa,
+                        "Busque pelo nome e confira a versão.", "Compare os valores das linhas decisivas e os encaixes.");
                 if (r.Raridade != "Raro" && (r.Nivel >= 82 || r.Nivel >= 75 &&
                     Regex.IsMatch(texto, @"\b(warmonger bow|vile robe)\b")))
                     Sinal("Base de nível " + r.Nivel + " para crafting", true);
@@ -419,39 +451,37 @@ namespace Triagem
                     return r.Concluir("Revisar", sinais.Count > 0 ? sinais[0] + ". Confira a combinação." : riscos[0],
                         "Guarde a peça até comparar com a sua build e o mercado.", motivos.Concat(new[] { dica }).ToArray());
                 }
-                return Descarte(ouro);
+                return Descarte(r);
             }
+        }
 
-            Resultado Descarte(bool ouro)
+        // A mesma regra de materiais vale na triagem local e abaixo do piso.
+        // Uma fração de 5% pode render uma unidade extra, sem garantia.
+        internal static Resultado Descarte(Resultado r, int? piso = null)
+        {
+            var materiais = new List<string>();
+            if (r.Qualidade > 0)
             {
-                // As recompensas são estimativas. Uma fração de 5% pode render
-                // uma unidade extra, sem garantia. A prévia do jogo prevalece.
-                var materiais = new List<string>();
-                string unidade = tipo == Tipo.Arma1 || tipo == Tipo.Arma2 ? "Blacksmith’s Whetstone" :
-                    tipo == Tipo.Magia || tipo == Tipo.Cajado ? "Arcanist’s Etcher" :
-                    tipo == Tipo.Frasco ? "Glassblower’s Bauble" : "Armourer’s Scrap";
-                r.MaterialQualidade = unidade;
-                if (r.Qualidade > 0)
-                {
-                    int q = r.Qualidade / 5;
-                    string faixa = r.Qualidade % 5 == 0 ? q.ToString() : q + "–" + (q + 1);
-                    materiais.Add(faixa + " × " + unidade);
-                }
-                if (r.Encaixes > 0) materiais.Add(r.Encaixes + " × Artificer’s Shard");
-                string retorno = String.Join(" + ", materiais);
-                string outra = r.Raridade == "Mágico" ? "Compare o desencanto se precisar de Transmutation Shard." :
-                    r.Raridade == "Raro" ? "Compare o desencanto se precisar de Regal Shard." : "";
-                if (materiais.Count > 0 && !ouro)
-                    return r.Concluir("Salvage", "Estimativa de " + retorno, "Confira a prévia da bancada. Reciclar destrói a peça.",
-                        r.Qualidade > 0 ? "Cada 5% de qualidade rende uma unidade. A sobra pode render mais uma." : "",
-                        r.Encaixes > 0 ? "Cada encaixe rende um fragmento de Artífice." : "",
-                        "Sem sinais fortes de revenda nas linhas avaliadas.", outra);
-                return r.Concluir("NPC", materiais.Count > 0 ? "Ouro priorizado. Confira o retorno da bancada." :
-                    "Sem qualidade, encaixes ou sinais fortes de revenda.",
-                    "Venda por ouro se a peça não melhorar seu equipamento.",
-                    materiais.Count > 0 ? "Alternativa na bancada · " + retorno : "A venda ao mercador rende ouro.",
-                    r.Raridade == "Normal" ? "Itens normais não rendem fragmentos ao desencantar." : outra);
+                int q = r.Qualidade / 5;
+                string faixa = r.Qualidade % 5 == 0 ? q.ToString() : q + "–" + (q + 1);
+                materiais.Add(faixa + " × " + r.MaterialQualidade);
             }
+            if (r.Encaixes > 0) materiais.Add(r.Encaixes + " × Artificer’s Shard");
+            string retorno = String.Join(" + ", materiais);
+            string limite = piso.HasValue ? "Abaixo de " + piso + " ex. " : "";
+            string outra = r.Raridade == "Mágico" ? "Compare o desencanto se precisar de Transmutation Shard." :
+                r.Raridade == "Raro" ? "Compare o desencanto se precisar de Regal Shard." :
+                r.Raridade == "Único" ? "Confira as rolagens do único antes de confirmar." : "";
+            if (materiais.Count > 0 && !r.PriorizarOuro)
+                return r.Concluir("Salvage", limite + "Estimativa de " + retorno,
+                    "Confira a prévia da bancada. Reciclar destrói a peça.",
+                    r.Qualidade > 0 ? "Cada 5% de qualidade rende uma unidade. A sobra pode render mais uma." : "",
+                    r.Encaixes > 0 ? "Cada encaixe rende um fragmento de Artífice." : "",
+                    piso.HasValue ? "" : "Sem sinais fortes de revenda nas linhas avaliadas.", outra);
+            return r.Concluir("NPC", limite + (materiais.Count > 0 ? "Ouro priorizado." : "Sem qualidade ou encaixes."),
+                "Venda por ouro se a peça não melhorar seu equipamento.",
+                materiais.Count > 0 ? "Alternativa na bancada · " + retorno : "A venda ao mercador rende ouro.",
+                r.Raridade == "Normal" ? "Itens normais não rendem fragmentos ao desencantar." : outra);
         }
     }
 }

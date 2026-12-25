@@ -42,7 +42,8 @@ namespace Triagem
                         throw new IOException("Aguarde o prazo de consulta.");
                 }
                 var req = (HttpWebRequest)WebRequest.Create(uri);
-                req.UserAgent = "PrismaPoE2/0.2 (contact: https://github.com/36thChamber/scripts-avulsos/issues)";
+                req.UserAgent = "PrismaPoE2/" + typeof(Rede).Assembly.GetName().Version.ToString(2) +
+                    " (contact: https://github.com/36thChamber/scripts-avulsos/issues)";
                 req.AllowAutoRedirect = false;
                 req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
                 req.Timeout = req.ReadWriteTimeout = grande ? 45000 : 7500;
@@ -166,6 +167,8 @@ namespace Triagem
                 var resposta = registro.Dados.Consultar(item, texto);
                 if (resposta == null) return null;
                 bool antiga = idade.TotalMinutes >= 15;
+                resposta.ValidaAte = registro.Data.AddMinutes(15);
+                resposta.Agora = agora;
                 if (antiga) resposta.Titulo = "Cache · " + resposta.Titulo;
                 resposta.Fonte = "PoE2Scout · " + (antiga ? "última leitura " : "consulta ") +
                     registro.Data.ToLocalTime().ToString("dd/MM HH:mm");

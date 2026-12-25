@@ -365,7 +365,7 @@
                          Text="Consulta o catálogo da liga no PoE2Scout e baixa os dados de raros do StashSage. A cópia do item fica no computador."/>
               <CheckBox Name="Gold" Content="Priorizar ouro"/>
               <TextBlock Style="{StaticResource Small}" Margin="0,7,0,17" LineHeight="19"
-                         Text="Indica NPC em vez de Salvage para peças fracas. Itens para Trade ou revisão continuam protegidos."/>
+                         Text="Prefere vender ao NPC quando a peça renderia materiais. Vale também para equipamentos abaixo do piso de Trade."/>
               <TextBlock Text="Liga do Trade e das cotações" FontWeight="SemiBold"/>
               <TextBox Name="League" Margin="0,7,0,5" MaxLength="75"/>
               <TextBlock Name="Validation" Style="{StaticResource Small}"/>

@@ -188,7 +188,8 @@ namespace Triagem
             return new Cotacao("≈ " + Numero(mediana) + " ex", "Mediana de 10 anúncios semelhantes. Faixa central de " + Numero(prices[2]) +
                 " a " + Numero(prices[7]) + " ex" + aviso + ".", mediana) {
                 Fonte = "StashSage · modelo de " + treino.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
-                EstimativaRaro = true, AltaDispersao = prices[7] > prices[2] * 5
+                EstimativaRaro = true, AltaDispersao = prices[7] > prices[2] * 5,
+                AtributoIgnorado = perdidas > 0, ValidaAte = treino.AddDays(14)
             };
         }
 

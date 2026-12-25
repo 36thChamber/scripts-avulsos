@@ -60,6 +60,9 @@ namespace Triagem
             const string gema = "Item Class: Skill Gems\nRarity: Gem\nUncut Skill Gem\n--------\nLevel: 20";
             Exigir(Ler(c, gema).ValorEx == 75 && Ler(c, gema.Replace("20", "19")) == null, "nível exato de gema");
             Exigir(Ler(c, gema + "\nLevel: 19") == null, "níveis conflitantes");
+            var bruta = Motor.Avaliar(gema, false);
+            Exigir(Mercado.Exibir(bruta, Ler(c, gema), false, 75).Destino == "Trade" &&
+                Mercado.Exibir(bruta, Ler(c, gema), false, 76).Destino == "Guardar", "Gema cotada não é equipamento");
 
             const string unico = "Item Class: Belts\nRarity: Unique\nHeadhunter\nHeavy Belt\n--------\nItem Level: 80";
             Exigir(Ler(c, unico).ValorEx == 24000 && Ler(c, unico.Replace("Headhunter\nHeavy Belt", "Caça-cabeças\nCinto Pesado")).ValorEx == 24000,
@@ -71,6 +74,14 @@ namespace Triagem
             Exigir(Ler(c, unico.Replace("Unique", "Rare")) == null, "raro com nome de único");
             Exigir(Ler(c, unico.Replace("Unique", "Foil Unique")) == null, "metalizado");
             Exigir(Ler(c, unico + "\nCorrupted") == null && Ler(c, unico + "\nUnidentified") == null, "estados especiais");
+            var barato = new Catalogo(Dados.Replace("Price\":24000", "Price\":25"));
+            var cinto = Motor.Avaliar(unico, false);
+            Exigir(Mercado.Exibir(cinto, Ler(barato, unico), false, 50).Destino == "NPC", "Único sem material abaixo do piso");
+            string botas = unico.Replace("Belts", "Boots").Replace("Headhunter\nHeavy Belt", "Bright Step\nOld Boots") + "\nQuality: +10%";
+            var sapatos = new Catalogo(Dados.Replace("Headhunter", "Bright Step").Replace("Heavy Belt", "Old Boots")
+                .Replace("accessory", "armour").Replace("Price\":24000", "Price\":25"));
+            Exigir(Mercado.Exibir(Motor.Avaliar(botas, false), Ler(sapatos, botas), false, 50).Destino == "Salvage",
+                "Único com qualidade abaixo do piso");
 
             const string peito = "Item Class: Body Armours\nRarity: Normal\nSuperior Coat\n--------\nQuality: +10%\nSockets: S S\nItem Level: 25";
             var bancada = Ler(c, peito);

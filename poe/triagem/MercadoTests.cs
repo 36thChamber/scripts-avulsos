@@ -27,11 +27,15 @@ namespace Triagem
                 return "[{\"Text\":\"Exalted Orb\",\"CategoryApiId\":\"currency\",\"ApiId\":\"exalted\",\"CurrentPrice\":1}," +
                     "{\"Text\":\"Divine Orb\",\"CategoryApiId\":\"currency\",\"ApiId\":\"divine\",\"CurrentPrice\":200}]";
             }, () => now);
-            Check(fonte.Consultar(item, texto, "Liga X").ValorEx == 600, "Pilha");
+            var primeira = fonte.Consultar(item, texto, "Liga X");
+            Check(primeira.Confiavel && primeira.ValorEx == 600, "Pilha");
             Check(fonte.Consultar(item, texto, "liga x").ValorEx == 600 && requests == 2, "Reuso de catálogo");
             Check(!fonte.Consultar(item, texto, "Outra").ValorEx.HasValue && requests == 2, "Isolar ligas");
             now = now.AddMinutes(16);
-            Check(fonte.Consultar(item, texto, "Liga X").Titulo.Contains("Cache"), "Expor cache antigo");
+            var cache = fonte.Consultar(item, texto, "Liga X");
+            Check(cache.Titulo.Contains("Cache") && !cache.Confiavel, "Expor cache antigo");
+            Check(!primeira.Confiavel && Mercado.Exibir(item, primeira, false, 5).Destino == "Revisar",
+                "O preço que envelheceu no histórico não decide o destino");
             now = now.AddHours(6);
             Check(!fonte.Consultar(item, texto, "Liga X").ValorEx.HasValue, "Rejeitar cotações vencidas");
             var m = new Vizinhos.Matriz {
@@ -51,9 +55,17 @@ namespace Triagem
             }
             var cotacao = Vizinhos.Comparar(m, alvo, now);
             Check(cotacao != null && cotacao.EstimativaRaro && cotacao.ValorEx == 5.5, "Mediana dos dez vizinhos");
+            cotacao.Agora = () => now;
+            Check(cotacao.Confiavel, "Mediana válida sem perdas");
+            alvo.Valores["outra"] = .5;
+            alvo.Ignorados = 1;
+            var parcial = Vizinhos.Comparar(m, alvo, now);
+            Check(parcial != null && parcial.AtributoIgnorado && !parcial.Confiavel, "Uma linha ficou fora do modelo");
+            alvo.Ignorados = 0;
+            alvo.Valores.Remove("outra");
             var fraco = Motor.Avaliar(Prisma.Samples[2], false);
-            Check(Mercado.Exibir(fraco, cotacao, false, 5).Destino == "Revisar" && fraco.Destino == "NPC", "Suspender o descarte");
-            Check(Mercado.Exibir(fraco, cotacao, false, 50).Destino == "NPC", "Aplicar o novo piso de revisão");
+            Check(Mercado.Exibir(fraco, cotacao, false, 5).Destino == "Trade" && fraco.Destino == "NPC", "Preço supera triagem local");
+            Check(Mercado.Exibir(fraco, cotacao, false, 50).Destino == "NPC", "Aplicar o novo piso de Trade");
             var incerta = new Cotacao("≈ 50 ex", "", 49.99) { EstimativaRaro = true, AltaDispersao = true };
             Check(Mercado.Exibir(fraco, incerta, false, 250).Destino == "Revisar", "Proteger amostras dispersas");
             Check(incerta.TituloPara(50) == "≈ 49,99 ex" && incerta.TituloPara(250) == incerta.Titulo,
@@ -63,6 +75,29 @@ namespace Triagem
             var bancada = Motor.Avaliar(Prisma.Samples[1], false);
             var protegido = Motor.Avaliar(Prisma.Samples[3], false);
             var unico = Motor.Avaliar(Prisma.Samples[5], false);
+            var comMaterial = Motor.Avaliar(Prisma.Samples[0] + "\nQualidade: +10%\nEncaixes: S", false);
+            var ouro = Motor.Avaliar(Prisma.Samples[0] + "\nQualidade: +10%\nEncaixes: S", true);
+            var acessorio = Motor.Avaliar("Item Class: Rings\nRarity: Rare\nCloud Knot\nGold Ring\n--------\n" +
+                "Item Level: 80\n--------\n+14 to maximum Life\n+18% to Cold Resistance\n+6 to Strength", false);
+            Check(acessorio.Destino == "Revisar", "Acessório sem decisão local");
+            var raroFraco = Motor.Avaliar(Prisma.Samples[2].Replace("24", "79"), false);
+            Check(raroFraco.Destino == "NPC" && Mercado.Exibir(raroFraco, null, true, 50).Destino == "Revisar",
+                "Não antecipar descarte enquanto o raro é cotado");
+            Check(Mercado.Exibir(raroFraco, new Cotacao("Indisponível", ""), false, 50).Destino == "Revisar",
+                "Raro sem amostra não vale zero");
+            Check(Mercado.Exibir(comMaterial, parcial, false, 250).Destino == "Revisar", "Não reciclar com atributo ignorado");
+            Check(Mercado.Exibir(comMaterial, incerta, false, 5).Destino == "Revisar", "Não anunciar com alta dispersão");
+            Check(Mercado.Exibir(comMaterial, incerta, false, 250).Destino == "Revisar", "Não reciclar com alta dispersão");
+            var arma = Motor.Avaliar("Item Class: Bows\nRarity: Rare\nDusk Wing\nRecurve Bow\n--------\n" +
+                "Physical Damage: 250-450\nAttacks per Second: 1.60\nQuality: +15%\nItem Level: 80", false);
+            var retorno = Mercado.Exibir(arma, cotacao, false, 50);
+            Check(retorno.Destino == "Salvage" && retorno.Resumo.Contains("3 × Blacksmith"), "Material próprio da arma");
+            foreach (string alerta in new[] { "Unidentified", "Corrupted", "Encaixes: S ?", "+20% to Fire Resistance (rune)",
+                "Qualidade: +30%", "MirrorED", "Quality (Fire Modifiers): +10%", "Account Bound" })
+            {
+                var especial = Motor.Avaliar(Prisma.Samples[0] + "\n" + alerta, false);
+                Check(Mercado.Exibir(especial, cotacao, false, 250).Destino == "Revisar", "Cotação incompatível com " + alerta);
+            }
             var materiais = new Cotacao("Materiais ≈ 600 ex", "Apenas produtos");
             Check(Mercado.Exibir(bancada, materiais, false, 5).Destino == "Salvage", "Separar o valor dos materiais");
             Check(Mercado.Exibir(botas, null, false, 250) == botas, "Sem filtro no modo local");
@@ -75,17 +110,26 @@ namespace Triagem
                 var abaixo = new Cotacao("Arredondado", "", piso - .01) { EstimativaRaro = true };
                 var exato = new Cotacao("Exato", "", piso) { EstimativaRaro = true };
                 var acima = new Cotacao("Acima", "", piso + .01);
-                foreach (var candidato in new[] { botas, item, unico })
+                foreach (var candidato in new[] { botas, item, unico, comMaterial, ouro, acessorio, raroFraco })
                 {
-                    Check(Mercado.Exibir(candidato, abaixo, false, piso).Destino == "Revisar", "Piso sem arredondar");
+                    string esperado = candidato == item ? "Guardar" : candidato == comMaterial ? "Salvage" : "NPC";
+                    var destino = Mercado.Exibir(candidato, abaixo, false, piso);
+                    Check(destino.Destino == esperado && destino.Resumo.Contains(piso + " ex"), "Abaixo de " + piso + " ex para " + candidato.Nome);
                     Check(Mercado.Exibir(candidato, exato, false, piso).Destino == "Trade", "Incluir o piso");
                     Check(Mercado.Exibir(candidato, acima, false, piso).Destino == "Trade", "Incluir acima do piso");
                 }
                 Check(Mercado.Exibir(protegido, exato, false, piso).Destino == "Revisar", "Manter proteção");
-                Check(Mercado.Exibir(fraco, exato, false, piso).Destino == "Revisar", "Rever NPC no piso");
-                Check(Mercado.Exibir(bancada, exato, false, piso).Destino == "Revisar", "Rever Salvage no piso");
+                Check(Mercado.Exibir(fraco, exato, false, piso).Destino == "Trade", "Trocar NPC por Trade no piso");
+                Check(Mercado.Exibir(bancada, exato, false, piso).Destino == "Trade", "Trocar Salvage por Trade no piso");
                 Check(Mercado.Exibir(item, abaixo, false, piso).Resumo.Contains("pilha"), "Considerar a pilha");
             }
+            var reciclavel = Mercado.Exibir(comMaterial, cotacao, false, 250);
+            Check(reciclavel.Resumo.Contains("2 × Armourer") && reciclavel.Resumo.Contains("1 × Artificer") &&
+                comMaterial.Destino == "Trade" && !comMaterial.Resumo.Contains("Abaixo"), "Não modificar a decisão local");
+            Check(Mercado.Exibir(ouro, cotacao, false, 250).Motivos.Any(motivo => motivo.Contains("Artificer")),
+                "Mostrar o retorno da bancada quando a prioridade é ouro");
+            now = now.AddDays(15);
+            Check(Mercado.Exibir(comMaterial, cotacao, false, 250).Destino == "Revisar", "Modelo de raros vencido");
             alvo.Valores["vida"] = 200;
             Check(Vizinhos.Comparar(m, alvo, now) == null, "Não extrapolar");
             if (!live) return;
@@ -107,6 +151,23 @@ namespace Triagem
                 if (idx == 0)
                 {
                     Check(preco.EstimativaRaro, "Estimativa local");
+                    // Usar dois equipamentos comparáveis, com e sem encaixe,
+                    // para exercitar a decisão com o pacote real da liga.
+                    var comSlot = t.Replace("Evasão: 248", "Evasão: 248\n--------\nEncaixes: S");
+                    var encaixe = Motor.Avaliar(comSlot, false);
+                    var referencia = mercado.Obter(encaixe, comSlot, Liga);
+                    Check(referencia.EstimativaRaro && referencia.ValorEx > 0, "Amostra para botas com encaixe");
+                    foreach (var perfil in new[] { 50, 250 })
+                    {
+                        var sem = Mercado.Exibir(result, preco, false, perfil);
+                        var com = Mercado.Exibir(encaixe, referencia, false, perfil);
+                        Console.WriteLine("Piso {0} ex | sem encaixe {1} → {2} | com encaixe {3} → {4}", perfil,
+                            preco.Titulo, sem.Destino, referencia.Titulo, com.Destino);
+                        Check(sem.Destino == (!preco.Confiavel ? "Revisar" : preco.ValorEx >= perfil ? "Trade" : "NPC"),
+                            "Decisão sem material de bancada");
+                        Check(com.Destino == (!referencia.Confiavel ? "Revisar" : referencia.ValorEx >= perfil ? "Trade" : "Salvage"),
+                            "Decisão com encaixe vazio");
+                    }
                     Check(!mercado.Obter(result, t, "Standard").ValorEx.HasValue, "Recusar a liga errada");
                     Check(!mercado.Obter(result, t + "\nCorrupted", Liga).ValorEx.HasValue, "Proteger corrupção");
                 }
