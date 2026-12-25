@@ -147,6 +147,31 @@ namespace Triagem
                         "Restaurar Medium após a prévia sem consultar novamente");
                 }
             }
+            // Conferir o exemplo de craft no perfil mais alto e manter a
+            // estimativa da peça separada dos cenários no aviso do jogo.
+            Click((Button)presets.Children[3]);
+            Click((Button)samples.Children[6]);
+            var estimativa = MercadoTests.AoVivo[6];
+            string rota = estimativa == null ? "Craft" : !estimativa.Confiavel ? "Revisar" :
+                estimativa.ValorEx >= 250 ? "Trade" : "Craft";
+            Check(decision.Text == rota, "Contagem de afixos na tela principal");
+            Draw(ui.MainWindow, 942, 715, "craft", save);
+            ui.Notice.Opacity = 0;
+            Click(ui.View<Button>("Preview"));
+            Check(((TextBlock)ui.Notice.FindName("Route")).Text == rota &&
+                ((TextBlock)ui.Notice.FindName("Detail")).Text.Contains("1 prefixo e 1 sufixo livres"),
+                "Confirmar vagas no aviso");
+            ui.Notice.Hide();
+            ui.Notice.Opacity = 1;
+            Draw(ui.Notice, 364, 220, "avisoCraft", save);
+            int pedidos = consultas;
+            Click((Button)presets.Children[1]);
+            Check(consultas == pedidos, "Trocar o perfil reutiliza a cotação e os cenários");
+            Draw(ui.MainWindow, 942, 715, "craftMedium", save);
+            Click((Button)samples.Children[1]);
+            Check(ui.View<StackPanel>("Scenarios").Visibility == Visibility.Collapsed &&
+                ui.View<TextBlock>("AffixInfo").Visibility == Visibility.Collapsed &&
+                ui.View<TextBlock>("ScenarioPrices").Text == "", "Limpar a simulação ao trocar o item");
             Check(history.Items.Count == 0, "Exemplos fora do histórico");
             if (save) Icon(ui);
             // Fixar o preço em 50 ex mesmo na suíte online. O mesmo resultado
@@ -157,6 +182,10 @@ namespace Triagem
             ui.Receive(botas.Replace("Passos da Brasa", "Preço disperso"), IntPtr.Zero);
             var dispersa = (Entrada)history.SelectedItem;
             Check(decision.Text == "Revisar", "Alta dispersão mesmo atingindo o piso");
+            ui.Receive(Prisma.Samples[6].Replace("Passos do Vento", "Vento de Inverno"), IntPtr.Zero);
+            var aberta = (Entrada)history.SelectedItem;
+            Check(aberta.Destino == "Trade" && ui.View<TextBlock>("AffixInfo").Text.Contains("1 prefixo"),
+                "Vagas visíveis mesmo no piso de Trade");
             ui.Receive(Prisma.Samples[4].Replace("3/10", "2/10"), IntPtr.Zero);
             var pilha = (Entrada)history.SelectedItem;
             Check(decision.Text == "Trade", "A pilha inteira atinge o piso");
@@ -175,6 +204,7 @@ namespace Triagem
             Check(slider.Value == 51 && decision.Text == "Salvage" && encaixe.Destino == "Salvage" &&
                 anterior.Destino == "NPC", "Subir um ex e separar material de ouro no histórico");
             Check(pilha.Destino == "Guardar" && dispersa.Destino == "Revisar", "Guardar a moeda e proteger preços dispersos");
+            Check(aberta.Destino == "Craft", "O histórico preserva a base aberta abaixo do piso");
             Check(((TextBlock)ui.Notice.FindName("Source")).Text.Contains("Medium · 51 ex") &&
                   ((TextBlock)ui.Notice.FindName("Route")).Text == "Salvage" &&
                   ((TextBlock)ui.Notice.FindName("Price")).Text.Contains("50 ex"), "Atualizar o aviso visível");
@@ -203,6 +233,7 @@ namespace Triagem
             Click(ui.View<Button>("Settings"));
             ui.View<CheckBox>("Gold").IsChecked = true;
             Click(ui.View<Button>("Save"));
+            Check(aberta.Destino == "Craft", "A preferência por ouro não desativa a proteção");
             Check(decision.Text == "NPC" && qualidade.Destino == "NPC" && encaixe.Destino == "NPC" &&
                 pilha.Destino == "Guardar" && dispersa.Destino == "Revisar", "Priorizar ouro apenas para equipamentos elegíveis");
             Click(ui.View<Button>("Settings"));
@@ -306,6 +337,9 @@ namespace Triagem
             {
                 MotorTests.Run();
                 Console.WriteLine("Motor OK");
+                AfixosTests.Run();
+                CraftTests.Run();
+                Console.WriteLine("Afixos, nível, proteção e simulações de craft OK");
                 TradeTests.Run();
                 Console.WriteLine("Links do Trade OK");
                 PerfisTests.Run();

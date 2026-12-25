@@ -121,15 +121,58 @@ namespace Triagem
             }
         }
 
-        internal Cotacao Estimar(Atributos a, string liga)
+        internal Cotacao Estimar(Atributos a, string liga, Afixos vagas)
         {
             if (a == null || !String.Equals(liga, Liga, StringComparison.OrdinalIgnoreCase) ||
                 DateTime.UtcNow - Treino > TimeSpan.FromDays(14)) return null;
             var m = Abrir(a.Modelo);
-            return m == null ? null : Comparar(m, a, Treino);
+            return m == null ? null : ComCenarios(m, a, Treino, vagas);
         }
 
-        internal static Cotacao Comparar(Matriz m, Atributos a, DateTime treino)
+        // O pacote não informa os afixos livres dos anúncios. Manter intacta
+        // a mediana atual e comparar hipóteses independentes de uma só vaga.
+        // Os alvos são exemplos de atributos, não previsão de resultado do craft.
+        internal static Cotacao ComCenarios(Matriz m, Atributos a, DateTime treino, Afixos vagas)
+        {
+            var atual = Comparar(m, a, treino);
+            if (atual == null || !atual.Confiavel || vagas == null || vagas.Incerto || !vagas.Aberto ||
+                !Regex.IsMatch(a.Modelo ?? "", @"^(boots_|gloves_|helmet_|body_armour_|ring$|amulet$|belt$)"))
+                return atual;
+            var linhas = new List<string>();
+            if (vagas.Prefixos > 0)
+            {
+                if (!a.Valores.ContainsKey("# to maximum life"))
+                    Cenario(linhas, m, a, treino, "# to maximum life", 100, "Prefixo de +100 de vida");
+                else if (a.Modelo.StartsWith("boots_") || a.Modelo.StartsWith("gloves_"))
+                    Cenario(linhas, m, a, treino, "# to maximum mana", 80, "Prefixo de +80 de mana");
+            }
+            if (vagas.Sufixos > 0)
+            {
+                // Ordem fixa, sem escolher retrospectivamente a mediana mais alta.
+                if (!a.Valores.ContainsKey("#% to fire resistance"))
+                    Cenario(linhas, m, a, treino, "#% to fire resistance", 30, "Sufixo de +30% de resistência a fogo");
+                else if (!a.Valores.ContainsKey("#% to cold resistance"))
+                    Cenario(linhas, m, a, treino, "#% to cold resistance", 30, "Sufixo de +30% de resistência a frio");
+                else if (!a.Valores.ContainsKey("#% to lightning resistance"))
+                    Cenario(linhas, m, a, treino, "#% to lightning resistance", 30, "Sufixo de +30% de resistência a raio");
+            }
+            if (linhas.Count > 0) atual.Simulacoes = String.Join("\n", linhas);
+            return atual;
+        }
+
+        static void Cenario(List<string> linhas, Matriz m, Atributos a, DateTime treino,
+            string chave, double valor, string descricao)
+        {
+            if (a.Valores.ContainsKey(chave)) return;
+            var hipotese = new Atributos { Modelo = a.Modelo,
+                Valores = new Dictionary<string, double>(a.Valores, StringComparer.Ordinal) };
+            hipotese.Valores.Add(chave, valor);
+            var estimativa = Comparar(m, hipotese, treino, chave);
+            if (estimativa != null && estimativa.Confiavel)
+                linhas.Add(descricao + "  →  " + estimativa.Titulo + "   (" + estimativa.Faixa + ")");
+        }
+
+        internal static Cotacao Comparar(Matriz m, Atributos a, DateTime treino, string exigir = null)
         {
             int d = m.features.Length;
             var alvo = new double[d];
@@ -150,6 +193,11 @@ namespace Triagem
                 if (Double.IsNaN(alvo[i]) || Double.IsInfinity(alvo[i])) return null;
             }
             if (presentes < 2 || presentes <= perdidas * 2) return null;
+            // Exigir que os dez vizinhos do cenário tenham de fato o atributo
+            // simulado, dentro de 20% do alvo, na escala ponderada do modelo.
+            int coluna = exigir == null ? -1 : Array.IndexOf(m.features, exigir);
+            if (exigir != null && (coluna < 0 || m.sqrt_weights[coluna] <= 0)) return null;
+            double margem = coluna < 0 ? 0 : .2 * a.Valores[exigir] * m.sqrt_weights[coluna] / m.scale[coluna];
 
             // Manter as dez menores distâncias em ordem, com desempate pela
             // posição original. Não ordenar nem copiar a matriz a cada item.
@@ -161,6 +209,7 @@ namespace Triagem
                 if (!(price > 0) || Double.IsInfinity(price) || price < m.min_price || price > m.max_price) continue;
                 double sum = 0;
                 int start = row * d;
+                if (coluna >= 0 && Math.Abs(m.pontos[start+coluna] - alvo[coluna]) > margem + 1e-6) continue;
                 for (int i = 0; i < d; i++)
                 {
                     double delta = m.pontos[start + i] - alvo[i];
@@ -188,6 +237,7 @@ namespace Triagem
             return new Cotacao("≈ " + Numero(mediana) + " ex", "Mediana de 10 anúncios semelhantes. Faixa central de " + Numero(prices[2]) +
                 " a " + Numero(prices[7]) + " ex" + aviso + ".", mediana) {
                 Fonte = "StashSage · modelo de " + treino.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
+                Faixa = Numero(prices[2]) + "–" + Numero(prices[7]) + " ex",
                 EstimativaRaro = true, AltaDispersao = prices[7] > prices[2] * 5,
                 AtributoIgnorado = perdidas > 0, ValidaAte = treino.AddDays(14)
             };

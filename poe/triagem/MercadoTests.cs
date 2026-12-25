@@ -138,7 +138,7 @@ namespace Triagem
             Check(manifesto.mobile_pack.Valido(), "Formato do pacote para atualização");
             Console.WriteLine("Manifesto público do modelo v" + manifesto.mobile_pack.version);
             var mercado = new Mercado();
-            foreach (int idx in new[] { 0, 4, 5, 1 })
+            foreach (int idx in new[] { 0, 4, 5, 1, 6 })
             {
                 var t = Prisma.Samples[idx];
                 var result = Motor.Avaliar(t, false);
@@ -148,6 +148,14 @@ namespace Triagem
                 Console.WriteLine("{0} ms | {1} | {2} | {3} | {4}", timer.ElapsedMilliseconds, result.Nome,
                     preco.Titulo, preco.Detalhe, preco.Fonte);
                 Check(idx == 1 ? preco.Titulo.Contains("Materiais") : preco.ValorEx > 0, result.Nome);
+                if (idx == 6)
+                {
+                    var avaliacao = Mercado.Exibir(result, preco, false, 250);
+                    Check(avaliacao.Destino == (!preco.Confiavel ? "Revisar" : preco.ValorEx >= 250 ? "Trade" : "Craft"),
+                        "Proteger a peça aberta");
+                    Console.WriteLine("Piso 250 ex | {0} | {1} | {2}", avaliacao.Destino, result.Afixos.Resumo,
+                        preco.Simulacoes ?? "Sem amostra confiável para simulação");
+                }
                 if (idx == 0)
                 {
                     Check(preco.EstimativaRaro, "Estimativa local");

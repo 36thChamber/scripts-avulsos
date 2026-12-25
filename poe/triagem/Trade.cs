@@ -27,6 +27,8 @@ namespace Triagem
             { "explicit.stat_4080418644", 25 }  // Força
         };
 
+        // IDs do Trade 2 conferidos em CATEGORY_TO_TRADE_ID do Exiled Exchange 2.
+        // Os escudos atuais são categorias separadas. Não adivinhar o subtipo.
         static string Categoria(string classe)
         {
             switch ((classe ?? "").Trim().ToLowerInvariant()) {
@@ -37,6 +39,23 @@ namespace Triagem
                 case "amulets": case "amuletos": return "accessory.amulet";
                 case "rings": case "anéis": case "aneis": return "accessory.ring";
                 case "belts": case "cintos": return "accessory.belt";
+                case "quivers": case "aljavas": return "armour.quiver";
+                case "tower shields": case "escudos torreões": return "armour.towershield";
+                case "crest shields": case "escudos-brasão": return "armour.crestshield";
+                case "targes": case "tarjas": return "armour.targe";
+                case "bucklers": case "broquéis": return "armour.buckler";
+                case "bows": case "arcos": return "weapon.bow";
+                case "crossbows": case "bestas": return "weapon.crossbow";
+                case "quarterstaves": case "quarterstaffs": case "bastões": return "weapon.warstaff";
+                case "staves": case "staffs": case "cajados": return "weapon.staff";
+                case "wands": case "varinhas": return "weapon.wand";
+                case "sceptres": case "cetros": return "weapon.sceptre";
+                case "spears": case "lanças": return "weapon.spear";
+                case "daggers": case "adagas": return "weapon.dagger";
+                case "one hand swords": case "espadas de uma mão": return "weapon.onesword";
+                case "two hand swords": case "espadas de duas mãos": return "weapon.twosword";
+                case "one hand maces": case "maças de uma mão": return "weapon.onemace";
+                case "two hand maces": case "maças de duas mãos": return "weapon.twomace";
                 default: return null;
             }
         }
@@ -125,16 +144,21 @@ namespace Triagem
                 default: return pagina;
             }
             var tipo = new Dictionary<string, object> { { "rarity", new { option = raridade } } };
+            // Para uma base aberta, comparar com outras que também alcancem
+            // o patamar 83. O nível de uso do personagem não entra na busca.
+            var afixos = item.Afixos;
+            bool aberta = item.Nivel >= 83 && afixos != null && afixos.Aberto && !afixos.Incerto;
+            if (aberta) tipo["ilvl"] = new { min = 83 };
             var busca = new Dictionary<string, object> {
                 { "status", new { option = "available" } },
                 { "filters", new { type_filters = new { filters = tipo } } },
                 { "stats", new object[0] }
             };
-            if (raridade == "unique" || raridade == "normal") {
+            bool ingles = Regex.IsMatch(texto, @"\A[\s\uFEFF]*Item Class:");
+            if (raridade == "unique" || (raridade == "normal" && ingles)) {
                 // O site em inglês espera o nome do único ou a base do branco.
                 // A base de um único não identificado não é seu nome.
-                if (!Regex.IsMatch(texto, @"\A[\s\uFEFF]*Item Class:") ||
-                    Regex.IsMatch(texto, @"(?m)^[ \t]*Unidentified\b")) return pagina;
+                if (!ingles || Regex.IsMatch(texto, @"(?m)^[ \t]*Unidentified\b")) return pagina;
                 string nome = item.Nome ?? "";
                 if (raridade == "normal") {
                     if (!string.IsNullOrWhiteSpace(item.Base)) nome = item.Base;
@@ -143,12 +167,24 @@ namespace Triagem
                 if (!Regex.IsMatch(nome, @"\A\p{L}[\p{L} ',’-]{1,79}\z")) return pagina;
                 busca[raridade == "unique" ? "name" : "type"] = nome;
             } else {
+                // Em português, usar só a categoria e o nível para bases brancas.
+                if (raridade == "normal" && !aberta) return pagina;
                 string categoria = Categoria(item.Classe);
                 if (categoria == null) return pagina;
-                object[] mods = Comparaveis(texto);
-                if (mods.Length == 0) return pagina;
+                var mods = raridade == "normal" ? new List<object>() : Comparaveis(texto).ToList();
+                // As vagas são restrições adicionais. Uma estimativa pela
+                // quantidade de linhas não confirma a família dos afixos.
+                if (aberta && !afixos.Estimado && raridade != "normal") {
+                    if (afixos.Prefixos > 0)
+                        mods.Add(new { id = "pseudo.pseudo_number_of_empty_prefix_mods",
+                            value = new { min = afixos.Prefixos.Value }, disabled = false });
+                    if (afixos.Sufixos > 0)
+                        mods.Add(new { id = "pseudo.pseudo_number_of_empty_suffix_mods",
+                            value = new { min = afixos.Sufixos.Value }, disabled = false });
+                }
+                if (mods.Count == 0 && !aberta) return pagina;
                 tipo["category"] = new { option = categoria };
-                busca["stats"] = new[] { new { type = "and", filters = mods } };
+                if (mods.Count != 0) busca["stats"] = new[] { new { type = "and", filters = mods } };
             }
 
             // Enviar só campos permitidos. O texto copiado e as notas ficam locais.

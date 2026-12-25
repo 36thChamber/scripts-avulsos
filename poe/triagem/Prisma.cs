@@ -20,7 +20,7 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.5.0.0")]
 
 namespace Triagem
 {
@@ -53,7 +53,7 @@ namespace Triagem
 
     sealed class Prisma
     {
-        // Exemplos sintéticos das quatro rotas. O mesmo motor avalia as cópias reais.
+        // Exemplos sintéticos. O mesmo motor avalia as cópias reais.
         internal static readonly string[] Samples = {
             "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\n" +
                 "Nível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n" +
@@ -64,7 +64,13 @@ namespace Triagem
                 "Nível do Item: 24\n--------\n+12 de vida máxima\n+8 de destreza\n+6% à resistência a dano de frio",
             "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)",
             "Classe do Item: Moedas Acumuláveis\nRaridade: Moeda\nOrbe Divino\n--------\nTamanho da Pilha: 3/10",
-            "Item Class: Belts\nRarity: Unique\nHeadhunter\nHeavy Belt\n--------\nItem Level: 81"
+            "Item Class: Belts\nRarity: Unique\nHeadhunter\nHeavy Belt\n--------\nItem Level: 81",
+            "Classe do Item: Botas\nRaridade: Raro\nPassos do Vento\nBotas de Couro\n--------\nEvasão: 248\n" +
+                "--------\nEncaixes: S\n--------\nNível do Item: 83\n--------\n" +
+                "{ Modificador de Prefixo \"Ligeiro\" }\nVelocidade de movimento aumentada em 30%\n" +
+                "{ Modificador de Prefixo \"Vital\" }\n+102 de vida máxima\n" +
+                "{ Modificador de Sufixo \"da Chama\" }\n+35% à resistência a dano de fogo\n" +
+                "{ Modificador de Sufixo \"da Geada\" }\n+27% à resistência a dano de frio"
         };
 
         internal readonly Window MainWindow = Load("Prisma");
@@ -106,6 +112,7 @@ namespace Triagem
                 case "Salvage": return Paint("#89C5FF");
                 case "NPC": return Paint("#FFC979");
                 case "Guardar": return Paint("#90DDE3");
+                case "Craft": return Paint("#FFA884");
                 default: return Paint("#DCB0FF");
             }
         }
@@ -117,6 +124,7 @@ namespace Triagem
             {
                 case "Trade": return "M56,60 H96 L85,49 M96,76 H56 L67,87";
                 case "Guardar": return "M54,53 H98 V62 H54 Z M57,62 V86 H95 V62 M70,70 H82";
+                case "Craft": return "M50,62 H102 V68 H93 Q83,69 83,78 L93,85 H61 L70,78 Q70,71 62,71 Q54,71 50,62 Z M79,39 L82,47 90,50 82,53 79,61 76,53 68,50 76,47 Z M57,51 L60,54 M97,46 L94,50";
                 case "Salvage": return "M56,77 L80,53 M71,51 L80,45 99,64 91,72 74,55 Z M60,74 L65,79 54,90 49,85 Z M75,90 H99 M87,81 V76 M94,84 L99,79";
                 case "NPC": return "M58,57 A18,7 0 1 0 94,57 A18,7 0 1 0 58,57 M58,57 V77 A18,7 0 0 0 94,77 V57 M58,67 A18,7 0 0 0 94,67";
                 default: return "M49,68 Q76,35 103,68 Q76,101 49,68 Z M68,68 A8,8 0 1 1 84,68 A8,8 0 1 1 68,68";
@@ -394,9 +402,16 @@ namespace Triagem
             Label("Decision").Text = item.Destino;
             Label("Decision").Foreground = accent;
             Label("Summary").Text = item.Resumo;
+            var vagas = item.Afixos;
+            bool destacar = vagas != null && item.Destino != "Craft";
+            Label("AffixInfo").Visibility = destacar ? Visibility.Visible : Visibility.Collapsed;
+            Label("AffixInfo").Text = destacar ? vagas.Resumo : "";
             var quote = entry == null ? null : entry.Preco;
             View<Border>("QuotePanel").Visibility = quote == null ? Visibility.Collapsed : Visibility.Visible;
-            Label("Quote").Text = quote == null ? "" : quote.TituloPara(perfis.Piso);
+            bool simular = quote != null && quote.Confiavel && !String.IsNullOrEmpty(quote.Simulacoes);
+            Label("Quote").Text = quote == null ? "" : (simular ? "Atual  " : "") + quote.TituloPara(perfis.Piso);
+            View<StackPanel>("Scenarios").Visibility = simular ? Visibility.Visible : Visibility.Collapsed;
+            Label("ScenarioPrices").Text = simular ? quote.Simulacoes : "";
             Label("Quote").Foreground = quote == null || quote.Fonte == null ? Paint("#B6C3D2") : accent;
             Label("QuoteSource").Text = quote == null ? "" : quote.Fonte;
             Label("QuoteInfo").Text = quote == null ? "" : quote.Detalhe;
@@ -413,8 +428,7 @@ namespace Triagem
             foreach (var reason in item.Motivos.Where(m => !item.Resumo.Contains(m)))
                 Reason(reason, accent);
             if (reasons.Children.Count == 0 && item.Destino == "Trade")
-                Reason(item.Raridade == "Mágico" ? "Compare a peça mágica antes de gastar uma essência." :
-                    "Confira a base e os atributos principais em peças da mesma categoria.", accent);
+                Reason("Confira a base e os atributos principais em peças da mesma categoria.", accent);
             Label("Action").Text = item.Acao;
             View<Button>("Original").Visibility = entry == null ? Visibility.Collapsed : Visibility.Visible;
             tradeUrl = entry == null ? null : Trade.Url(item, entry.Texto, league);
@@ -456,7 +470,10 @@ namespace Triagem
             string perfil = pricing ? Perfis.Nomes[perfis.Selecionado] + " · " + perfis.Piso + " ex" : "Sem cotação";
             ((TextBlock)Notice.FindName("Source")).Text = (test ? "TESTE   /   " : "") + perfil;
             ((TextBlock)Notice.FindName("Name")).Text = item == null ? "Cópia incompleta" : item.Nome;
-            ((TextBlock)Notice.FindName("Detail")).Text = item == null ? "Copie um item inteiro com Ctrl+C." : item.Resumo;
+            string complemento = item != null && item.Afixos != null && item.Afixos.Aberto &&
+                item.Destino != "Craft" ? "\n" + item.Afixos.Resumo : "";
+            ((TextBlock)Notice.FindName("Detail")).Text = item == null ? "Copie um item inteiro com Ctrl+C." :
+                item.Resumo + complemento;
             var price = entry == null ? null : entry.Preco;
             ((StackPanel)Notice.FindName("Values")).Visibility = price == null ? Visibility.Collapsed : Visibility.Visible;
             ((TextBlock)Notice.FindName("Price")).Foreground = brush;

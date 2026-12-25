@@ -102,7 +102,7 @@ namespace Triagem
             Esperar("Trade", raro.Replace("Helmets", "Focos") + "+1 ao nível de todas as habilidades de magia");
             Esperar("Trade", raro.Replace("Helmets", "Peitorais") + "+40 de Espírito");
             Esperar("Trade", raro.Replace("51", "320") + "+8 to Dexterity");
-            Esperar("Trade", luvas.Replace("20", "83"));
+            Esperar("Craft", luvas.Replace("20", "83"));
             Esperar("Trade", luvas.Replace("Normal", "Unique").Replace("Worn Gloves", "Ice Dawn\nWorn Gloves"));
             Esperar("Trade", "Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 3/20");
             Esperar("Trade", "Item Class: Stackable Currency\nRarity: Currency\nTest Catalyst\n--------\nStack Size: 1/10");

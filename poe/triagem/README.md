@@ -1,12 +1,12 @@
 # Prisma · Triagem de itens do Path of Exile 2
 
-O Prisma é um aplicativo portátil para Windows. Na versão 0.4, uma cotação confiável abaixo do seu piso de Trade leva diretamente a **Salvage** ou **NPC** para equipamentos. O piso inicial é **50 ex**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
+O Prisma é um aplicativo portátil para Windows. A versão 0.5 considera os prefixos e sufixos livres de equipamentos de **nível do item 83 ou superior** antes de indicar Salvage ou NPC. O piso inicial de Trade é **50 ex**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
 
 ![Prisma com a mediana de anúncios para um exemplo fictício de botas raras](prisma.png)
 
 ## Como usar
 
-1. Abra `Prisma.exe`. A cotação começa ligada. Para testar sem o jogo, alterne entre **Botas**, **Peitoral**, **Luvas**, **Anel**, **Moeda** e **Único**. Clique em **Testar aviso** para ver a recomendação e o preço sobre as outras janelas.
+1. Abra `Prisma.exe`. A cotação começa ligada. Para testar sem o jogo, alterne entre **Botas**, **Peitoral**, **Luvas**, **Anel**, **Moeda**, **Único** e **Craft**. Clique em **Testar aviso** para ver a recomendação e o preço sobre as outras janelas.
 2. Ative **Triagem no jogo**. Deixe o Prisma aberto, mesmo minimizado. Use o PoE 2 em janela ou janela sem bordas.
 3. Com o cursor sobre um item no inventário, pressione **Ctrl+C**. O aviso aparece por cinco segundos no canto superior esquerdo, sem tomar o foco ou interceptar cliques. Solte C antes da próxima cópia.
 4. Na janela principal, selecione uma peça no **Histórico** para rever a decisão. **Ver texto** exibe a cópia original. **Limpar** remove as peças da sessão.
@@ -27,7 +27,7 @@ Escolha o perfil na coluna esquerda. Arraste o controle ou use **−** e **+** p
 | Strict | 100 ex |
 | Uber Strict | 250 ex |
 
-No Medium inicial, uma cotação confiável de **50 ex** já vale Trade. A **49,99 ex**, botas com um encaixe vazio vão para Salvage e botas sem qualidade nem encaixes vão para o NPC. O cálculo usa o preço antes do arredondamento. Para moedas, conta o valor da pilha inteira. O retorno dos materiais de Salvage não entra nessa comparação.
+No Medium inicial, uma cotação confiável de **50 ex** já vale Trade. A **49,99 ex**, botas de nível 81 com um encaixe vazio vão para Salvage e botas sem qualidade nem encaixes vão para o NPC. A partir do nível de item 83, o Prisma verifica primeiro o espaço para craft. O cálculo usa o preço antes do arredondamento. Para moedas, conta o valor da pilha inteira. O retorno dos materiais de Salvage não entra nessa comparação.
 
 A cotação confiável prevalece sobre a avaliação inicial dos atributos, inclusive para um raro que exigiria revisão pela combinação dos modificadores. Se você desligar a cotação, o piso fica pausado e o Prisma usa apenas as características do item.
 
@@ -37,13 +37,34 @@ Mudar de perfil ou ajustar o preço atualiza o aviso, a peça e o histórico com
 
 [Perfis.cs](Perfis.cs) salva o perfil ativo e os quatro pisos em `%LOCALAPPDATA%\PrismaPoE2\perfis.json` para o usuário atual do Windows. Se faltar o arquivo ou o conteúdo for inválido, o Prisma começa em Medium com os valores iniciais. **Perfil não salvo** indica que a mudança ainda vale na sessão, mas houve falha de gravação.
 
+## Potencial de craft
+
+Escolha o exemplo **Craft** e troque de Medium para Uber Strict. Na amostra abaixo, as botas de nível 83 têm um prefixo e um sufixo livres. A mediana atual de 111,9 ex alcança o piso de 50 ex e a indicação é **Trade**. Com piso de 250 ex, a indicação passa a **Craft** mesmo com um encaixe vazio ou com **Priorizar ouro** ativado.
+
+![Botas de nível 83 protegidas para craft com estimativas separadas de prefixo e sufixo](craft.png)
+
+**O corte usa o nível do item.** Peças de nível 82 ou menor seguem a triagem sem sugestão de craft, independentemente do nível exigido para equipar. A proteção inclui bases normais elegíveis e equipamentos mágicos ou raros com espaço. Não abrange únicos, joias, frascos, patuás, moedas ou classes sem suporte. Cópias com condições especiais, como corrupção, falta de identificação ou runa inserida, continuam em revisão.
+
+- [Afixos.cs](Afixos.cs) conta cada cabeçalho de prefixo ou sufixo uma vez. Um modificador híbrido com duas linhas ocupa uma vaga. Implícitos, habilidades da base, encaixes e requisitos ficam fora da contagem. A capacidade padrão dos equipamentos cobertos é de três prefixos e três sufixos nos raros e um de cada nos mágicos. O Prisma aplica [alterações de capacidade descritas no item](https://poe2db.tw/pt/Changes_to_Allowed_Modifier_Count).
+- Com a cópia simples, o Prisma reconhece alguns padrões de vida, mana, movimento, atributos e resistências e marca a contagem como **Estimativa**. Se houver indício de espaço mas o lado for desconhecido, a peça fica protegida sem um número inventado de prefixos ou sufixos. Uma contagem contraditória ou insuficiente para decidir se há vagas impede o descarte. Confira com **Alt** ou experimente **Ctrl+Alt+C** para obter a [cópia com cabeçalhos](https://github.com/S-Borkowski/ExilePact2/blob/main/docs/RUNTIME_DATA_MODELS.md#item-text-ctrlaltc-and-ctrlc).
+- **Craft** significa reservar a peça para avaliar o investimento. Uma peça completa com cotação confiável abaixo do piso segue para Salvage ou NPC. Se o preço de um raro for incerto, a indicação é Revisar e a janela ainda mostra as vagas detectadas. Bases normais e mágicas elegíveis podem indicar Craft sem uma cotação de raro.
+
+### Como ler as simulações
+
+Os dados de anúncios não informam as vagas de cada peça. O Prisma mantém a mediana atual e mostra, separadamente, o preço de peças semelhantes com **uma mudança por vez**. Nenhuma projeção altera o valor usado para decidir Trade. Os resultados não incluem custo, probabilidade de conseguir o modificador ou garantia de venda. Uma mediana simulada pode até ser menor, pois o grupo de anúncios muda.
+
+Em botas, luvas, elmos, peitorais, anéis, cintos e amuletos raros compatíveis, [Vizinhos.cs](Vizinhos.cs) testa um prefixo de +100 de vida se estiver ausente. Para botas e luvas que já tenham vida, pode testar +80 de mana. Para um sufixo livre, testa +30% de uma resistência ausente, na ordem fogo, frio e raio. São hipóteses inspiradas nas famílias de modificadores de [botas](https://poe2db.tw/us/Boots_dex) e [luvas](https://poe2db.tw/us/Gloves_dex). Confirme se a base admite a mudança antes de investir.
+
+Cada hipótese exige o lado livre identificado, cotação original confiável e dez anúncios próximos com o atributo na faixa de ±20% do alvo. A tela mostra a mediana e, entre parênteses, a faixa central. Sem amostra suficiente, com alta dispersão ou sem uma hipótese compatível, o Prisma omite a simulação e mantém a proteção da peça. A troca de perfil reutiliza as mesmas comparações locais.
+
 ## Como interpretar
 
 | Indicação | Critério | Exemplo de ação |
 | --- | --- | --- |
 | **Trade** | A estimativa confiável atinge ou supera o piso | Compare ofertas da mesma liga antes de anunciar. |
-| **Salvage** | Equipamento abaixo do piso com qualidade comum positiva ou encaixe vazio e prioridade para materiais | Um peitoral com 10% de qualidade e dois encaixes vazios pode render dois Armourer’s Scraps e dois Artificer’s Shards. Confira a prévia da bancada. |
-| **NPC** | Equipamento abaixo do piso sem retorno de Salvage identificado ou com prioridade para ouro | Venda se não for uma melhoria. Para mágicos ou raros, compare também o desencanto se precisar de fragmentos. |
+| **Craft** | Base elegível de nível 83 ou superior, com espaço confirmado ou provável para melhorias | Guarde a peça e confira o custo antes de modificar. |
+| **Salvage** | Equipamento abaixo do piso, sem proteção de craft, com qualidade comum positiva ou encaixe vazio e prioridade para materiais | Um peitoral com 10% de qualidade e dois encaixes vazios pode render dois Armourer’s Scraps e dois Artificer’s Shards. Confira a prévia da bancada. |
+| **NPC** | Equipamento abaixo do piso, sem proteção de craft, sem retorno de Salvage identificado ou com prioridade para ouro | Venda se não for uma melhoria. Para mágicos ou raros, compare também o desencanto se precisar de fragmentos. |
 | **Guardar** | Moedas ou outros bens de troca cotados abaixo do piso, como gemas brutas e runas avulsas | Guarde para uso ou acumule uma pilha maior. |
 | **Revisar** | Cotação pendente, indisponível, vencida ou incerta. Itens sem identificação, com runa inserida, corrompidos ou com qualidade alternativa não têm comparação segura | Confira o motivo na tela. Uma cópia inválida retira a sugestão anterior e fica fora do histórico. |
 
@@ -51,7 +72,7 @@ A triagem local em [Motor.cs](Motor.cs) continua atendendo equipamentos comuns s
 
 - Exemplos de sinais moderados incluem 25% de movimento nas botas, +70 de vida, 25% de resistência a um elemento ou 15% de resistência a caos. Na triagem local, um sinal isolado já impede sugerir descarte.
 - Entre os sinais fortes estão 35% de movimento, +2 em níveis de habilidades e +35 de Espírito em peitoral ou acessório. Para armas marciais, o motor soma as médias dos danos exibidos e multiplica pelos ataques por segundo. Os pisos de pesquisa direta são 300 DPS para armas de uma mão e 500 para as de duas mãos.
-- Bases normais e mágicas a partir do nível de item 75 ficam protegidas. A partir de 82, a recomendação tende a ser Trade. Os limites são ajustáveis no código e não representam preços ou garantias de venda.
+- A triagem local pede atenção às bases de nível alto. A recomendação de craft só começa no nível de item 83.
 - A leitura reconhece alguns modificadores avançados e intervalos de rolagem. A triagem local pede revisão para acessórios sem sinais suficientes ou linhas desconhecidas. O Prisma não conhece seu personagem, inventário ou as necessidades da sua build.
 - A estimativa soma um fragmento de Artífice por encaixe e uma unidade do material correspondente a cada 5% de qualidade normal. Uma sobra pode render outra unidade. **Reciclar destrói a peça e pode destruir os encaixáveis.** Confira a prévia antes de confirmar qualquer ação.
 
@@ -79,8 +100,9 @@ A janela e o aviso exibem a estimativa, a fonte e a data. **Ex** significa Exalt
 
 **Comparar no Trade** abre o site oficial no navegador, com filtros parciais gerados por [Trade.cs](Trade.cs). Confirme a liga, os filtros, a corrupção, a qualidade, a base e o nível do item. O site pode pedir login. O Prisma não consulta os endpoints internos do Trade.
 
-- Para únicos identificados e bases normais, a consulta por nome exige a cópia do jogo em inglês.
-- Para botas, luvas, elmos, peitorais, cintos, anéis e amuletos mágicos ou raros, a busca considera a classe, a raridade e até três modificadores explícitos reconhecidos. Usa o movimento integral e 90% dos outros valores selecionados, arredondados para baixo. Entre os filtros estão vida, Espírito, resistências e atributos.
+- Para únicos identificados e bases normais, a consulta por nome exige a cópia do jogo em inglês. Para bases normais de craft em português, o link usa a categoria e o nível quando disponíveis.
+- Para equipamentos mágicos ou raros de categorias reconhecidas, a busca considera a classe, a raridade e até três modificadores explícitos reconhecidos. Usa o movimento integral e 90% dos outros valores selecionados, arredondados para baixo. Entre os filtros estão vida, Espírito, resistências e atributos.
+- Para bases com espaço, a busca pede nível do item a partir de 83. A contagem confirmada também aplica os filtros de prefixos e sufixos livres. Os filtros de vagas ficam de fora se a leitura for estimada. As [categorias de equipamento](https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/src/web/price-check/trade/pathofexile-trade.ts) e os [identificadores de vagas](https://github.com/mttzzz/poe2-oracle/blob/df91fdaf265be682a4f0328563c01d0919679213/crates/stat-filters/src/lib.rs) podem mudar com o Trade.
 - Quando faltam filtros compatíveis, o botão passa a dizer **Abrir Trade da liga**. Para buscar pela própria peça dentro do jogo, experimente **Shift + Alt + clique**. O formato dos links externos pode mudar e a interpretação dos filtros pelo site não foi validada ao vivo.
 
 ## Privacidade e funcionamento
@@ -111,7 +133,8 @@ O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml) e [o aviso]
 - [PerfisTests.cs](PerfisTests.cs) valida limites, gravação, restauração e falhas de arquivo em uma pasta temporária isolada. A suíte de interface também verifica o perfil ao reabrir, o ajuste durante consultas pendentes e a atualização do histórico sem repetir consultas.
 - [AtributosTests.cs](AtributosTests.cs), [CatalogoTests.cs](CatalogoTests.cs) e [MercadoTests.cs](MercadoTests.cs) testam interpretação, preços, pisos antes do arredondamento, vizinhos, falha de rede, validade do cache e isolamento por liga. Os testes padrão são offline.
 - `-Mercado` acrescenta consultas reais ao PoE2Scout, ao manifesto do StashSage e ao pacote de raros, que pode ser baixado para o cache local. Usa itens fictícios de Conquerors of Wraeclast. Uma mudança de liga ou de cobertura das fontes pode exigir atualizar os testes.
-- `-Previas` desenha as janelas em PNG na pasta `bin`. As imagens deste guia vêm de `bin\Trade.png` e `bin\abaixo.png` com `-Mercado -Previas`. A segunda prévia exige uma cotação confiável das botas abaixo de 250 ex. A suíte online compara o destino das botas com e sem encaixe nos pisos de 50 e 250 ex. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C com o cliente real precisa ser conferida em jogo.
+- [AfixosTests.cs](AfixosTests.cs) e [CraftTests.cs](CraftTests.cs) verificam a leitura em português e inglês, implícitos, híbridos, limites alterados, níveis 82 e 83, encaixes, prioridade por ouro e simulações com dados sintéticos.
+- `-Previas` desenha as janelas em PNG na pasta `bin`. As imagens deste guia vêm de `bin\Trade.png`, `bin\abaixo.png` e `bin\craft.png` com `-Mercado -Previas`. A segunda prévia exige uma cotação confiável das botas abaixo de 250 ex. A suíte online compara o destino das botas com e sem encaixe nos pisos de 50 e 250 ex. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C e Ctrl+Alt+C com o cliente real precisa ser conferida em jogo.
 
 ## Referências
 

@@ -24,8 +24,65 @@ namespace Triagem
             return json;
         }
 
+        static string ConsultaDoJogo(string texto)
+        {
+            return Consulta(Motor.Avaliar(texto, false), texto);
+        }
+
+        static void TestarBases()
+        {
+            const string baseRara = "Item Class: Boots\nRarity: Rare\nPrivate Name\nIron Greaves\n--------\n" +
+                "Requires: Level 65\n--------\nItem Level: 83\n--------\n";
+            const string aberta = baseRara +
+                "{ Prefix Modifier \"Fleet\" (Tier: 2) }\n30% increased Movement Speed\n" +
+                "{ Prefix Modifier \"Healthy\" (Tier: 3) }\n+90(80-99) to maximum Life\n" +
+                "{ Suffix Modifier \"of Fire\" (Tier: 3) }\n+35(31-35)% to Fire Resistance";
+            const string sufixosCheios = aberta +
+                "\n{ Suffix Modifier \"of Frost\" (Tier: 3) }\n+33% to Cold Resistance" +
+                "\n{ Suffix Modifier \"of Storms\" (Tier: 3) }\n+33% to Lightning Resistance";
+            const string prefixo = "pseudo.pseudo_number_of_empty_prefix_mods";
+            const string sufixo = "pseudo.pseudo_number_of_empty_suffix_mods";
+            const string nivel = "\"ilvl\":{\"min\":83}";
+
+            string js = ConsultaDoJogo(aberta + "\n--------\nNote: PRIVATE");
+            Exigir(js.Contains(nivel) && js.Contains(prefixo + "\",\"value\":{\"min\":1}") &&
+                js.Contains(sufixo + "\",\"value\":{\"min\":2}") &&
+                Regex.Matches(js, @"explicit\.stat_").Count == 3 && !js.Contains("Private") && !js.Contains("PRIVATE"),
+                "vagas confirmadas sem perder atributos ou incluir nome e nota");
+            js = ConsultaDoJogo(sufixosCheios.Replace("Item Level: 83", "Item Level: 85"));
+            Exigir(js.Contains(nivel) && js.Contains(prefixo) && !js.Contains(sufixo),
+                "patamar de nível 83 e apenas a vaga disponível");
+            js = ConsultaDoJogo(baseRara + "30% increased Movement Speed\n+90 to maximum Life\n+35% to Fire Resistance");
+            Exigir(js.Contains(nivel) && !js.Contains("pseudo."), "cópia simples não confirma vagas");
+            js = ConsultaDoJogo("Item Class: Boots\nRarity: Normal\nIron Greaves\n--------\nItem Level: 83");
+            Exigir(js.Contains(nivel) && js.Contains("Iron Greaves") && !js.Contains("pseudo."), "base normal");
+            js = ConsultaDoJogo("Classe do Item: Aljavas\nRaridade: Normal\nAljava de Exemplo\n--------\nNível do Item: 83");
+            Exigir(js.Contains(nivel) && js.Contains("armour.quiver") && !js.Contains("Aljava") &&
+                !js.Contains("pseudo."), "base em português usa categoria e nível");
+            js = ConsultaDoJogo("Item Class: Boots\nRarity: Magic\nIron Greaves of Frost\n--------\n" +
+                "Item Level: 83\n--------\n{ Suffix Modifier \"of Frost\" (Tier: 6) }\n+10% to Cold Resistance");
+            Exigir(js.Contains(nivel) && js.Contains(prefixo) && !js.Contains(sufixo) &&
+                !js.Contains("explicit."), "vaga confirmada sem atributo acima do mínimo");
+
+            foreach (string texto in new[] {
+                aberta.Replace("Item Level: 83", "Item Level: 82"),
+                aberta + "\n--------\n{ Unknown Modifier }\n+21 to Dexterity",
+                sufixosCheios + "\n{ Prefix Modifier \"Wise\" (Tier: 4) }\n+55 to maximum Mana"
+            }) {
+                js = ConsultaDoJogo(texto);
+                Exigir(!js.Contains("ilvl") && !js.Contains("pseudo.") && js.Contains("armour.boots"),
+                    "nível baixo, leitura incerta ou peça completa conservam a busca comum");
+            }
+            const string simples = "Item Class: Tower Shields\nRarity: Magic\nIron Wall\n--------\nItem Level: 79\n--------\n+30 to Strength";
+            Exigir(ConsultaDoJogo(simples).Contains("armour.towershield") &&
+                ConsultaDoJogo(simples.Replace("Tower Shields", "Quivers")).Contains("armour.quiver") &&
+                ConsultaDoJogo(simples.Replace("Tower Shields", "Quarterstaves")).Contains("weapon.warstaff"),
+                "categorias de escudo, aljava e bastão");
+        }
+
         public static void Run()
         {
+            TestarBases();
             var unico = new Resultado { Raridade = "Único", Classe = "Belts", Nome = "Headhunter", Base = "Heavy Belt" };
             const string en = "Item Class: Belts\nRarity: Unique\nHeadhunter\nHeavy Belt\n--------\nItem Level: 80";
             string js = Consulta(unico, en + "\n--------\nNote: PRIVATE");

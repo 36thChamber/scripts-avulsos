@@ -22,6 +22,7 @@ namespace Triagem
         internal string MaterialQualidade;
         internal Categoria Categoria;
         internal bool PriorizarOuro;
+        internal Afixos Afixos;
 
         // Trocar o perfil deve ser reversível, inclusive no histórico.
         internal Resultado Copia()
@@ -146,13 +147,37 @@ namespace Triagem
                         classeFinal ? linhas[fim-1] : "",
                     Raridade = grau, PriorizarOuro = priorizarOuro
                 };
-                var leitura = new Leitura(r, Classificar(Limpar(r.Classe)));
+                var tipo = Classificar(Limpar(r.Classe));
+                var leitura = new Leitura(r, tipo);
                 foreach (string linha in l.Skip(fim+1)) leitura.Ler(linha);
-                return leitura.Decidir(String.Join("\n", l));
+                leitura.Decidir(String.Join("\n", l));
+                // O nível exigido para equipar não é o nível do item. Primeiro
+                // aplicar as restrições da cópia e depois avaliar as vagas.
+                if (r.Nivel > 82 && r.Categoria == Categoria.Equipamento &&
+                    tipo != Tipo.Frasco && grau != "Único")
+                {
+                    r.Afixos = Afixos.Ler(r, texto);
+                    if (r.Afixos != null && r.Afixos.Incerto)
+                        return r.Revisar("Não foi possível confirmar as vagas de afixos.",
+                            "Confira os prefixos e sufixos com Alt ou copie com Ctrl+Alt+C.");
+                    if (r.Afixos != null && r.Afixos.Aberto)
+                        return ParaCraft(r);
+                }
+                return r;
             }
             // Uma cópia com Unicode inválido, por exemplo, pode falhar ao normalizar.
             catch (ArgumentException) { return null; }
             catch (RegexMatchTimeoutException) { return null; }
+        }
+
+        internal static Resultado ParaCraft(Resultado item, int? piso = null)
+        {
+            var vagas = item.Afixos;
+            string motivo = piso.HasValue ? "A peça está abaixo do piso de " + piso + " ex, mas pode receber melhorias." :
+                "Nível do item " + item.Nivel + ". Guarde a base para avaliar melhorias.";
+            return item.Concluir("Craft", vagas.Resumo,
+                "Guarde a peça. Compare o custo de melhorar com o valor de uma peça pronta.",
+                motivo, vagas.Estimado ? "Confira com Alt quais afixos estão livres antes de gastar moedas." : "");
         }
 
         // Estado restrito a esta cópia. As pistas fortes justificam uma pesquisa
@@ -409,16 +434,13 @@ namespace Triagem
                 if (r.Raridade == "Único")
                     return r.Concluir("Trade", "Confira o preço do único e suas rolagens.", pesquisa,
                         "Busque pelo nome e confira a versão.", "Compare os valores das linhas decisivas e os encaixes.");
-                if (r.Raridade != "Raro" && (r.Nivel >= 82 || r.Nivel >= 75 &&
-                    Regex.IsMatch(texto, @"\b(warmonger bow|vile robe)\b")))
-                    Sinal("Base de nível " + r.Nivel + " para crafting", true);
+                if (r.Raridade != "Raro" && r.Nivel >= 75 && Regex.IsMatch(texto, @"\b(warmonger bow|vile robe)\b"))
+                    Sinal("Base de nível " + r.Nivel, true);
                 if (forte || sinais.Count >= 2)
                 {
                     var motivos = new List<string>();
-                    if (r.Raridade == "Mágico")
-                        motivos.Add("Pesquise a base mágica antes de gastar uma essência.");
-                    if (r.Raridade == "Normal")
-                        motivos.Add("Compare bases normais do mesmo nível antes de modificar a peça.");
+                    if (r.Raridade == "Mágico" || r.Raridade == "Normal")
+                        motivos.Add("Compare bases da mesma raridade e nível.");
                     if (tipo == Tipo.Botas)
                         motivos.Add("Compare primeiro a velocidade de movimento e depois as defesas.");
                     else if (tipo == Tipo.Arma1 || tipo == Tipo.Arma2)
@@ -439,7 +461,7 @@ namespace Triagem
                 else if (r.Raridade == "Raro" && modificadores < 3)
                     riscos.Add("Poucas linhas reconhecidas para um raro. Confira se a cópia está completa.");
                 if (r.Nivel >= (r.Raridade == "Raro" ? 82 : 75))
-                    riscos.Add("Base de nível alto. Confira o potencial de crafting.");
+                    riscos.Add("Base de nível alto. Confira o preço de bases semelhantes.");
                 if (tipo == Tipo.Acessorio)
                     riscos.Add("Acessórios e aljavas exigem conferir a base e os implícitos.");
                 if (desconhecido) riscos.Add("Há linhas que a triagem não consegue avaliar.");

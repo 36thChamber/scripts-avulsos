@@ -275,7 +275,7 @@
         </Border>
 
         <ScrollViewer Name="DetailScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-          <StackPanel Margin="27,20,27,22">
+          <StackPanel Margin="27,20,27,14">
             <DockPanel Height="34">
               <Button Name="Examples" Style="{StaticResource Flat}" Content="Ver exemplos" DockPanel.Dock="Right" Visibility="Collapsed"/>
               <Border Background="#1A222F" CornerRadius="8" Padding="3" DockPanel.Dock="Right" Name="SampleBar">
@@ -286,6 +286,8 @@
                   <Button Content="Anel" Style="{StaticResource Flat}" Padding="6,4"/>
                   <Button Content="Moeda" Style="{StaticResource Flat}" Padding="6,4"/>
                   <Button Content="Único" Style="{StaticResource Flat}" Padding="6,4"/>
+                  <Button Content="Craft" Style="{StaticResource Flat}" Padding="6,4"
+                          ToolTip="Botas de nível 83. Se o preço atual atingir o piso, a indicação será Trade."/>
                 </UniformGrid>
               </Border>
               <TextBlock Name="Origin" Foreground="{StaticResource Muted}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">EXEMPLO</TextBlock>
@@ -303,6 +305,7 @@
                 <StackPanel VerticalAlignment="Center" Margin="23,16,150,19">
                   <TextBlock Name="Decision" FontSize="36" FontWeight="SemiBold"/>
                   <TextBlock Name="Summary" Margin="0,5,0,0" Foreground="#E0EAF4" LineHeight="21" FontSize="15"/>
+                  <TextBlock Name="AffixInfo" Margin="0,5,0,0" Foreground="#FFD1B9" FontSize="14" Visibility="Collapsed"/>
                 </StackPanel>
               </Grid>
               <Border Name="QuotePanel" Padding="22,12,22,15" Background="#30030911" CornerRadius="0,0,12,12">
@@ -312,6 +315,13 @@
                     <TextBlock Name="Quote" FontSize="21" FontWeight="SemiBold"/>
                   </DockPanel>
                   <TextBlock Name="QuoteInfo" Foreground="#D1DBE9" Margin="0,5,0,0" FontSize="13" LineHeight="18"/>
+                  <StackPanel Name="Scenarios" Visibility="Collapsed" Margin="0,9,0,0"
+                              ToolTip="Cada hipótese usa a mediana e a faixa central de 10 anúncios. Valores sem custos ou chance de sucesso.">
+                    <Border Height="1" Background="#30D1DBE9" Margin="0,0,0,8"/>
+                    <TextBlock FontWeight="SemiBold" FontSize="13" Foreground="#FFD1B9"
+                               Text="Simulações de craft   ·   uma mudança por vez, sem descontar custos"/>
+                    <TextBlock Name="ScenarioPrices" Margin="0,4,0,0" Foreground="#E1E9F3" LineHeight="20"/>
+                  </StackPanel>
                 </StackPanel>
               </Border>
               </StackPanel>

@@ -247,13 +247,13 @@ namespace Triagem
         readonly object sync = new object();
         Vizinhos modelo;
         DateTime proxima;
-        internal Cotacao Estimar(Atributos a, string liga)
+        internal Cotacao Estimar(Atributos a, string liga, Afixos vagas)
         {
             lock (sync)
             {
                 if (DateTime.UtcNow >= proxima) Preparar();
                 if (modelo == null) return null;
-                return modelo.Estimar(a, liga);
+                return modelo.Estimar(a, liga, vagas);
             }
         }
 

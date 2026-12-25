@@ -9,6 +9,9 @@ namespace Triagem
     internal sealed class Cotacao
     {
         internal string Titulo, Detalhe, Fonte;
+        // Cenários separados do preço de revenda. Nunca somar ao ValorEx
+        // nem usar uma melhoria hipotética para atingir o piso de Trade.
+        internal string Simulacoes, Faixa;
         internal double? ValorEx;
         internal bool EstimativaRaro, AltaDispersao, AtributoIgnorado;
         internal DateTime? ValidaAte;
@@ -70,7 +73,7 @@ namespace Triagem
                     var a = Atributos.Extrair(item, texto);
                     if (a != null)
                     {
-                        var preco = pacotes.Estimar(a, liga);
+                        var preco = pacotes.Estimar(a, liga, item.Afixos);
                         if (preco != null) return preco;
                         motivo = "A liga, a data do modelo ou a semelhança entre os anúncios não permite estimar esta peça.";
                     }
@@ -78,6 +81,8 @@ namespace Triagem
                 catch (Exception) { motivo = "A amostra de raros não está disponível. Confira os filtros do Trade."; }
             }
             bool descarte = item.Destino == "Salvage" || item.Destino == "NPC";
+            if (item.Destino == "Craft" && item.Raridade != "Raro")
+                return new Cotacao("Sem cotação", "O modelo de raros não avalia esta base. Confira o Trade da liga.");
             bool materiais = descarte && (item.Qualidade > 0 || item.Encaixes > 0);
             if (materiais || (!descarte && item.Raridade != "Raro" && item.Raridade != "Mágico" &&
                                 item.Raridade != "Missão" && (item.Raridade != "Único" || item.Destino == "Trade")))
@@ -97,6 +102,9 @@ namespace Triagem
         internal static Resultado Exibir(Resultado baseLocal, Cotacao preco, bool pendente, int piso)
         {
             if (preco == null && !pendente) return baseLocal;
+            // A proteção da base normal ou mágica independe do modelo de raros.
+            if (baseLocal.Destino == "Craft" && baseLocal.Raridade != "Raro" &&
+                (preco == null || !preco.ValorEx.HasValue)) return baseLocal;
             if (baseLocal.Categoria == Categoria.Outra)
             {
                 if (baseLocal.Destino == "Revisar") return baseLocal;
@@ -140,6 +148,11 @@ namespace Triagem
                     " abaixo do piso de " + piso + " ex.",
                     moeda ? "Junte mais unidades antes de anunciar." : "Guarde para uso ou negociação futura.",
                     "A regra de Salvage ou venda ao NPC vale para equipamentos.");
+            }
+            if (resultado.Afixos != null)
+            {
+                if (resultado.Afixos.Incerto) return baseLocal;
+                if (resultado.Afixos.Aberto) return Motor.ParaCraft(resultado, piso);
             }
             return Motor.Descarte(resultado, piso);
         }
