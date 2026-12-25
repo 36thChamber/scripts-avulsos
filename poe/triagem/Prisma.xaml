@@ -171,6 +171,12 @@
       <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource Line}">
         <DockPanel Margin="25,0">
           <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+            <Button Name="Stash" Margin="0,0,8,0" Padding="13,9" ToolTip="Cotar os itens de uma aba inteira">
+              <StackPanel Orientation="Horizontal">
+                <Path Fill="#70E5BE" VerticalAlignment="Center" Data="M0,0 h6 v6 h-6 Z M8,0 h6 v6 h-6 Z M0,8 h6 v6 h-6 Z M8,8 h6 v6 h-6 Z"/>
+                <TextBlock Margin="8,0,0,0">Cotar aba</TextBlock>
+              </StackPanel>
+            </Button>
             <Button Name="Settings" Style="{StaticResource Flat}" Margin="0,0,15,0" ToolTip="Liga, aviso e prioridade">
               <StackPanel Orientation="Horizontal">
                 <Path Stroke="#BFCDDD" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"

@@ -1,6 +1,6 @@
 // A sobreposição usa uma camada passiva de etiquetas e uma barra clicável
 // independente, ambas sem tomar o foco. O mapa é efêmero, relativo à área
-// cliente do jogo e só recebe itens que o jogador mandou copiar.
+// cliente do jogo. Uma aba carregada pode ser projetada sem copiar itens.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -30,6 +30,14 @@ namespace Triagem
         internal readonly Window Camada;
         IntPtr jogo, foco, observada;
         bool modo, usarControle, anteriorF6, anteriorEsc, arrastou;
+        bool anteriorF7, alinhando;
+        Point? inicio;
+        Rect grade = Rect.Empty;
+        Size tamanhoJogo;
+        Aba carregada;
+        int lado;
+        // As etiquetas manuais ficam intactas enquanto a aba está visível.
+        internal List<Marcacoes.Marca> Projetadas;
         Rect area;
         Matrix escala;
         Point deslocamento;
@@ -57,6 +65,12 @@ namespace Triagem
             Ver<Button>("ClickMode").Click += delegate { Modo(!modo); };
             Ver<Button>("Exit").Click += delegate { Encerrar(); };
             Ver<Button>("Reset").Click += delegate { Limpar(); };
+            Ver<Button>("ShowBatch").Click += delegate {
+                if (Projetadas != null || alinhando) SairDaAba();
+                else if (grade.IsEmpty) Alinhar();
+                else Projetar();
+            };
+            Ver<Button>("Align").Click += delegate { Alinhar(); };
             var grip = Ver<DockPanel>("Grip");
             grip.MouseLeftButtonDown += delegate(object sender, MouseButtonEventArgs e) {
                 deslocamento = e.GetPosition(Barra);
@@ -73,7 +87,7 @@ namespace Triagem
             Marcas.Mudou += Desenhar;
             pulso.Tick += delegate { Observar(); };
             // Checa a idade em memória sem reler o jogo, o clipboard ou a rede.
-            validade.Tick += delegate { if (Marcas.Quantidade > 0) Desenhar(); };
+            validade.Tick += delegate { if (Marcas.Quantidade > 0 || Projetadas != null) Desenhar(); };
             Camada.SizeChanged += delegate { Desenhar(); };
             AtualizarAjuda();
             Desenhar();
@@ -101,6 +115,7 @@ namespace Triagem
                 foco = Windows.GameWindow(frente) ? frente : IntPtr.Zero;
                 if (foco == IntPtr.Zero) return;
                 anteriorF6 = Windows.GetAsyncKeyState(0x75) < 0;
+                anteriorF7 = Windows.GetAsyncKeyState(0x76) < 0;
                 anteriorEsc = Windows.GetAsyncKeyState(0x1B) < 0;
                 if (jogo == foco) Mostrar(foco);
                 else if (jogo != IntPtr.Zero) Encerrar();
@@ -118,11 +133,17 @@ namespace Triagem
                 return;
             }
             if (!Aberto(foco)) return;
+            bool f7 = Windows.GetAsyncKeyState(0x76) < 0;
+            bool canto = f7 && !anteriorF7;
+            anteriorF7 = f7;
             Rect atual;
             if (!Windows.Area(foco, out atual)) { Encerrar(); return; }
             if (area != atual) Ajustar(atual);
             if (comando == ComandoControle.Limpar) { Limpar(); return; }
             Point p;
+            if (alinhando && canto && Windows.Cursor(out p) && area.Contains(p))
+                Canto(Camada.PointFromScreen(p));
+            if (alinhando || Projetadas != null) return;
             if (comando != ComandoControle.Nenhum && Windows.Cursor(out p))
                 Acionar(p, comando == ComandoControle.Remover);
         }
@@ -156,6 +177,11 @@ namespace Triagem
 
         void Ajustar(Rect ret)
         {
+            if (ret.Size != tamanhoJogo)
+            {
+                tamanhoJogo = ret.Size;
+                grade = Rect.Empty;
+            }
             if (!area.IsEmpty && area.Width > 0 && ret.Size != area.Size)
             {
                 Modo(false);
@@ -184,6 +210,7 @@ namespace Triagem
 
         void Modo(bool ativo)
         {
+            if (ativo) SairDaAba();
             copias.Cancelar();
             cliques.Desativar();
             modo = false;
@@ -213,6 +240,90 @@ namespace Triagem
                 "Ctrl+C fixa uma etiqueta. Cotar por clique envia um Ctrl+C por item.") +
                 (usarControle ? "\nLB + ↑ painel   ·   → copiar   ·   ← remover   ·   ↓ limpar" :
                 "\nLimpe ao trocar de aba, rolar ou mover itens. Arraste a barra pelo título.");
+            if (alinhando || Projetadas != null)
+                Texto("Help").Text = alinhando ?
+                    "Aponte para os cantos externos da grade e use F7. Não clique nos itens.\nSe a barra cobrir a grade, arraste pelo título." :
+                    "Confira se o nome e a posição dos itens coincidem com a aba aberta.\nA projeção usa a última leitura. Oculte antes de mudar de aba.";
+            Ver<Button>("ShowBatch").Content = alinhando ? "Cancelar" : Projetadas == null ? "Ver aba" : "Ocultar";
+        }
+
+        internal void Preparar(Aba aba, int tamanho)
+        {
+            bool refazer = Projetadas != null && carregada == aba && aba != null;
+            carregada = aba;
+            lado = tamanho;
+            var grupo = Ver<DockPanel>("Batch");
+            grupo.Visibility = aba == null ? Visibility.Collapsed : Visibility.Visible;
+            Texto("BatchName").Text = aba == null ? "" : aba.Nome + "   ·   " + lado + " × " + lado;
+            Texto("BatchName").ToolTip = Texto("BatchName").Text;
+            bool temPosicao = aba != null && aba.Pecas.Count > aba.SemPosicao;
+            Ver<Button>("ShowBatch").IsEnabled = Ver<Button>("Align").IsEnabled = temPosicao;
+            if (Barra.IsVisible)
+            {
+                Barra.UpdateLayout();
+                Posicionar(Barra.Left,Barra.Top);
+            }
+            if (refazer && temPosicao && !grade.IsEmpty) Projetar();
+            else SairDaAba();
+        }
+
+        void SairDaAba()
+        {
+            Projetadas = null;
+            alinhando = false;
+            inicio = null;
+            mensagem = null;
+            AtualizarAjuda();
+            Desenhar();
+        }
+
+        void Alinhar()
+        {
+            Modo(false);
+            Projetadas = null;
+            alinhando = true;
+            inicio = null;
+            AtualizarAjuda();
+            Avisar("1 de 2   ·   F7 no canto superior esquerdo da grade.");
+        }
+
+        // O jogador define a grade em dois pontos. Não há leitura da tela
+        // nem movimento do cursor. Usar bordas externas, não centros de célula.
+        internal void Canto(Point ponto)
+        {
+            if (!alinhando || carregada == null) return;
+            if (!inicio.HasValue)
+            {
+                inicio = ponto;
+                Avisar("2 de 2   ·   F7 no canto inferior direito da grade.");
+                return;
+            }
+            double w = ponto.X - inicio.Value.X, h = ponto.Y - inicio.Value.Y;
+            if (Math.Min(w,h) < 120 || Math.Abs(w-h) > Math.Max(w,h) * .12)
+            {
+                inicio = null;
+                Avisar("Grade inválida. Recomece com F7 no canto superior esquerdo.");
+                return;
+            }
+            grade = new Rect(inicio.Value,ponto);
+            Projetar();
+        }
+
+        void Projetar()
+        {
+            Modo(false);
+            alinhando = false;
+            inicio = null;
+            Projetadas = new List<Marcacoes.Marca>();
+            foreach (var p in carregada.Pecas.Where(x => x.Posicionada))
+            {
+                var r = Lote.Espaco(p,lado,grade);
+                Projetadas.Add(new Marcacoes.Marca(r.X + r.Width/2, r.Y + r.Height/2,p.Entrada) {
+                    Largura = Math.Min(r.Width - 1, (r.Height - 1) * 2)
+                });
+            }
+            AtualizarAjuda();
+            Desenhar();
         }
 
         void Acionar(Point posicao, bool apagar)
@@ -249,6 +360,7 @@ namespace Triagem
 
         internal void Marcar(Entrada entrada, Point p)
         {
+            if (Projetadas != null || alinhando) SairDaAba();
             // Sem cópia confirmada, retirar do total a etiqueta que poderia
             // corresponder a outro item naquela posição.
             ultima = entrada;
@@ -267,6 +379,7 @@ namespace Triagem
         internal void Limpar()
         {
             copias.Cancelar();
+            SairDaAba();
             ultima = null;
             mensagem = null;
             Marcas.Limpar();
@@ -275,6 +388,7 @@ namespace Triagem
 
         internal void Ocultar()
         {
+            if (alinhando) SairDaAba();
             Modo(false);
             validade.Stop();
             if (Barra.IsVisible) Barra.Hide();
@@ -294,7 +408,7 @@ namespace Triagem
         // alteradas e limitar as posições à área visível do cliente.
         internal void Desenhar()
         {
-            var marcas = Marcas.Itens;
+            var marcas = alinhando ? Enumerable.Empty<Marcacoes.Marca>() : Projetadas ?? Marcas.Itens;
             foreach (var antiga in etiquetas.Keys.Except(marcas).ToArray())
             {
                 tela.Children.Remove(etiquetas[antiga]);
@@ -322,14 +436,30 @@ namespace Triagem
                     rotulo.Tag = destino;
                     caixa.BorderBrush = rotulo.Foreground = marca.Entrada.Pendente ? Brushes.Silver : Prisma.ColorFor(destino);
                     caixa.Measure(new Size(Double.PositiveInfinity, Double.PositiveInfinity));
+                    if (marca.Largura > 0)
+                    {
+                        double f = Math.Min(1, marca.Largura / caixa.DesiredSize.Width);
+                        caixa.RenderTransformOrigin = new Point(.5,.5);
+                        caixa.RenderTransform = new ScaleTransform(f,f);
+                    }
                 }
                 Canvas.SetLeft(caixa, Math.Max(0, Math.Min(tela.ActualWidth - caixa.DesiredSize.Width, marca.X - caixa.DesiredSize.Width / 2)));
                 Canvas.SetTop(caixa, Math.Max(0, Math.Min(tela.ActualHeight - caixa.DesiredSize.Height, marca.Y - caixa.DesiredSize.Height / 2)));
             }
             Texto("Profile").Text = perfil();
-            Texto("Count").Text = Marcas.Quantidade + (Marcas.Quantidade == 1 ? " marcado" : " marcados") +
-                "   ·   Parcial de " + Marcas.Cotados + (Marcas.Cotados == 1 ? " item" : " itens");
-            Texto("Sum").Text = "≈ " + Marcas.TotalEx.ToString("#,0.##", Pt) + " ex";
+            if (Projetadas != null)
+            {
+                int avaliadas = carregada.Pecas.Count(p => Lote.Valor(p) > 0);
+                Texto("Count").Text = avaliadas + " de " + carregada.Pecas.Count + " cotados na aba";
+                Texto("Sum").Text = avaliadas > 0 ? "≈ " + carregada.Pecas.Sum(p => Lote.Valor(p)).ToString("#,0.##",Pt) + " ex" : "—";
+                Texto("Detail").Text = "Na grade  " + Projetadas.Count + "   ·   Sem posição  " + carregada.SemPosicao +
+                    "   ·   Confira a aba antes de vender.";
+                return;
+            }
+            int quantidade = marcas.Count(), cotados = marcas.Count(m => m.Valor > 0);
+            Texto("Count").Text = quantidade + (quantidade == 1 ? " marcado" : " marcados") +
+                "   ·   Parcial de " + cotados + (cotados == 1 ? " item" : " itens");
+            Texto("Sum").Text = cotados > 0 ? "≈ " + marcas.Sum(m => m.Valor).ToString("#,0.##", Pt) + " ex" : "—";
             Texto("Detail").Text = mensagem ?? (ultima == null ? "Marque itens no baú ou no Ritual. Os preços ficam no lugar." :
                 ultima.Titulo + (ultima.Preco != null && ultima.Preco.Vencida ? "   ·   Revisar   ·   Cotação vencida" :
                 "   ·   " + ultima.Destino + (ultima.Preco == null ? "" : "   ·   " + ultima.Preco.TituloPara(ultima.Piso))));

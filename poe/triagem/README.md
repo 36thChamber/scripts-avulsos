@@ -1,6 +1,6 @@
 # Prisma · Triagem de itens do Path of Exile 2
 
-O Prisma é um aplicativo portátil para Windows. Na versão **0.6**, pressione **F6** no PoE 2 para fixar cotações sobre os itens consultados no baú e no Ritual. O piso inicial de Trade é **50 ex**. Antes de recomendar Salvage ou NPC, o Prisma considera prefixos e sufixos livres em equipamentos de **nível do item 83 ou superior**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
+O Prisma é um aplicativo portátil para Windows. Na versão **0.7**, use **Cotar aba** para analisar todos os itens de uma exportação de uma vez. O painel F6 também exibe a grade no jogo. O piso inicial de Trade é **50 ex**. Antes de recomendar Salvage ou NPC, o Prisma considera prefixos e sufixos livres em equipamentos de **nível do item 83 ou superior**. A análise da cópia acontece no computador e funciona em português e inglês. Os critérios locais seguem o [guia de loot](../mirror/loot.md). O aplicativo não vende, recicla nem altera itens.
 
 ![Prisma com a mediana de anúncios para um exemplo fictício de botas raras](prisma.png)
 
@@ -16,9 +16,45 @@ O Prisma é um aplicativo portátil para Windows. Na versão **0.6**, pressione 
 
 **Se o aviso não aparecer**, confira se a triagem está ativa, se os painéis de texto e ajustes estão fechados e se o jogo tem o foco. Uma cópia muito rápida pode chegar ao Windows depois que as teclas já foram soltas. Também pode haver disputa pela área de transferência com outro programa ou limitação do modo de tela cheia. Nesse caso, confira o nome da peça com Ctrl+V no Prisma. O aviso anterior pode se referir a outro item.
 
+## Cotar uma aba inteira
+
+Abra **Cotar aba → Exemplo** para experimentar com 21 itens fictícios. No uso normal, confira a liga e o perfil antes de escolher a origem dos dados. A [API oficial de baús da GGG](https://www.pathofexile.com/developer/docs/reference) atende apenas ao PoE 1. O Prisma não consegue ler diretamente o conteúdo de uma aba privada do PoE 2 aberta no jogo.
+
+![Simulação da aba com preços e itens fictícios, filtros, total e subtotal de Trade](aba.png)
+
+### Arquivos locais
+
+1. Em **Cotar aba → Abrir JSON**, selecione uma exportação completa da aba. Você também pode selecionar vários arquivos de resultados de uma mesma conta e liga, gerados juntos. [aba-exemplo.json](aba-exemplo.json) mostra o formato aceito. O Prisma não cria essa exportação a partir da tela.
+2. O Prisma cota a primeira aba automaticamente. Se houver mais de uma, escolha outra no seletor para cotá-la em lote. A grade normal tem 12 × 12 células. Marque **Quad 24 × 24** quando a exportação de uma quad não informar o tamanho e todos os itens estiverem no primeiro quadrante.
+3. Selecione um destino para filtrar a lista, clique na grade para localizar um item ou use **Ver item** para analisá-lo na janela principal. Só essa última ação coloca a peça no histórico de 30 itens. **Recotar** atualiza os preços do conjunto carregado, respeitando o cache. Para mudar o conteúdo da aba, importe uma exportação atualizada ou faça outra busca.
+
+[Aba.cs](Aba.cs) aceita um objeto com `name`, `league` opcional, `quad` e `items`, uma coleção `tabs` ou `stashes`, e respostas de anúncios com `result[].item` e `result[].listing.stash`. As coordenadas `x` e `y` começam em zero. As dimensões `w` e `h` usam células e valem 1 quando omitidas. A lista mostra A1 para a primeira célula. Itens sem posição entram na lista e no cálculo, mas ficam fora da projeção. Arquivos de categorias que compartilham o mesmo nome de aba podem ser reunidos por `listing.stash.name`. Use nomes distintos para abas públicas. Não misture exportações anônimas de contas diferentes.
+
+[ConversorAba.cs](ConversorAba.cs) reconhece a cópia de item em `extended.text` codificado em Base64, em `text` ou `itemText` e campos estruturados compatíveis com o [formato Item da GGG](https://www.pathofexile.com/developer/docs/reference#type-Item). Uma exportação reduzida pode omitir nível, identificação, dimensões ou modificadores. Dados insuficientes levam a **Revisar**. Posições sobrepostas, identificadores contraditórios e misturas de contas identificadas ou ligas interrompem a leitura. Para uma importação, selecione até 128 arquivos JSON UTF-8, com 8 MiB no total, até 4.096 registros, 128 abas e 576 itens por aba.
+
+### Busca opcional de anúncios públicos
+
+A [cláusula 7 dos termos da GGG](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) restringe a extração automatizada e a [documentação](https://www.pathofexile.com/developer/docs#policy) informa que os caminhos internos do Trade ficam fora da API suportada. **Use a consulta direta somente com autorização prévia por escrito da GGG.** A opção começa desativada e não é necessária para abrir arquivos.
+
+Com essa autorização, abra **Aba pública**, informe a sua conta com discriminador, como `Viajante#1234`, e o nome exato da aba. **Buscar e cotar** envia a liga e a conta ao Trade em uma busca manual e lê os detalhes em grupos de até dez. A opção **Só sem preço** restringe a busca às peças sem preço anunciado, como no [fluxo de aba do Kalandra](https://github.com/davidcristian/Kalandra/blob/87b2b3e66205901da01d4ec5e5820d5c16d2d8f7/renderer/src/web/stash-prices/stash-listings.ts). A implementação do Prisma é independente.
+
+**O limite de 100 anúncios mais recentes vale para a conta inteira antes do filtro de aba.** O aviso de cobertura compara quantos anúncios vieram com o total da busca. Mesmo com todos os anúncios retornados, itens privados, omitidos ou ainda não indexados podem faltar. Uma célula vazia na projeção pode conter uma peça no jogo. A consulta não altera a visibilidade da aba, não usa cookies, não salva conta ou anúncios em arquivo e não acompanha mudanças em segundo plano.
+
+[Publica.cs](Publica.cs) limita cada resposta a 2 MiB, aguarda pelo menos um segundo entre pedidos e observa os limites e prazos do serviço. O tempo máximo previsto para a sequência é 75 segundos. Recusas, redirecionamentos, HTTP 429 ou falha de transporte encerram a busca sem repetição. Se já houver lotes válidos, a cobertura aparece como parcial. O acesso real do Trade pode exigir login ou bloquear a consulta. A integração foi testada com respostas simuladas.
+
+### Valores e projeção no jogo
+
+[Lote.cs](Lote.cs) reutiliza a cotação de cópias idênticas e conta cada posição uma vez. O valor no topo soma estimativas confiáveis das peças e pilhas, inclusive as que estão abaixo do piso. O subtotal **Trade** reúne somente as que atingem o perfil. Ambos excluem itens em revisão, valores de materiais de bancada e melhorias hipotéticas. Um traço indica que falta preço confiável. O filtro da lista não altera os totais. Mudar de perfil refaz as decisões sem nova busca. Trocar de liga ou ligar e desligar a cotação descarta a leitura.
+
+1. Deixe **Triagem no jogo** ligada e volte ao PoE 2 com a mesma aba aberta. Use **F6 → Ver aba**. As marcações individuais ficam ocultas durante a projeção.
+2. Na primeira vez, aponte para o canto externo superior esquerdo da grade e aperte **F7**. Repita no canto externo inferior direito. O Prisma posiciona todas as etiquetas a partir desses dois pontos, sem mover o mouse ou copiar item por item. O jogo também recebe F7.
+3. A posição da grade vale para a sessão enquanto o tamanho da janela permanecer igual. Use **Alinhar** para refazer o ajuste. Use **Ocultar** antes de mudar de aba ou reorganizar itens. A projeção não identifica a aba aberta nem acompanha movimentos. Confira a peça antes de vender ou reciclar.
+
+**Limpar** em Cotar aba remove o conjunto e a projeção. **Limpar** no painel F6 remove as marcações e oculta a projeção. Voltar à janela principal mantém os itens importados em memória até limpar, trocar de origem ou encerrar o Prisma.
+
 ## Painel F6 para baú e Ritual
 
-O painel segue o fluxo de cotação por clique [demonstrado no Kalandra](https://www.reddit.com/r/PathOfExile2/comments/1ytcoc5/kalandra_ee2_fork_update_101_data_click_to_price/). Pode ser usado em abas privadas. Cada item precisa aceitar a cópia do jogo. A [documentação da GGG](https://www.pathofexile.com/developer/docs/reference) restringe as APIs de baús públicos e da conta ao PoE 1. O Prisma não importa uma aba inteira nem identifica automaticamente as recompensas de Expedição.
+O modo individual segue o fluxo de cotação por clique [demonstrado no Kalandra](https://www.reddit.com/r/PathOfExile2/comments/1ytcoc5/kalandra_ee2_fork_update_101_data_click_to_price/). Pode ser usado em abas privadas. Cada item precisa aceitar a cópia do jogo. Uma cópia manual encerra a projeção da aba e volta às etiquetas individuais.
 
 1. Ative **Triagem no jogo**. Com o PoE 2 em foco, abra o baú ou o Ritual e pressione **F6**. Arraste a barra pelo título se ela estiver sobre os itens.
 2. Aponte para o centro de um item e use **Ctrl+C**. Cada consulta fixa uma etiqueta. Mantenha o cursor parado até receber a cópia. O preço pode chegar depois.
@@ -130,7 +166,7 @@ A janela e o aviso exibem a estimativa, a fonte e a data. **Ex** significa Exalt
 
 ### Conferência no jogo
 
-**Comparar no Trade** abre o site oficial no navegador, com filtros parciais gerados por [Trade.cs](Trade.cs). Confirme a liga, os filtros, a corrupção, a qualidade, a base e o nível do item. O site pode pedir login. O Prisma não consulta os endpoints internos do Trade.
+**Comparar no Trade** abre o site oficial no navegador, com filtros parciais gerados por [Trade.cs](Trade.cs). Confirme a liga, os filtros, a corrupção, a qualidade, a base e o nível do item. O site pode pedir login. Só a opção separada **Aba pública → Buscar e cotar** faz consultas diretas ao Trade.
 
 - Para únicos identificados e bases normais, a consulta por nome exige a cópia do jogo em inglês. Para bases normais de craft em português, o link usa a categoria e o nível quando disponíveis.
 - Para equipamentos mágicos ou raros de categorias reconhecidas, a busca considera a classe, a raridade e até três modificadores explícitos reconhecidos. Usa o movimento integral e 90% dos outros valores selecionados, arredondados para baixo. Entre os filtros estão vida, Espírito, resistências e atributos.
@@ -160,7 +196,7 @@ Requer Windows 10 ou 11 de 64 bits com .NET Framework 4.8, WPF e PowerShell. O [
 .\poe\triagem\bin\Prisma.exe
 ```
 
-O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml), [o aviso](Aviso.xaml) e [o painel F6](Painel.xaml) embutidos. Apenas esse executável é necessário para uso local. Os binários são gerados localmente e ficam fora do Git. Feche o executável da pasta de saída antes de recompilar. O modo de clique requer Windows 10 versão 1607 ou mais recente para lidar com a escala de monitores.
+O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml), [o aviso](Aviso.xaml), [o painel F6](Painel.xaml), [a janela de abas](Bau.xaml) e a aba de exemplo embutidos. Apenas esse executável é necessário para uso local. Os binários são gerados localmente e ficam fora do Git. Feche o executável da pasta de saída antes de recompilar. O modo de clique requer Windows 10 versão 1607 ou mais recente para lidar com a escala de monitores.
 
 - Sem parâmetros, o script compila apenas o aplicativo.
 - `-Testar` também compila e executa `bin\PrismaTests.exe`. [MotorTests.cs](MotorTests.cs) valida exemplos sintéticos e proteção de itens. [TradeTests.cs](TradeTests.cs) decodifica as consultas sem acesso à rede. [Testes.cs](Testes.cs) verifica a repetição de cópias, a interface, os avisos, os ajustes e o histórico. Os testes não leem a área de transferência e não simulam teclas no cliente.
@@ -170,6 +206,7 @@ O script gera `bin\Prisma.exe` com [a janela principal](Prisma.xaml), [o aviso](
 - [AfixosTests.cs](AfixosTests.cs) e [CraftTests.cs](CraftTests.cs) verificam a leitura em português e inglês, implícitos, híbridos, limites alterados, níveis 82 e 83, encaixes, prioridade por ouro e simulações com dados sintéticos.
 - `-Previas` desenha as janelas em PNG na pasta `bin`. As imagens deste guia vêm de `bin\Trade.png`, `bin\abaixo.png` e `bin\craft.png` com `-Mercado -Previas`. A segunda prévia exige uma cotação confiável das botas abaixo de 250 ex. A suíte online compara o destino das botas com e sem encaixe nos pisos de 50 e 250 ex. O teste também recria `bin\Prisma.ico` a partir da marca vetorial da janela. Para atualizar o ícone do executável, copie esse arquivo para a pasta do script e compile novamente. A integração de Ctrl+C e Ctrl+Alt+C com o cliente real precisa ser conferida em jogo.
 - [MarcacoesTests.cs](MarcacoesTests.cs) cobre sobreposição de pontos, limites, preços atrasados e total parcial. [CliquesTests.cs](CliquesTests.cs) e [ControleTests.cs](ControleTests.cs) simulam entradas, sem instalar o gancho ou exigir um controle. [Testes.cs](Testes.cs) exercita abertura e retorno do painel em janelas invisíveis. Com `-Previas`, gera também `bin\painel.png` com a barra real e itens fictícios. O teste não valida cliques no PoE 2, controle físico ou monitores com escalas diferentes.
+- [AbaTests.cs](AbaTests.cs), [ConversorAbaTests.cs](ConversorAbaTests.cs) e [LoteTests.cs](LoteTests.cs) verificam a leitura, a grade completa com 576 itens, os valores, o cancelamento, a troca de aba e o alinhamento em janelas invisíveis. [Bau.cs](Bau.cs) coordena as tarefas fora da interface e mantém os resultados separados do histórico. [PublicaTests.cs](PublicaTests.cs) simula totais de 0 a 113 anúncios, respostas incompletas, limites e erros sem acessar o Trade. Com `-Mercado`, a suíte também cota a aba fictícia com o modelo e o catálogo reais. Com `-Previas`, `bin\aba.png` ilustra a interface com preços simulados. O alinhamento com F7 no cliente real precisa ser conferido no jogo.
 
 ## Referências
 

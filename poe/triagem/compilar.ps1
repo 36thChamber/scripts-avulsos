@@ -21,12 +21,17 @@ try {
         "/reference:$framework\WPF\WindowsBase.dll",
         '/resource:Prisma.xaml,Prisma.xaml', '/resource:Aviso.xaml,Aviso.xaml',
         '/resource:Painel.xaml,Painel.xaml',
+        '/resource:Bau.xaml,Bau.xaml', '/resource:aba-exemplo.json,aba-exemplo.json',
+        'Aba.cs', 'Bau.cs', 'Lote.cs', 'ConversorAba.cs', 'Publica.cs',
         'Painel.cs', 'Marcacoes.cs', 'Cliques.cs', 'Controle.cs',
         'Prisma.cs', 'Windows.cs', 'Motor.cs', 'Trade.cs', 'Perfis.cs', 'Afixos.cs',
         'Atributos.cs', 'Catalogo.cs', 'Vizinhos.cs', 'Fontes.cs', 'Mercado.cs'
     )
     if ($Testar -or $Previas -or $Mercado) {
-        & $compiler /target:exe /main:Triagem.Testes /out:bin\PrismaTests.exe @common MotorTests.cs TradeTests.cs Testes.cs CatalogoTests.cs AtributosTests.cs MercadoTests.cs PerfisTests.cs AfixosTests.cs CraftTests.cs MarcacoesTests.cs CliquesTests.cs ControleTests.cs
+        $tests = @('MotorTests.cs','TradeTests.cs','Testes.cs','CatalogoTests.cs','AtributosTests.cs',
+            'MercadoTests.cs','PerfisTests.cs','AfixosTests.cs','CraftTests.cs','MarcacoesTests.cs',
+            'CliquesTests.cs','ControleTests.cs','AbaTests.cs','ConversorAbaTests.cs','PublicaTests.cs','LoteTests.cs')
+        & $compiler /target:exe /main:Triagem.Testes /out:bin\PrismaTests.exe @common @tests
         if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar os testes.' }
         $options = @()
         if ($Previas) { $options += '--previas' }

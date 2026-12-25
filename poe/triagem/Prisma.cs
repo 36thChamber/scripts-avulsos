@@ -20,7 +20,7 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("Prisma")]
 [assembly: AssemblyProduct("Prisma")]
 [assembly: AssemblyDescription("Triagem local de itens do Path of Exile 2")]
-[assembly: AssemblyVersion("0.6.0.0")]
+[assembly: AssemblyVersion("0.7.0.0")]
 
 namespace Triagem
 {
@@ -79,21 +79,23 @@ namespace Triagem
         internal readonly Window Notice = Load("Aviso");
         readonly DispatcherTimer timer = new DispatcherTimer();
         readonly DispatcherTimer saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
-        readonly Perfis perfis;
+        internal readonly Perfis perfis;
         readonly string profilePath;
         bool saveFailed;
         readonly ListBox history;
         readonly CheckBox live;
-        readonly Func<Resultado,string,string,Task<Cotacao>> consultar;
-        bool pricing = true, closed, noticeTest;
+        internal readonly Func<Resultado,string,string,Task<Cotacao>> consultar;
+        internal bool pricing = true, gold;
+        bool closed, noticeTest;
         Entrada noticeEntry;
         Windows.Copies copies;
         internal Painel Mapa;
+        internal Bau Abas;
         Entrada current;
         int example;
-        bool gold, right, gamepad;
+        bool right, gamepad;
         int seconds = 5;
-        string league = "Conquerors of Wraeclast";
+        internal string league = "Conquerors of Wraeclast";
         string tradeUrl;
         bool DialogOpen { get { return View<Grid>("Dialog").Visibility == Visibility.Visible; } }
         IntPtr Handle { get { return new WindowInteropHelper(MainWindow).Handle; } }
@@ -155,6 +157,7 @@ namespace Triagem
             MainWindow.Closing += delegate {
                 closed = true;
                 if (saveTimer.IsEnabled) SaveProfiles();
+                if (Abas != null) Abas.Fechar();
                 if (Mapa != null) Mapa.Dispose();
                 if (copies != null) copies.Enable(false);
                 timer.Stop();
@@ -185,6 +188,10 @@ namespace Triagem
                 }
             };
             View<Button>("Paste").Click += delegate { Paste(); };
+            View<Button>("Stash").Click += delegate {
+                if (Abas == null) Abas = new Bau(this);
+                Abas.Abrir();
+            };
             View<Button>("Preview").Click += delegate { ShowNotice(current, Handle, true); };
             View<Button>("Clear").Click += delegate {
                 if (Mapa != null) Mapa.Limpar();
@@ -277,6 +284,7 @@ namespace Triagem
         void ProfileChanged()
         {
             ProfileControls();
+            if (Abas != null) Abas.Atualizar();
             // Reaplicar só a regra de preço. Mantém a amostra original, inclusive
             // no histórico, sem refazer requisições enquanto o jogador arrasta.
             foreach (Entrada entry in history.Items)
@@ -577,13 +585,19 @@ namespace Triagem
                 View<TextBox>("League").Focus();
                 return;
             }
-            bool mesmoMercado = league == name && pricing && View<CheckBox>("Pricing").IsChecked == true;
+            bool mudouFonte = league != name || pricing != (View<CheckBox>("Pricing").IsChecked == true);
+            bool mesmoMercado = !mudouFonte && pricing;
             league = name;
             seconds = (int)View<Slider>("Duration").Value;
             gold = View<CheckBox>("Gold").IsChecked == true;
             pricing = View<CheckBox>("Pricing").IsChecked == true;
             gamepad = View<CheckBox>("Gamepad").IsChecked == true;
             right = View<CheckBox>("Right").IsChecked == true;
+            if (Abas != null)
+            {
+                if (mudouFonte) Abas.Limpar();
+                else Abas.Atualizar();
+            }
             // Recalcular a sessão inteira evita recomendar dois destinos para a
             // mesma peça depois que a prioridade do jogador muda.
             foreach (Entrada entry in history.Items)

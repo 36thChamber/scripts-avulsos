@@ -180,6 +180,16 @@ namespace Triagem
                     Check(!mercado.Obter(result, t + "\nCorrupted", Liga).ValorEx.HasValue, "Proteger corrupção");
                 }
             }
+            // A amostra da aba usa o mesmo serviço de cotação da janela
+            // principal, inclusive as pilhas e o cache de anúncios da liga.
+            var aba = Aba.Ler(Lote.Exemplo(),Liga).Single();
+            var entradas = Lote.Cotar(aba,Liga,false,true,50,mercado.Consultar,
+                System.Threading.CancellationToken.None,null).GetAwaiter().GetResult();
+            Check(entradas.Length == 21 && entradas[0].Preco.ValorEx == AoVivo[0].ValorEx &&
+                entradas[3].Destino == "Revisar" && entradas[1].Destino == "Salvage" &&
+                entradas[2].Preco.ValorEx > entradas[8].Preco.ValorEx, "Mercado em lote e pilhas com quantidades distintas");
+            Console.WriteLine("Aba fictícia | {0} itens | {1} cotações confiáveis | {2} em revisão",
+                entradas.Length,entradas.Count(e => Lote.Valor(e) > 0),entradas.Count(e => e.Destino == "Revisar"));
             string[] outros = {
                 "Item Class: Rings\nRarity: Rare\nIcy Dawn\nRuby Ring\n--------\nItem Level: 79\n--------\n" +
                     "+23% to Fire Resistance (implicit)\n+105 to maximum Life\n+31% to Cold Resistance\n+36% to Lightning Resistance",

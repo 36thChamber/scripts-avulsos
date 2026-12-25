@@ -14,6 +14,8 @@ namespace Triagem
         {
             internal readonly double X, Y;
             internal readonly Entrada Entrada;
+            // Limite opcional da célula, usado apenas na projeção de uma aba.
+            internal double Largura;
 
             internal Marca(double x, double y, Entrada entrada)
             {

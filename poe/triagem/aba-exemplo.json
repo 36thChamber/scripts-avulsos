@@ -1,0 +1,153 @@
+{
+  "name": "Exemplo · Baú de mapas",
+  "quad": false,
+  "items": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\nNível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n+102 de vida máxima\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "w": 2,
+      "h": 3,
+      "text": "Item Class: Body Armours\nRarity: Normal\nSuperior Iron Cuirass\n--------\nQuality: +10% (augmented)\nArmour: 126 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 32"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "text": "Classe do Item: Moedas Acumuláveis\nRaridade: Moeda\nOrbe Divino\n--------\nTamanho da Pilha: 3/10"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "text": "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Luvas\nRaridade: Raro\nGarras de Cinza\nLuvas de Couro\n--------\nEvasão: 32\n--------\nNível do Item: 24\n--------\n+12 de vida máxima\n+8 de destreza\n+6% à resistência a dano de frio"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos do Vento\nBotas de Couro\n--------\nEvasão: 248\n--------\nEncaixes: S\n--------\nNível do Item: 83\n--------\n{ Modificador de Prefixo \"Ligeiro\" }\nVelocidade de movimento aumentada em 30%\n{ Modificador de Prefixo \"Vital\" }\n+102 de vida máxima\n{ Modificador de Sufixo \"da Chama\" }\n+35% à resistência a dano de fogo\n{ Modificador de Sufixo \"da Geada\" }\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\nNível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n+102 de vida máxima\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "text": "Item Class: Body Armours\nRarity: Normal\nSuperior Iron Cuirass\n--------\nQuality: +10% (augmented)\nArmour: 126 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 32"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "text": "Classe do Item: Moedas Acumuláveis\nRaridade: Moeda\nOrbe Divino\n--------\nTamanho da Pilha: 1/10"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "text": "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "text": "Item Class: Body Armours\nRarity: Normal\nSuperior Iron Cuirass\n--------\nQuality: +10% (augmented)\nArmour: 126 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 32"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Luvas\nRaridade: Raro\nGarras de Cinza\nLuvas de Couro\n--------\nEvasão: 32\n--------\nNível do Item: 24\n--------\n+12 de vida máxima\n+8 de destreza\n+6% à resistência a dano de frio"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos do Vento\nBotas de Couro\n--------\nEvasão: 248\n--------\nEncaixes: S\n--------\nNível do Item: 83\n--------\n{ Modificador de Prefixo \"Ligeiro\" }\nVelocidade de movimento aumentada em 30%\n{ Modificador de Prefixo \"Vital\" }\n+102 de vida máxima\n{ Modificador de Sufixo \"da Chama\" }\n+35% à resistência a dano de fogo\n{ Modificador de Sufixo \"da Geada\" }\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\nNível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n+102 de vida máxima\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos do Vento\nBotas de Couro\n--------\nEvasão: 248\n--------\nEncaixes: S\n--------\nNível do Item: 83\n--------\n{ Modificador de Prefixo \"Ligeiro\" }\nVelocidade de movimento aumentada em 30%\n{ Modificador de Prefixo \"Vital\" }\n+102 de vida máxima\n{ Modificador de Sufixo \"da Chama\" }\n+35% à resistência a dano de fogo\n{ Modificador de Sufixo \"da Geada\" }\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Luvas\nRaridade: Raro\nGarras de Cinza\nLuvas de Couro\n--------\nEvasão: 32\n--------\nNível do Item: 24\n--------\n+12 de vida máxima\n+8 de destreza\n+6% à resistência a dano de frio"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "text": "Classe do Item: Moedas Acumuláveis\nRaridade: Moeda\nOrbe Divino\n--------\nTamanho da Pilha: 1/10"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "w": 2,
+      "h": 3,
+      "text": "Item Class: Body Armours\nRarity: Normal\nSuperior Iron Cuirass\n--------\nQuality: +10% (augmented)\nArmour: 126 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 32"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos da Brasa\nBotas de Couro\n--------\nEvasão: 248\n--------\nNível do Item: 81\n--------\nVelocidade de movimento aumentada em 30%\n+35% à resistência a dano de fogo\n+102 de vida máxima\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "w": 2,
+      "h": 2,
+      "text": "Classe do Item: Botas\nRaridade: Raro\nPassos do Vento\nBotas de Couro\n--------\nEvasão: 248\n--------\nEncaixes: S\n--------\nNível do Item: 83\n--------\n{ Modificador de Prefixo \"Ligeiro\" }\nVelocidade de movimento aumentada em 30%\n{ Modificador de Prefixo \"Vital\" }\n+102 de vida máxima\n{ Modificador de Sufixo \"da Chama\" }\n+35% à resistência a dano de fogo\n{ Modificador de Sufixo \"da Geada\" }\n+27% à resistência a dano de frio"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "text": "Item Class: Rings\nRarity: Rare\nAmethyst Ring\n--------\nItem Level: 78\n--------\nUnidentified (Tier 2)"
+    }
+  ]
+}

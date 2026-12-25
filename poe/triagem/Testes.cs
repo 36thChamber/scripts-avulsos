@@ -44,7 +44,7 @@ namespace Triagem
             }
         }
 
-        static void Draw(Window window, int width, int height, string file, bool save)
+        internal static void Draw(Window window, int width, int height, string file, bool save)
         {
             var element = (FrameworkElement)window.Content;
             element.Measure(new Size(width, height));
@@ -454,6 +454,11 @@ namespace Triagem
                 CatalogoTests.Run();
                 MercadoTests.Run(Array.IndexOf(args, "--mercado") >= 0);
                 Console.WriteLine("Cotações OK");
+                ConversorAbaTests.Run();
+                AbaTests.Run();
+                PublicaTests.Run();
+                LoteTests.Run();
+                Console.WriteLine("Conversão, importação, Trade simulado e 576 itens OK");
                 MarcacoesTests.Run();
                 CliquesTests.Run();
                 ControleTests.Run();
@@ -483,7 +488,10 @@ namespace Triagem
                 cancelado.Cancelar();
                 Check(!cancelado.Consumir(alvo,3,true,11,p), "Não aceitar respostas após sair do painel");
                 Console.WriteLine("Controle de cópias OK");
-                new Application();
+                // Cada suíte abre e fecha todas as próprias janelas.
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                LoteTests.Interface(Array.IndexOf(args,"--previas") >= 0);
+                Console.WriteLine("Janela de abas, projeção, pisos e liga OK");
                 Interface(args.Length > 0 && args[0] == "--previas");
                 Console.WriteLine("Janelas, exemplos, histórico e ajustes OK");
                 return 0;
