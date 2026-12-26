@@ -1,0 +1,7 @@
+# Mantenha fora do histórico os currículos e os dados locais de preenchimento.
+*.json
+!exemplo.json
+*.docx
+*.pdf
+*.png
+__pycache__/

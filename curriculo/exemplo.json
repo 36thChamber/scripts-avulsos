@@ -1,0 +1,34 @@
+{
+  "nome": "Pessoa Exemplo",
+  "foco": "Analista de Qualidade",
+  "contatos": [
+    "Brasil",
+    "[contato@example.org](mailto:contato@example.org)",
+    "[Portfólio](https://example.org/portfolio)"
+  ],
+  "resumo": "Planejo e automatizo testes para sistemas de reserva de salas.",
+  "secoes": [
+    {
+      "titulo": "Experiência",
+      "itens": [
+        {
+          "cargo": "Empresa Fictícia — Analista de Qualidade",
+          "periodo": "2021 – 2024",
+          "atividades": [
+            "Automatizei os testes de criação e cancelamento de reservas.",
+            "Criei cenários para identificar conflitos de agenda."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Projeto pessoal",
+      "itens": [
+        {
+          "destaque": "[Agenda de exemplo](https://example.org/agenda)",
+          "texto": "Criei uma demonstração com salas e horários fictícios."
+        }
+      ]
+    }
+  ]
+}
