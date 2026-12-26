@@ -1,4 +1,4 @@
-"""Monte uma reportagem em 16:9 com depoimentos e bastidores verticais de celular."""
+"""Monte uma reportagem em 16:9 com depoimentos horizontais ou verticais e bastidores."""
 import argparse
 import json
 import subprocess
@@ -10,7 +10,7 @@ import cv2 as cv
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
-from montar import (FF, FPS, animar, escrever_legendas, exportar, preparar, q,
+from montar import (FF, FPS, animar, clipe, escrever_legendas, exportar, preparar, q,
                     sem_indicacoes, suave, tempo)
 from quadros import (H, OURO, W, brilho, faixa, foto, fundo_foto, moldura, texto)
 from som_reportagem import misturar
@@ -137,9 +137,16 @@ def palco(inicial, p, c, m):
 
 
 def movimento(p, c, m, amostra):
-    # O preenchimento interno também protege um clipe que não seja exatamente 9:16.
     arquivo = p["videos"][c["id"]]["arquivo"]
     total = c["b"]-c["a"]
+    if c["tipo"] == "fala" and c.get("horizontal"):
+        # Reaproveita o palco de 1600 x 900, com legendas fora da imagem.
+        # No ensaio, consome a amostra inteira e guarda um único quadro.
+        for j, img in enumerate(clipe({"video": arquivo}, c, m, amostra)):
+            if not amostra or j == min(total//2, 55):
+                yield img
+        return
+    # O preenchimento interno também protege um clipe que não seja exatamente 9:16.
     salto = min(total//2, 55) if amostra else 0
     quantidade = 1 if amostra else total
     filtro = ("fps=30,scale=576:1024:force_original_aspect_ratio=decrease:flags=lanczos,"
@@ -176,7 +183,10 @@ def sequencia(p, cenas, m, enviar, amostra=False):
         filme = c["tipo"] in ("bastidor", "fala")
         frames = movimento(p, c, m, amostra) if filme else fixos(p, c, m, i, amostra)
         fala = c["tipo"] == "fala"
-        duracao = 6 if fala else 12
+        # A primeira palavra de um vídeo de celular pode começar no quadro zero.
+        duracao = c.get("fusao", 6 if fala else 12)
+        if not isinstance(duracao, int) or not 0 <= duracao <= (c["b"]-c["a"])//2:
+            raise ValueError(f"Duração de transição inválida na cena {i+1}.")
         for j, frame in enumerate(frames):
             n = c["a"]+j
             if amostra:

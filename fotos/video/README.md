@@ -143,6 +143,22 @@ $saida = 'D:\Evento\EntregaComMusica'
 
 A nova pasta de trabalho guarda a mistura estéreo PCM de 48 kHz, o roteiro e, quando houver, a letra. O programa gera um MP4 com áudio AAC por resolução fornecida e compara a faixa de imagem de cada resultado com a do original. A marca de seleção automática da legenda é ajustada somente nos novos arquivos. Guarde gravações, letras, receitas preenchidas e resultados fora do repositório.
 
+## Acrescentar mídias à seleção
+
+Use `complemento.py` com Python 3.11 ou superior. Ele usa a biblioteca padrão. Informe a pasta com as fotos aprovadas, a pasta com novos arquivos e uma pasta de trabalho que ainda não exista. Se os lotes estiverem misturados, passe um filtro de nome para selecionar os arquivos avulsos e os ZIPs da nova entrega.
+
+```powershell
+$trabalho = 'D:\Evento\Acrescimos'
+& $py -B .\complemento.py 'D:\Evento\Aprovadas' 'D:\Evento\Originais' $trabalho --filtro '*lote-02*'
+& $py -B ..\inventario.py "$trabalho\lote" "$trabalho\Conferencia"
+```
+
+São aceitos JPG, JPEG, PNG, WebP, MP4, MOV e M4V. O programa examina o primeiro nível das pastas e as mídias em qualquer subpasta dos ZIPs selecionados. Ele copia para `lote` os arquivos soltos e os itens descompactados, usando um prefixo numérico por ZIP. Arquivos que disputem o mesmo nome interrompem a importação. Os originais ficam intactos.
+
+Em `Fotos`, as imagens anteriores conservam o nome e as novas recebem códigos N01, N02 etc. Em `Videos`, os novos clipes recebem códigos V01, V02 etc. Confira `inventario.json` para localizar as origens e os códigos descartados por igualdade de SHA-256. Os números correspondem à ordem das folhas de contato, mesmo com lacunas. Compare visualmente as imagens parecidas. A data do nome pode ser a do envio.
+
+Atualize o plano privado com a nova pasta de fotos e os vídeos escolhidos, incluindo os clipes da edição anterior que devem continuar no filme. Guarde as mídias, legendas, roteiros preenchidos e provas de conferência fora do Git.
+
 ## Reportagem com várias entrevistas
 
 `reportagem.py` alterna depoimentos, cenas de bastidores, fotos e cartões. Produz um MP4 Full HD a 30 fps, uma cópia das legendas em SRT, um WAV da montagem e um manifesto para conferir as fotos. Usa o mesmo ambiente, as fontes e os cartões descritos acima. `som_reportagem.py` prepara o áudio. A entrada de cada fala é um WAV sincronizado com o clipe original. A trilha escolhida substitui o som dos bastidores. O programa não gera música nem transcreve as falas.
@@ -190,9 +206,29 @@ Este exemplo fictício exige três fotos e dois clipes verticais. Para este plan
 ```
 
 - `duracao` e `de` usam segundos. Cada cena tem no mínimo um segundo. Os tempos de legenda são relativos ao vídeo original. O programa corta as legendas com o trecho e verifica sobreposições. Use até duas linhas por fala. Confira à mão a velocidade de leitura e o texto.
-- Em `fala`, a faixa de legenda fica abaixo do vídeo vertical. Em `bastidor`, duas fotos ficam ao lado do vídeo. Todos os clipes passam por uma área de 9:16, com preenchimento se necessário. A pasta de seleção deve conter somente as fotos do plano, uma ocorrência de cada. Os cartões `texto`, `abertura` e `final` usam as chaves de conteúdo de [exemplo.json](exemplo.json), aqui com duração explícita em vez de início absoluto. O aviso opcional de música cabe nos cartões de texto e nas cenas de foto única.
+- Em `fala`, a legenda fica abaixo do vídeo. Para gravações horizontais, use `"horizontal": true` na cena. Isso reserva uma área de 1600 × 900 para o vídeo inteiro. O padrão é vertical, com proporção 9:16. A opção `fusao` define a transição de entrada em quadros inteiros até metade da cena. Use zero para corte direto quando a primeira palavra já começa no primeiro quadro.
+- Em `bastidor`, duas fotos ficam ao lado do vídeo vertical. A pasta de seleção deve conter somente as fotos do plano, uma ocorrência de cada. Os cartões `texto`, `abertura` e `final` usam as chaves de conteúdo de [exemplo.json](exemplo.json), aqui com duração explícita. O aviso opcional de música cabe nos cartões de texto e nas cenas de foto única.
 - A opção `apoio` usa um WAV sincronizado e o `peso` de 0 a 1. Os trios em `mescla` indicam início, fim e peso temporário, com transições suaves. Para usar só a voz principal, retire esses três campos. Os pontos opcionais de `ganhos` controlam o volume antes da compressão em pares de tempo no original e dB. Para ajustar o volume de um corte já normalizado, use `nivel_db` na cena.
 - Por padrão, a trilha deve cobrir a soma das cenas sem fala. O áudio avança onde há música, com pequenas transições sob as extremidades das falas. Confira o resultado em fones e em alto-falantes. A separação de voz pode introduzir artefatos.
+
+### Reaproveitar uma mixagem e inserir novas falas
+
+Para conservar uma abertura ou uma música já mixada, marque o primeiro quadro de cada bloco de áudio com `som` na cena correspondente. Comece obrigatoriamente na primeira cena. Cada arquivo toca até o próximo bloco ou até o fim do filme, inclusive sobre eventuais entrevistas que já estejam na mixagem. Confira a sincronia dessas falas. Neste modo, os blocos substituem `trilha` e `trechos_trilha`.
+
+Exemplo para a lista `cenas` do plano fictício acima, com uma gravação inicial de pelo menos cinco segundos e uma trilha de pelo menos quinze segundos.
+
+```json
+[
+  {"tipo": "fotos", "duracao": 5, "fotos": ["inicio.jpg"],
+   "som": {"arquivo": "D:/Evento/Abertura.wav", "saida": 0.4}},
+  {"tipo": "fala", "id": "entrevista", "de": 2, "duracao": 6,
+   "som": "voz", "nivel_db": -2, "fusao": 0},
+  {"tipo": "bastidor", "id": "oficina", "de": 6, "duracao": 5, "fotos": ["antes.jpg", "depois.jpg"],
+   "som": {"arquivo": "D:/Evento/Tema.wav", "de": 10, "entrada": 0.3, "saida": 1, "ganho_db": -3}}
+]
+```
+
+Em um arquivo, `de`, `entrada` e `saida` indicam, em segundos, o ponto inicial e as durações das transições de volume. O padrão é zero, assim como o de `ganho_db`. A fonte precisa cobrir o bloco inteiro. Para usar o áudio da entrevista, marque `"som": "voz"` apenas nessa cena e inicie outro bloco na seguinte. O campo `voz` do vídeo pode apontar para o próprio MP4 quando a intenção é ouvir o grupo inteiro. O programa normaliza a fala e tolera até um quadro de diferença no fim do áudio, completando a lacuna com silêncio. Faça um ensaio de imagem e uma prévia de som antes de exportar.
 
 ### Trechos musicais entre depoimentos
 

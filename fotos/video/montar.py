@@ -140,7 +140,9 @@ def clipe(plano, cena, manifesto, amostra=False):
     cfg = "fps=30,scale=1600:900:force_original_aspect_ratio=decrease:flags=lanczos,"
     cfg += "pad=1600:900:(ow-iw)/2:(oh-ih)/2:color=0x061f35,setsar=1,tpad=stop_mode=clone:stop_duration=0.2"
     total = cena["b"]-cena["a"]
-    cmd = [FF, "-v", "error", "-i", plano["video"], "-an", "-vf", cfg,
+    # A reportagem também usa este enquadramento para trechos horizontais.
+    busca = ["-ss", str(cena["origem"]/FPS)] if cena.get("origem") else []
+    cmd = [FF, "-v", "error", *busca, "-i", plano["video"], "-an", "-vf", cfg,
            "-frames:v", str(min(100, total) if amostra else total), "-pix_fmt", "rgb24",
            "-f", "rawvideo", "pipe:1"]
     # Filtrar pelo intervalo preserva a primeira e a última fala sem avisos musicais.

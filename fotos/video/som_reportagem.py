@@ -52,8 +52,11 @@ def fala(p, c):
     inicio = c["origem"] * PASSO
     n = (c["b"]-c["a"])*PASSO
     trecho = preparar_voz(cfg)[inicio:inicio+n]
-    if len(trecho) != n:
+    # Contêineres de celular às vezes encerram o AAC antes do último quadro.
+    if n - len(trecho) > PASSO:
         raise ValueError(f"Áudio curto demais em {c['id']}.")
+    if len(trecho) < n:
+        trecho = np.pad(trecho, ((0, n-len(trecho)), (0, 0)))
     # Mono duplicado nos dois canais soma 3 LU à medição integrada.
     filtro = ("highpass=f=84,acompressor=threshold=0.080:ratio=2.5:attack=6:release=170,"
               "loudnorm=I=-19:TP=-3.5:LRA=7,aresample=48000")
@@ -88,10 +91,63 @@ def trecho_marcado(musica, duracao, marca):
     return trecho
 
 
+def blocos(p, cenas, tamanho):
+    """Cole áudio já mixado e novas falas nos limites exatos das cenas."""
+    mix = np.zeros((tamanho, 2), np.float32)
+    marcas = [c for c in cenas if "som" in c]
+    if not marcas or marcas[0]["a"] != 0:
+        raise ValueError("O primeiro bloco de áudio deve começar na primeira cena.")
+    for i, c in enumerate(marcas):
+        a = c["a"]*PASSO
+        b = marcas[i+1]["a"]*PASSO if i+1 < len(marcas) else tamanho
+        som = c["som"]
+        if som == "voz":
+            if c["tipo"] != "fala" or b != c["b"]*PASSO:
+                raise ValueError("O bloco de voz deve ocupar exatamente uma cena de fala.")
+            mix[a:b] = fala(p, c)
+            continue
+        # Uma mixagem anterior pode já incluir a voz de uma ou mais cenas.
+        # A leitura começa no zero para conservar o alinhamento entre os cortes.
+        ini = round(som.get("de", 0)*SR)
+        fonte = ler(som["arquivo"], 2)
+        if ini < 0 or ini + b-a > len(fonte):
+            raise ValueError(f"Bloco {i+1} fora dos limites da fonte.")
+        trecho = mix[a:b]
+        trecho[:] = fonte[ini:ini+b-a]
+        del fonte
+        trecho *= 10**(som.get("ganho_db", 0)/20)
+        entrada, saida = (round(som.get(k, 0)*SR) for k in ("entrada", "saida"))
+        if min(entrada, saida) < 0 or entrada + saida > len(trecho):
+            raise ValueError(f"Transições inválidas no bloco {i+1}.")
+        for extremo, n in ((trecho, entrada), (trecho[::-1], saida)):
+            if n:
+                t = np.linspace(0., 1., n, dtype=np.float32)
+                extremo[:n] *= (t*t*(3-2*t))[:, None]
+    return mix
+
+
 def misturar(p, cenas, manifesto, arquivo):
-    """Cada intervalo musical avança na gravação. As falas não consomem trilha."""
+    """Grave uma única faixa estéreo com a duração calculada em quadros."""
     if SR % FPS:
         raise ValueError("A taxa de vídeo precisa dividir a taxa de áudio.")
+    tamanho = manifesto["frames"]*PASSO
+    if any("som" in c for c in cenas):
+        mix = blocos(p, cenas, tamanho)
+    else:
+        mix = intercalar(p, cenas, tamanho)
+    pico = float(np.max(np.abs(mix)))
+    if not 0 < pico < float("inf"):
+        raise ValueError("Nível de áudio inválido.")
+    mix *= min(1., .84/pico)
+    with wave.open(str(arquivo), "wb") as wav:
+        wav.setparams((2, 2, SR, tamanho, "NONE", ""))
+        for bloco in range(0, tamanho, SR):
+            wav.writeframesraw(np.rint(mix[bloco:bloco+SR]*32767).astype("<i2").tobytes())
+    print(f"Pico antes do ajuste final: {pico:.3f}", flush=True)
+
+
+def intercalar(p, cenas, tamanho):
+    """Cada intervalo musical avança na gravação. As falas não consomem trilha."""
     faixas = []
     for c in cenas:
         if c["tipo"] != "fala":
@@ -100,7 +156,6 @@ def misturar(p, cenas, manifesto, arquivo):
                 faixas[-1][1] = b
             else:
                 faixas.append([a, b])
-    tamanho = manifesto["frames"]*PASSO
     mix = np.zeros((tamanho, 2), np.float32)
     musica = ler(p["trilha"], 2, "loudnorm=I=-19.5:TP=-4:LRA=8,aresample=48000")
     marcas = p.get("trechos_trilha")
@@ -134,12 +189,4 @@ def misturar(p, cenas, manifesto, arquivo):
     for c in cenas:
         if c["tipo"] == "fala":
             mix[c["a"]*PASSO:c["b"]*PASSO] += fala(p, c)
-    pico = float(np.max(np.abs(mix)))
-    if not 0 < pico < float("inf"):
-        raise ValueError("Nível de áudio inválido.")
-    mix *= min(1., .84/pico)
-    with wave.open(str(arquivo), "wb") as wav:
-        wav.setparams((2, 2, SR, tamanho, "NONE", ""))
-        for bloco in range(0, tamanho, SR):
-            wav.writeframesraw(np.rint(mix[bloco:bloco+SR]*32767).astype("<i2").tobytes())
-    print(f"Pico antes do ajuste final: {pico:.3f}", flush=True)
+    return mix
