@@ -91,6 +91,25 @@ def trecho_marcado(musica, duracao, marca):
     return trecho
 
 
+def repetir_trecho(fonte, marca):
+    """Repita uma frase da gravação original e preserve o encerramento."""
+    inicio, fim, n = (round(marca[k]*SR) for k in ("de", "ate", "fusao"))
+    vezes = marca.get("vezes", 1)
+    if type(vezes) is not int or vezes < 1:
+        raise ValueError("Informe um número inteiro positivo de repetições.")
+    if not 0 <= inicio < fim <= len(fonte) or not 2 <= n < fim-inicio:
+        raise ValueError("Confira os limites da repetição e a duração da fusão.")
+    if vezes > 1 and 2*n > fim-inicio:
+        raise ValueError("As fusões de repetições consecutivas não podem se sobrepor.")
+
+    # Seno e cosseno mantêm constante a soma dos quadrados dos ganhos.
+    fase = np.linspace(0, np.pi/2, n, dtype=np.float32)[:, None]
+    emenda = fonte[fim-n:fim]*np.cos(fase) + fonte[inicio:inicio+n]*np.sin(fase)
+    meio = fonte[inicio+n:fim-n]
+    partes = [fonte[:fim-n], emenda] + [meio, emenda]*(vezes-1)
+    return np.concatenate(partes + [fonte[inicio+n:]])
+
+
 def blocos(p, cenas, tamanho):
     """Cole áudio já mixado e novas falas nos limites exatos das cenas."""
     mix = np.zeros((tamanho, 2), np.float32)
@@ -110,6 +129,9 @@ def blocos(p, cenas, tamanho):
         # A leitura começa no zero para conservar o alinhamento entre os cortes.
         ini = round(som.get("de", 0)*SR)
         fonte = ler(som["arquivo"], 2)
+        if "repetir" in som:
+            # Os pontos da emenda referem-se ao original, antes do corte inicial.
+            fonte = repetir_trecho(fonte, som["repetir"])
         if ini < 0 or ini + b-a > len(fonte):
             raise ValueError(f"Bloco {i+1} fora dos limites da fonte.")
         trecho = mix[a:b]

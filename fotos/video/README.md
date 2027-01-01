@@ -211,6 +211,29 @@ Este exemplo fictício exige três fotos e dois clipes verticais. Para este plan
 - A opção `apoio` usa um WAV sincronizado e o `peso` de 0 a 1. Os trios em `mescla` indicam início, fim e peso temporário, com transições suaves. Para usar só a voz principal, retire esses três campos. Os pontos opcionais de `ganhos` controlam o volume antes da compressão em pares de tempo no original e dB. Para ajustar o volume de um corte já normalizado, use `nivel_db` na cena.
 - Por padrão, a trilha deve cobrir a soma das cenas sem fala. O áudio avança onde há música, com pequenas transições sob as extremidades das falas. Confira o resultado em fones e em alto-falantes. A separação de voz pode introduzir artefatos.
 
+### Variar os grupos que aparecem na sequência
+
+O utilitário opcional `alternar.py` lê o plano da reportagem e as sugestões locais do [catálogo de fotos](../README.md). Ele usa apenas a biblioteca padrão do Python. Os passos anteriores de catalogação requerem o ambiente de imagens e os modelos YuNet e SFace descritos no guia. Use apenas material autorizado e mantenha o catálogo em uma pasta privada.
+
+1. Gere `inventario.json` e `rostos.json` na mesma pasta de catálogo. Nomeie cada foto da seleção com o código correspondente, por exemplo `F01.jpg`. Guarde apenas uma cópia de cada foto idêntica na seleção. Os códigos devem continuar associados aos mesmos originais.
+2. No plano de reportagem, marque cenas de tipo `fotos` que possam trocar de lugar com a mesma chave, como `"troca": "duplas"`. Para manter uma posição fixa, omita a chave. Coloque na mesma classe só conjuntos que caibam nos mesmos tempos. A lista de fotos de cada cena permanece unida.
+3. Gere a sugestão em um arquivo novo. Os comandos abaixo partem de um plano local e de uma cópia dos originais. A opção de limiar só se aplica à catalogação.
+
+```powershell
+$catalogo = 'D:\Evento\Catalogo'
+$originais = 'D:\Evento\Originais'
+& $py -B ..\inventario.py $originais $catalogo
+& $py -B ..\rostos.py $originais $catalogo 'D:\Modelos' --limiar 0.39
+& $py -B .\alternar.py 'D:\Evento\Base.json' $catalogo 'D:\Evento\Alternada.json'
+& $py -B .\reportagem.py 'D:\Evento\Alternada.json' 'D:\Evento\Provas' --ensaio --so-falas
+```
+
+O programa reduz repetições nas quatro cenas seguintes, dando mais peso a cenas adjacentes e rostos maiores. A pontuação impressa compara as ordens inicial e sugerida. Os tempos, áudios e cartões continuam nas mesmas posições. Revise a sequência nas miniaturas, especialmente as fotos de plateia, pessoas de perfil e cenários muito parecidos. Os grupos são aproximações visuais e podem conter erros. Faça os ajustes editoriais no plano antes de exportar.
+
+### Vídeo de ambiente sobre a música
+
+Use uma cena como `{"tipo":"ambiente","id":"intervalo","de":2,"duracao":5}` e declare o arquivo em `videos`. O quadro completo cabe em 1920 × 1080, com preenchimento nas bordas quando necessário. A cena acompanha a música, sem áudio de câmera nem faixa reservada para legendas. Para intercalar um passeio com fotografias, indique o mesmo vídeo em mais de uma cena e ajuste os pontos de entrada. Compare o último quadro de cada trecho com o primeiro do seguinte.
+
 ### Reaproveitar uma mixagem e inserir novas falas
 
 Para conservar uma abertura ou uma música já mixada, marque o primeiro quadro de cada bloco de áudio com `som` na cena correspondente. Comece obrigatoriamente na primeira cena. Cada arquivo toca até o próximo bloco ou até o fim do filme, inclusive sobre eventuais entrevistas que já estejam na mixagem. Confira a sincronia dessas falas. Neste modo, os blocos substituem `trilha` e `trechos_trilha`.
@@ -229,6 +252,23 @@ Exemplo para a lista `cenas` do plano fictício acima, com uma gravação inicia
 ```
 
 Em um arquivo, `de`, `entrada` e `saida` indicam, em segundos, o ponto inicial e as durações das transições de volume. O padrão é zero, assim como o de `ganho_db`. A fonte precisa cobrir o bloco inteiro. Para usar o áudio da entrevista, marque `"som": "voz"` apenas nessa cena e inicie outro bloco na seguinte. O campo `voz` do vídeo pode apontar para o próprio MP4 quando a intenção é ouvir o grupo inteiro. O programa normaliza a fala e tolera até um quadro de diferença no fim do áudio, completando a lacuna com silêncio. Faça um ensaio de imagem e uma prévia de som antes de exportar.
+
+### Prolongar uma música preservando o final
+
+No modo de blocos, acrescente `repetir` ao objeto `som` do trecho musical. Por exemplo, para repetir uma passagem instrumental de uma faixa de pelo menos 40 segundos, use a configuração a seguir.
+
+```json
+{
+  "arquivo": "D:/Evento/Musica.mp3",
+  "de": 0.5,
+  "ganho_db": -4,
+  "repetir": {"de": 8.0, "ate": 32.15, "fusao": 0.15, "vezes": 1}
+}
+```
+
+Os pontos internos `de` e `ate` são segundos na gravação original. O fim do trecho se mistura ao começo por `fusao` segundos com curvas de seno e cosseno. Cada repetição acrescenta `ate - de - fusao` segundos, 24 no exemplo. O padrão de `vezes` é uma repetição adicional. O parâmetro externo `de` recorta o início só depois de prolongar a fonte. Para ouvir a conclusão original, reserve tempo suficiente nas cenas do bloco.
+
+Escolha pausas entre frases, com a mesma harmonia e o mesmo ponto do compasso nos dois lados da emenda. Verifique o resultado com `--som`, incluindo a volta do canto e o volume da fala seguinte. Quando uma gravação de celular termina o áudio antes do vídeo por mais de um quadro, use o preenchimento com silêncio mostrado na preparação dos arquivos WAV.
 
 ### Trechos musicais entre depoimentos
 

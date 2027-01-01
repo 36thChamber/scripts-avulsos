@@ -32,9 +32,9 @@ def organizar(p, so_falas=False):
             raise ValueError("Duração de cena inferior a um segundo.")
         c = dict(cena, a=a, b=b, origem=q(cena.get("de", 0)))
         tipo = c["tipo"]
-        if tipo in ("fala", "bastidor"):
+        if tipo in ("fala", "bastidor", "ambiente"):
             if len(c.get("fotos", [])) != (2 if tipo == "bastidor" else 0):
-                raise ValueError("O bastidor requer duas fotos, a entrevista nenhuma.")
+                raise ValueError("Só o bastidor usa duas fotos laterais. Os demais clipes ficam sozinhos.")
             if c["origem"] < 0:
                 raise ValueError("Tempo de origem negativo.")
         if tipo == "fala":
@@ -146,11 +146,15 @@ def movimento(p, c, m, amostra):
             if not amostra or j == min(total//2, 55):
                 yield img
         return
-    # O preenchimento interno também protege um clipe que não seja exatamente 9:16.
+    # O vídeo de ambiente já tem música na montagem. Use toda a tela, sem
+    # reservar espaço para legendas nem recortar as extremidades da imagem.
+    inteiro = c["tipo"] == "ambiente"
+    largura, altura = (W, H) if inteiro else (576, 1024)
+    tamanho = largura*altura*3
     salto = min(total//2, 55) if amostra else 0
     quantidade = 1 if amostra else total
-    filtro = ("fps=30,scale=576:1024:force_original_aspect_ratio=decrease:flags=lanczos,"
-              "pad=576:1024:(ow-iw)/2:(oh-ih)/2:color=0x061f35,setsar=1,"
+    filtro = (f"fps={FPS},scale={largura}:{altura}:force_original_aspect_ratio=decrease:flags=lanczos,"
+              f"pad={largura}:{altura}:(ow-iw)/2:(oh-ih)/2:color=0x061f35,setsar=1,"
               "tpad=stop_mode=clone:stop_duration=0.10")
     cmd = [FF, "-v", "error", "-ss", str((c["origem"]+salto)/FPS), "-i", arquivo,
            "-an", "-vf", filtro, "-frames:v", str(quantidade), "-pix_fmt", "rgb24",
@@ -160,10 +164,13 @@ def movimento(p, c, m, amostra):
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
         with proc.stdout as canal:
             for j in range(quantidade):
-                dados = canal.read(576*1024*3)
-                if len(dados) != 576*1024*3:
+                dados = canal.read(tamanho)
+                if len(dados) != tamanho:
                     raise ValueError(f"Fim prematuro do clipe {c['id']} em {j}.")
-                imagem = np.frombuffer(dados, np.uint8).reshape(1024, 576, 3)
+                imagem = np.frombuffer(dados, np.uint8).reshape(altura, largura, 3)
+                if inteiro:
+                    yield imagem.copy()
+                    continue
                 if j == 0:
                     base, x, y, w, h = palco(Image.fromarray(imagem), p, c, m)
                 base[y:y+h, x:x+w] = cv.resize(imagem, (w, h), interpolation=cv.INTER_AREA)
@@ -180,7 +187,7 @@ def sequencia(p, cenas, m, enviar, amostra=False):
     anterior = None
     for i, c in enumerate(cenas):
         print(f"{i+1}/{len(cenas)} {tempo(c['a'])} {c.get('id', c['tipo'])}", flush=True)
-        filme = c["tipo"] in ("bastidor", "fala")
+        filme = c["tipo"] in ("bastidor", "fala", "ambiente")
         frames = movimento(p, c, m, amostra) if filme else fixos(p, c, m, i, amostra)
         fala = c["tipo"] == "fala"
         # A primeira palavra de um vídeo de celular pode começar no quadro zero.
